@@ -1,8 +1,0 @@
-{"event": "intake", "draft_id": "CMS-SAMPLE1-CASE", "user": "staff_field_01", "at": "2026-12-16 02:13:11 (UTC+8)", "media": [{"original_filename": "c1-1.jpg", "sha256": "1ddcf18c2ac3a0673919c47e33910933a18dc941a450f9c1264a78a9aa68249c", "bytes": 42296, "archived_path": "assets/rev/cms_cms_sample1_case_1.jpg"}], "raw_text_preview": "2026年12月，中铸全自动造型机在广东一家铸造车间完成安装调试，现场砂型成型稳定。"}
-{"event": "decision_approve", "draft_id": "CMS-SAMPLE1-CASE", "operator": "Liu Zechang", "reason": "", "at": "2026-12-16 02:13:19 (UTC+8)"}
-{"event": "published_preview", "draft_id": "CMS-SAMPLE1-CASE", "slug": "case-14", "kind": "case", "pages": 12, "sitemap_added": 12, "at": "2026-12-16 02:13:23 (UTC+8)"}
-{"event": "intake", "draft_id": "CMS-SAMPLE2-NEWS", "user": "staff_sales_02", "at": "2026-12-16 02:13:26 (UTC+8)", "media": [{"original_filename": "news_20260531_fujian_1500.jpg", "sha256": "1a9567d1639c1f00f6addb6d34717f207135ec2c985ca7d672119afe6b4e9cd7", "bytes": 239582, "archived_path": "assets/rev/cms_cms_sample2_news_1.jpg"}], "raw_text_preview": "朋友圈原文：2026年12月15日，浙江东海铸造有限公司王总（13800138000 / 微信: wxid_test999）现场 600×700 造型机调试完成，报价85万！"}
-{"event": "decision_approve", "draft_id": "CMS-SAMPLE2-NEWS", "operator": "Liu Zechang", "reason": "", "at": "2026-12-16 02:13:36 (UTC+8)"}
-{"event": "published_preview", "draft_id": "CMS-SAMPLE2-NEWS", "slug": "news-n18", "kind": "news", "pages": 12, "sitemap_added": 12, "at": "2026-12-16 02:13:40 (UTC+8)"}
-{"event": "intake", "draft_id": "CMS-SAMPLE3-REJECT", "user": "staff_sales_03", "at": "2026-12-16 02:13:43 (UTC+8)", "media": [], "raw_text_preview": "2026年12月，广东某待确认项目现场照片。"}
-{"event": "decision_reject", "draft_id": "CMS-SAMPLE3-REJECT", "operator": "Liu Zechang", "reason": "素材未二次核实，驳回不发布", "at": "2026-12-16 02:13:49 (UTC+8)"}
