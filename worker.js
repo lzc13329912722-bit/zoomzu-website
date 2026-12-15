@@ -620,25 +620,60 @@ async function handleCmsFeishuEvent(request, env) {
 
   const ev = body.event || {};
   const msg = ev.message || {};
-  const sender = (ev.sender && ev.sender.sender_id) || {};
+  const senderObj = ev.sender || {};
+  const sender = senderObj.sender_id || {};
+  const senderType = String(senderObj.sender_type || "").toLowerCase();
+  const msgType = String(msg.message_type || "").toLowerCase();
+  const chatId = String(msg.chat_id || "").trim();
+  const messageId = String(msg.message_id || "").trim();
+
+  // 1. Filter bot/app/system senders to prevent self-trigger loops
+  if (senderType && senderType !== "user") {
+    return jsonResponse({ ok: true, ignored: true, reason: "non_user_sender", sender_type: senderType }, 200);
+  }
+
+  // 2. Allow only intake content message types (block interactive cards, system notices, etc.)
+  const ALLOWED_MSG_TYPES = new Set(["text", "image", "media", "file", "post"]);
+  if (!ALLOWED_MSG_TYPES.has(msgType)) {
+    return jsonResponse({ ok: true, ignored: true, reason: "ignored_message_type", message_type: msgType }, 200);
+  }
+
+  // 3. Enforce chat_id allowlist when CMS_ALLOWED_CHAT_IDS is configured
+  const allowRaw = (env.CMS_ALLOWED_CHAT_IDS || "").trim();
+  if (allowRaw) {
+    const allowedChats = new Set(allowRaw.split(",").map((s) => s.trim()).filter(Boolean));
+    if (!chatId || !allowedChats.has(chatId)) {
+      return jsonResponse({ ok: true, ignored: true, reason: "chat_not_allowed" }, 200);
+    }
+  }
+
+  // 4. Idempotency: deduplicate by message_id (7-day TTL)
+  if (messageId) {
+    const dedupKey = `dedup:msg:${messageId}`;
+    const existingId = await env.CONTENT_KV.get(dedupKey);
+    if (existingId) {
+      return jsonResponse({ ok: true, duplicate: true, id: existingId }, 200);
+    }
+  }
+
   const now = new Date();
   const draftId = generateDraftId(now);
-  const parsed = parseFeishuMessageContent(msg.message_type || "text", msg.content || "{}");
+  const parsed = parseFeishuMessageContent(msgType || "text", msg.content || "{}");
 
   const record = {
     id: draftId,
     status: "pending_draft",
     source: {
       channel: "feishu_group",
-      message_id: msg.message_id || "",
-      chat_id: msg.chat_id || "",
+      message_id: messageId,
+      chat_id: chatId,
       sender_open_id: sender.open_id || "",
       sender_user_id: sender.user_id || "",
       received_at: now.toISOString(),
       received_at_bj: formatBeijingTime(now)
     },
     raw: {
-      message_type: msg.message_type || "text",
+      message_type: msgType || "text",
       text: parsed.text,
       attachments: parsed.attachments
     },
@@ -647,6 +682,9 @@ async function handleCmsFeishuEvent(request, env) {
   };
 
   await env.CONTENT_KV.put(`draft:${draftId}`, JSON.stringify(record));
+  if (messageId) {
+    await env.CONTENT_KV.put(`dedup:msg:${messageId}`, draftId, { expirationTtl: 604800 });
+  }
   // Cloud auto-ack card via Worker FEISHU_WEBHOOK_URL secret (non-blocking if not configured)
   if ((env.FEISHU_WEBHOOK_URL || "").trim()) {
     await sendFeishuRawCard(env, {
