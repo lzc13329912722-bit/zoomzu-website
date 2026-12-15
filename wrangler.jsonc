@@ -16,13 +16,14 @@
     "CRM_INQUIRY_ENDPOINT": "",
     "RATE_LIMIT_MAX": "5",
     "RATE_LIMIT_WINDOW_SEC": "600"
-  }
-  // Cloudflare KV retry queue binding (uncomment and fill namespace id created by owner):
-  // "kv_namespaces": [
-  //   { "binding": "INQUIRY_KV", "id": "<REPLACE_WITH_KV_NAMESPACE_ID>" }
-  // ]
-  //
-  // Secrets (NEVER commit; configure via `wrangler secret put` or local `.dev.vars`):
+  },
+  "kv_namespaces": [
+    {
+      "binding": "INQUIRY_KV",
+      "id": "2414a8d7f68541618e89dfdb263115ba"
+    }
+  ]
+  // Secrets (NEVER commit; configure via `wrangler secret put` or `wrangler versions secret put`):
   // - FEISHU_WEBHOOK_URL     (required: Feishu custom bot webhook URL)
   // - FEISHU_WEBHOOK_SECRET  (optional: Feishu bot signing secret)
   // - CRM_API_TOKEN          (optional: Bearer token for CRM_INQUIRY_ENDPOINT)
