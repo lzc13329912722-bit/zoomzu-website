@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zoomzumachinery.com/sitemap.xml

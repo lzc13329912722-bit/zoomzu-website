@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+
+
+
+<html lang="tr">
+
+
+
+<head>
+
+
+
+<meta charset="UTF-8">
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+<title>Otomatik Kalıplama Makineleri — SXH / SX / ZH Serileri | ZOOMZU</title>
+
+
+
+<style>
+
+
+
+  :root{
+
+
+
+    --blue:#1B4D8C; --blue-deep:#173F73; --blue-band:#1E4E7E;
+
+
+
+    --blue-tint:#EAF1F9; --blue-tint-2:#F4F8FC;
+
+
+
+    --orange:#E8952E; --orange-soft:#FDF2E3;
+
+
+
+    --ink:#1A1A1A; --muted:#5B6775; --line:#D8E2EE;
+
+
+
+    --sans:"Inter","Noto Sans SC","Noto Sans Devanagari","PingFang SC","Microsoft YaHei",sans-serif;
+
+
+
+    --pad:clamp(22px,4.4vw,72px);
+
+
+
+  }
+
+
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+
+
+  html{scroll-behavior:smooth}
+
+
+
+  body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+
+
+  a{color:inherit;text-decoration:none}
+
+
+
+  ::selection{background:var(--orange);color:#fff}
+
+
+
+
+
+
+
+  /* nav */
+
+
+
+  .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:24px;padding:14px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+
+
+
+  .nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(27,77,140,.06)}
+
+
+
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+
+
+  .brand__mark{width:38px;height:38px}
+
+
+
+  .brand__text{display:flex;flex-direction:column;line-height:1}
+
+
+
+  .brand__text b{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+
+
+
+  .brand__text i{font-style:normal;font-family:"Inter",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--orange);margin-top:5px}
+
+
+
+  .nav__links{display:flex;gap:26px;align-items:center;margin-left:auto}
+
+
+
+  .nav__links a{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#2C3A4B;position:relative;padding:4px 0;transition:color .25s}
+
+
+
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+
+
+
+  .nav__links a:hover{color:var(--blue)}
+
+
+
+  .nav__links a:hover::after{width:100%}
+
+
+
+  .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);padding:3px;background:#fff}
+
+
+
+  .lang button{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 9px;cursor:pointer;transition:.2s}
+
+
+
+  .lang button:hover{color:var(--blue)}
+
+
+
+  .lang button.is-active{background:var(--blue);color:#fff}
+
+
+
+  .nav__cta{background:var(--blue);color:#fff;padding:12px 20px;font-family:"Noto Sans SC",sans-serif;font-size:13.5px;letter-spacing:.06em;transition:.3s;flex:0 0 auto}
+
+
+
+  .nav__cta:hover{background:var(--blue-deep)}
+
+
+
+
+
+
+
+  /* page head */
+
+
+
+  .head{position:relative;padding:150px var(--pad) 56px;background:linear-gradient(180deg,var(--blue-tint-2),#fff)}
+
+
+
+  .head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+
+
+
+  .head__inner{max-width:1560px;margin:0 auto}
+
+
+
+  .crumb{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+
+
+
+  .crumb a:hover{color:var(--blue)}
+
+
+
+  .crumb span{color:var(--orange)}
+
+
+
+  .head h1{margin-top:22px;font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.03em;color:var(--blue)}
+
+
+
+  .head h1 .cn{display:block;margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:.08em;color:var(--orange);line-height:1.5}
+
+
+
+  .head p{margin-top:22px;max-width:62ch;font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:1.9;color:var(--muted)}
+
+
+
+
+
+
+
+  /* chips */
+
+
+
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+
+
+
+  .chip{border:1px solid var(--line);padding:10px 18px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--blue);background:#fff;transition:.25s}
+
+
+
+  .chip:hover{border-color:var(--blue);background:var(--blue-tint)}
+
+
+
+  .chip.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+
+
+
+
+
+  /* product rows */
+
+
+
+  .product{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(56px,7vw,100px) var(--pad);border-bottom:1px solid var(--line);max-width:1560px;margin:0 auto}
+
+
+
+  .product--rev .product__media{order:2}
+
+
+
+  .product__media{background:#fff;border:1px solid var(--line);padding:clamp(16px,2.4vw,34px);position:relative}
+
+
+
+  .product__media img{display:block;width:100%;height:auto}
+
+
+
+  .product__series{position:absolute;top:0;left:0;background:var(--blue);color:#fff;font-family:"Inter",sans-serif;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px}
+
+
+
+  .product h2{font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.02em;color:var(--blue)}
+
+
+
+  .product h2 .cn{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;color:var(--orange);letter-spacing:.06em}
+
+
+
+  .product p{margin-top:18px;font-family:"Noto Sans SC",sans-serif;font-size:14.5px;line-height:1.9;color:var(--muted)}
+
+
+
+  .hl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+
+
+
+  .hl div{background:#fff;padding:16px 18px}
+
+
+
+  .hl b{display:block;font-family:"Inter",sans-serif;font-size:20px;font-weight:700;color:var(--blue);line-height:1.1}
+
+
+
+  .hl b em{font-style:normal;color:var(--orange);font-size:.7em;margin-left:2px}
+
+
+
+  .hl span{display:block;margin-top:6px;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;color:var(--muted);letter-spacing:.05em}
+
+
+
+
+
+
+
+  /* specs */
+
+
+
+  .specs{padding:clamp(72px,9vw,120px) var(--pad);background:#fff}
+
+
+
+  .specs__inner{max-width:1560px;margin:0 auto}
+
+
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--blue);padding-bottom:16px}
+
+
+
+  .sec-head h2{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:var(--blue)}
+
+
+
+  .sec-head h2 i{display:block;margin-top:8px;font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+
+
+
+  .hex{display:inline-block;background:var(--orange);color:#fff;font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+
+
+  .tabs{display:flex;gap:8px;margin-top:26px}
+
+
+
+  .tabs button{border:1px solid var(--line);background:#fff;padding:10px 18px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--blue);cursor:pointer;transition:.2s}
+
+
+
+  .tabs button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+
+  .table-wrap{margin-top:22px;overflow-x:auto}
+
+
+
+  table{width:100%;border-collapse:collapse;min-width:760px;font-family:"Noto Sans SC",sans-serif;font-size:13px}
+
+
+
+  thead th{background:var(--blue);color:#fff;font-weight:700;text-align:left;padding:13px 15px;border-right:1px solid rgba(255,255,255,.18);white-space:nowrap}
+
+
+
+  thead th:last-child{border-right:0}
+
+
+
+  tbody td{padding:12px 15px;border-bottom:1px solid var(--line);color:#2C3A4B;white-space:nowrap}
+
+
+
+  tbody tr:nth-child(odd) td{background:var(--blue-tint-2)}
+
+
+
+  tbody td:first-child{font-weight:700;color:var(--blue);background:var(--blue-tint)!important}
+
+
+
+  tbody tr:hover td{background:var(--orange-soft)!important}
+
+
+
+  .table-note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8}
+
+
+
+  .tables.hidden{display:none}
+
+
+
+
+
+
+
+  /* cases */
+
+
+
+  .cases{padding:clamp(72px,9vw,120px) var(--pad);background:var(--blue-tint-2)}
+
+
+
+  .cases__inner{max-width:1560px;margin:0 auto}
+
+
+
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:32px}
+
+
+
+  .case{background:#fff;position:relative}
+
+
+
+  .case img{display:block;width:100%;height:220px;object-fit:cover}
+
+
+
+  .case__body{padding:20px 22px 26px}
+
+
+
+  .case__body h3{font-family:"Inter","Noto Sans SC",sans-serif;font-size:16px;font-weight:700;color:var(--blue)}
+
+
+
+  .case__body span{display:block;margin-top:8px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+
+
+  .case__tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--blue);font-family:"Inter",sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
+
+
+
+
+
+
+
+  /* cta band */
+
+
+
+  .cta{position:relative;background:var(--blue-band);color:#fff;margin-top:0;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);padding:74px var(--pad) 60px}
+
+
+
+  .cta__inner{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+
+
+
+  .cta h2{font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.02em}
+
+
+
+  .cta h2 .cn{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.08em}
+
+
+
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 28px;font-family:"Noto Sans SC",sans-serif;font-size:14.5px;letter-spacing:.05em;transition:.3s}
+
+
+
+  .cta .btn:hover{background:#f0a344;transform:translateY(-1px)}
+
+
+
+
+
+
+
+  /* footer */
+
+
+
+  footer{background:var(--blue-deep);color:rgba(255,255,255,.8);padding:56px var(--pad) 28px}
+
+
+
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;max-width:1560px;margin:0 auto}
+
+
+
+  .foot h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;margin-bottom:16px}
+
+
+
+  .foot h4::after{content:"";display:block;width:24px;height:2px;background:var(--orange);margin-top:10px}
+
+
+
+  .foot p,.foot a{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:2;color:rgba(255,255,255,.75)}
+
+
+
+  .foot a:hover{color:var(--orange)}
+
+
+
+  .foot__bottom{max-width:1560px;margin:44px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+
+
+
+
+
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+
+
+
+  [data-reveal].in{opacity:1;transform:none}
+
+
+
+
+
+
+
+  @media (max-width:1120px){ .nav__links{display:none} .lang{margin-left:auto} }
+
+
+
+  @media (max-width:900px){
+
+
+
+    .product{grid-template-columns:1fr;gap:28px}
+
+
+
+    .product--rev .product__media{order:0}
+
+
+
+    .case-grid{grid-template-columns:1fr}
+
+
+
+    .case img{height:240px}
+
+
+
+  }
+
+
+
+  @media (max-width:820px){
+
+
+
+    .nav{gap:12px}
+
+
+
+    .nav__cta{display:none}
+
+
+
+    .head{padding-top:120px}
+
+
+
+    .hl{grid-template-columns:1fr 1fr}
+
+
+
+    .cta__inner{flex-direction:column;align-items:flex-start}
+
+
+
+    .foot{grid-template-columns:1fr;gap:26px}
+
+
+
+    .foot__bottom{flex-direction:column}
+
+
+
+  }
+
+
+
+  @media (prefers-reduced-motion:reduce){
+
+
+
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+
+
+
+  }
+
+
+
+
+
+
+
+  /* ---------- mobile pass ---------- */
+
+
+
+  html{scroll-padding-top:84px}
+
+
+
+  .nav__burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;flex:0 0 44px;position:relative}
+
+
+
+  .nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--blue);transition:.25s}
+
+
+
+  .nav__burger span:nth-child(1){top:15px}
+
+
+
+  .nav__burger span:nth-child(2){top:21px}
+
+
+
+  .nav__burger span:nth-child(3){top:27px}
+
+
+
+  body.menu-open .nav__burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+
+
+
+  body.menu-open .nav__burger span:nth-child(2){opacity:0}
+
+
+
+  body.menu-open .nav__burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+
+
+  .nav__drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:#fff;z-index:59;
+
+
+
+    padding:86px 26px 28px;display:flex;flex-direction:column;gap:2px;
+
+
+
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+
+
+
+    box-shadow:-20px 0 50px rgba(27,77,140,.14);border-left:1px solid var(--line);overflow-y:auto}
+
+
+
+  body.menu-open .nav__drawer{transform:none}
+
+
+
+  .nav__drawer a{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:500;color:var(--blue);padding:14px 4px;border-bottom:1px solid var(--line)}
+
+
+
+  .nav__drawer a:active{color:var(--orange)}
+
+
+
+  .nav__drawer-cta{margin-top:22px;background:var(--blue);color:#fff !important;text-align:center;padding:16px !important;border:0 !important;font-size:15px !important}
+
+
+
+  .nav__drawer-lang{display:flex;gap:8px;margin-top:22px}
+
+
+
+  .nav__drawer-lang button{flex:1;border:1px solid var(--line);background:#fff;padding:12px 0;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+
+
+
+  .nav__drawer-lang button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+
+  .swipe-hint{display:none;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+
+
+  @media (max-width:1120px){
+
+
+
+    .nav__burger{display:block}
+
+
+
+    .nav__links{display:none}
+
+
+
+  }
+
+
+
+  @media (max-width:820px){
+
+
+
+    .swipe-hint{display:block}
+
+
+
+    .wa-float{bottom:calc(20px + env(safe-area-inset-bottom))}
+
+
+
+    .field input,.field select,.field textarea{font-size:16px}
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+  /* mobile pass 2 */
+
+
+
+  body.menu-open{overflow:hidden}
+
+
+
+  @media (max-width:820px){
+
+
+
+    .nav > .lang{display:none}
+
+
+
+    .hero__video{display:none}
+
+
+
+    .hero__media{background:url(../assets/hero-poster.jpg) center/cover no-repeat}
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+  /* mobile fix: drawer must live outside the header (backdrop-filter creates a containing block) */
+
+
+
+  body.menu-open::before{content:"";position:fixed;inset:0;background:rgba(21,20,15,.35);z-index:58}
+
+
+
+  .hero__poster-m{display:none}
+
+
+
+  @media (max-width:820px){
+
+
+
+    .hero__media{display:none!important}
+
+
+
+    .hero__poster-m{display:block;width:100%;height:auto;margin-top:26px;border:1px solid var(--line);background:#fff}
+
+
+
+    .actions{flex-direction:column;align-items:stretch}
+
+
+
+    .actions .btn{width:100%;justify-content:center}
+
+
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+  /* floating WhatsApp */
+
+
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:9px;
+
+
+
+    background:#fff;border:1px solid var(--line);padding:12px 16px;
+
+
+
+    box-shadow:0 10px 30px rgba(27,77,140,.16);
+
+
+
+    font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+
+
+
+    color:var(--blue);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+
+
+
+  .wa-float svg{width:20px;height:20px;color:#25D366;flex:0 0 20px}
+
+
+
+  .wa-float:hover{transform:translateY(-2px);border-color:#25D366;box-shadow:0 14px 34px rgba(37,211,102,.22)}
+
+
+
+  @media (max-width:640px){ .wa-float span{display:none} .wa-float{padding:14px;border-radius:50%} }
+
+
+
+
+
+
+
+.brand img.brand-mark{width:40px;height:auto;display:block}
+
+
+
+
+
+
+
+.head{overflow:hidden;background:#fff}
+
+
+
+.head__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+
+
+
+.head__bg img{width:100%;height:100%;object-fit:cover;object-position:right center}
+
+
+
+.head__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.9) 52%,rgba(255,255,255,.42) 74%,rgba(255,255,255,.04) 100%)}
+
+
+
+.head__inner{position:relative;z-index:1}
+
+
+
+@media (max-width:820px){
+
+
+
+  .head__bg img{object-position:center}
+
+
+
+  .head__bg::after{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,.72) 70%,rgba(255,255,255,.4) 100%)}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* spacing pass: tighten vertical rhythm */
+
+
+
+.head{padding-top:112px !important;padding-bottom:34px !important}
+
+
+
+.sec,.section{padding-top:46px !important;padding-bottom:46px !important}
+
+
+
+.cases,.specs{padding-top:40px !important;padding-bottom:40px !important}
+
+
+
+.product{padding-top:30px !important;padding-bottom:30px !important}
+
+
+
+.sec + .sec,.section + .section{border-top:1px solid var(--line)}
+
+
+
+@media (max-width:820px){
+
+
+
+  .head{padding-top:96px !important;padding-bottom:26px !important}
+
+
+
+  .sec,.section{padding-top:34px !important;padding-bottom:34px !important}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* head band pass: taller image band + tighter gap */
+
+
+
+.head{min-height:400px;display:flex;align-items:flex-end;padding-top:96px !important;padding-bottom:30px !important}
+
+
+
+.head__inner{width:100%}
+
+
+
+.head__bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.9) 52%,rgba(255,255,255,.42) 74%,rgba(255,255,255,.04) 100%)}
+
+
+
+.sec,.section{padding-top:32px !important}
+
+
+
+@media (max-width:820px){
+
+
+
+  .head{min-height:0;display:block;padding-top:96px !important;padding-bottom:22px !important}
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+/* head video parallax */
+
+
+
+.head__bg{overflow:hidden}
+
+
+
+.head__bg video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);will-change:transform}
+
+
+
+.head__bg img{display:none}
+
+
+
+@media (max-width:820px){.head__bg video{display:block}}
+
+
+
+@media (prefers-reduced-motion: reduce){.head__bg video{transform:none !important}}
+
+
+
+
+
+
+
+
+
+
+
+/* system font stack (no external font requests) */
+
+
+
+:root{--sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Inter","Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif}
+
+
+
+body,.nav__links a,.head h1,.hero h1,h1,h2,h3{font-family:var(--sans)}
+
+
+
+
+
+
+
+
+
+
+
+/* v3 head media */
+
+
+
+.head__bg img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
+
+
+
+.head__bg video{width:100%;height:100%;object-fit:cover;display:block}
+
+
+
+.head__bg::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 28%,rgba(255,255,255,0) 42%)}
+
+
+
+.head-badge{position:absolute;right:var(--pad);bottom:24px;z-index:3;background:rgba(27,77,140,.85);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;padding:7px 12px}
+
+
+
+
+
+
+
+/* head scrim like contact */
+
+
+
+/* head scrim like contact */
+
+
+
+.head__bg::after{background:
+
+
+
+ linear-gradient(90deg,#fff 0%,#fff 26%,rgba(255,255,255,.94) 40%,rgba(255,255,255,.55) 58%,rgba(255,255,255,.06) 78%,rgba(255,255,255,0) 100%),
+
+
+
+ linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%)}
+
+
+
+@media (max-width:820px){.head__bg::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 26%,rgba(255,255,255,.86) 42%,rgba(255,255,255,.35) 62%,rgba(255,255,255,0) 82%)}}
+
+
+
+
+
+
+
+/* mobile head tune v2 */
+
+
+
+@media (max-width:820px){
+
+
+
+.head__bg::after{background:
+
+
+
+ linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 42%,rgba(255,255,255,.88) 60%,rgba(255,255,255,.45) 78%,rgba(255,255,255,0) 100%),
+
+
+
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.98) 46%,rgba(255,255,255,.8) 64%,rgba(255,255,255,0) 88%)}
+
+
+
+.head h1{font-size:clamp(22px,6.4vw,32px)!important;line-height:1.12}
+
+
+
+.head p{font-size:13.5px!important;line-height:1.75;max-width:34ch}
+
+
+
+.head__inner{max-width:100%}
+
+
+
+}
+
+
+
+
+
+
+
+/* mobile head tune v3 */
+
+
+
+@media (max-width:820px){
+
+
+
+.head__bg::after{background:
+
+
+
+ linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 16%,rgba(255,255,255,.55) 36%,rgba(255,255,255,.15) 56%,rgba(255,255,255,0) 74%),
+
+
+
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.88) 20%,rgba(255,255,255,.5) 36%,rgba(255,255,255,0) 60%)}
+
+
+
+}
+
+
+
+
+
+
+
+/* mobile head tune v4 */
+
+
+
+@media (max-width:820px){
+
+
+
+.head__bg::after{background:
+
+
+
+ linear-gradient(90deg,#fff 0%,#fff 34%,rgba(255,255,255,.98) 52%,rgba(255,255,255,.86) 68%,rgba(255,255,255,.4) 84%,rgba(255,255,255,0) 100%),
+
+
+
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 22%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 62%)}
+
+
+
+}
+
+
+
+/* burger icon fix */
+
+.nav__burger{position:relative}
+
+.nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:#1B4D8C;transition:.25s}
+
+.nav__burger span:nth-child(1){top:15px}
+
+.nav__burger span:nth-child(2){top:21px}
+
+.nav__burger span:nth-child(3){top:27px}
+
+/* burger span fix */
+.nav__burger{position:relative}
+.nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:#1B4D8C}
+.nav__burger span:nth-child(1){top:15px}
+.nav__burger span:nth-child(2){top:21px}
+.nav__burger span:nth-child(3){top:27px}
+</style>
+
+
+
+<meta name="description" content="SXH / SX / ZH serileri tam otomatik kalıplama makineleri; kalıp ölçüleri, çevrim hızı ve makine ağırlığı gibi teknik veriler.">
+
+
+
+<meta property="og:type" content="website">
+
+
+
+<meta property="og:title" content="Otomatik Kalıplama Makineleri — SXH / SX / ZH Serileri | ZOOMZU">
+
+
+
+<meta property="og:description" content="SXH / SX / ZH serileri tam otomatik kalıplama makineleri; kalıp ölçüleri, çevrim hızı ve makine ağırlığı gibi teknik veriler.">
+
+
+
+<meta property="og:image" content="https://zoomzumachinery.com/assets/hero-poster.jpg">
+
+
+
+<meta name="theme-color" content="#1B4D8C">
+
+
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+
+
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+
+
+<link rel="canonical" href="https://zoomzumachinery.com/tr/product-page">
+
+
+
+<meta property="og:url" content="https://zoomzumachinery.com/product-page.html">
+
+
+
+<link rel="alternate" hreflang="en" href="https://zoomzumachinery.com/en/product-page">
+
+
+
+<link rel="alternate" hreflang="zh" href="https://zoomzumachinery.com/zh/product-page">
+
+
+
+<link rel="alternate" hreflang="hi" href="https://zoomzumachinery.com/hi/product-page">
+
+
+
+<link rel="alternate" hreflang="ur" href="https://zoomzumachinery.com/ur/product-page">
+
+
+
+<link rel="alternate" hreflang="ar" href="https://zoomzumachinery.com/ar/product-page">
+
+
+
+<link rel="alternate" hreflang="es" href="https://zoomzumachinery.com/es/product-page">
+
+
+
+<link rel="alternate" hreflang="ru" href="https://zoomzumachinery.com/ru/product-page">
+
+
+
+<link rel="alternate" hreflang="tr" href="https://zoomzumachinery.com/tr/product-page">
+
+
+
+<link rel="alternate" hreflang="id" href="https://zoomzumachinery.com/id/product-page">
+
+
+
+<link rel="alternate" hreflang="th" href="https://zoomzumachinery.com/th/product-page">
+
+
+
+<link rel="alternate" hreflang="vi" href="https://zoomzumachinery.com/vi/product-page">
+
+
+
+<link rel="alternate" hreflang="ko" href="https://zoomzumachinery.com/ko/product-page">
+
+
+
+<link rel="alternate" hreflang="x-default" href="https://zoomzumachinery.com/en/product-page">
+
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+
+
+
+<header class="nav" id="nav">
+
+
+
+  <a class="brand" href="./">
+
+
+
+    <img class="brand-mark" src="../assets/logo-mark.png" alt="ZOOMZU 中铸智能" width="40" height="44">
+
+
+
+    <span class="brand__text"><b>中铸智能</b><i>ZOOMZU</i></span>
+
+
+
+  </a>
+
+
+
+    <nav class="nav__links">
+
+
+
+    <a href="product-page" data-i18n="nav1">Makineler</a>
+
+
+
+    <a href="line-solutions" data-i18n="nav2">Anahtar teslim hatlar</a>
+
+
+
+    <a href="cases" data-i18n="nav3">Referanslar</a>
+
+
+
+    <a href="news" data-i18n="nav4">Haberler</a>
+
+
+
+    <a href="contact" data-i18n="nav5">İletişim</a>
+
+
+
+  </nav>
+
+
+
+  <button class="nav__burger" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+
+
+
+  <div id="langSwitch"></div>
+
+
+
+  <a class="nav__cta" href="contact" data-i18n="navCta">Teklif alın</a>
+
+
+
+
+
+
+
+</header>
+
+
+
+
+
+
+
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+
+
+
+    <a href="product-page" data-i18n="nav1">Makineler</a>
+
+
+
+    <a href="line-solutions" data-i18n="nav2">Anahtar teslim hatlar</a>
+
+
+
+    <a href="cases" data-i18n="nav3">Referanslar</a>
+
+
+
+    <a href="news" data-i18n="nav4">Haberler</a>
+
+
+
+    <a href="contact" data-i18n="nav5">İletişim</a>
+
+
+
+    <a class="nav__drawer-cta" href="contact" data-i18n="navCta">Teklif alın</a>
+
+
+
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= PAGE HEAD ================= -->
+
+
+
+<section class="head">
+
+
+
+<div class="head__bg"><video class="head__vid" autoplay muted loop playsinline preload="metadata" poster="../assets/hero-product.jpg" style="object-position:58% 50%"><source src="../assets/hero-product.mp4" type="video/mp4"></video></div>
+
+
+
+  <div class="head__inner">
+
+
+
+    <div class="crumb"><a href="./" data-i18n="crumbHome">Ana sayfa</a> <span>/</span> <span data-i18n="crumb">Kalıplama makineleri</span></div>
+
+
+
+    <h1 data-i18n-html="h1">Kalıplama makineleri</h1>
+
+
+
+    <p data-i18n="intro">Üst-alt kum püskürtme, kutu kaydırma ve yan püskürtme olmak üzere üç kalıplama platformu — küçük, orta ve orta-büyük dökümleri kapsar. Sabit kalıp sertliği ve öngörülebilir çevrim süreleri isteyen yaş kum dökümhaneleri için tasarlandı.</p>
+
+
+
+    <div class="chips">
+
+
+
+      <a class="chip is-active" href="#sxh">SXH</a>
+
+
+
+      <a class="chip" href="#sx">SX</a>
+
+
+
+      <a class="chip" href="#zh">ZH</a>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ================= PRODUCTS ================= -->
+
+
+
+<article class="product" id="sxh">
+
+
+
+  <div class="product__media" data-reveal>
+
+
+
+    <span class="product__series">SXH · Üst-alt · kutu kaydırma</span>
+
+
+
+    <img src="../assets/product-sxh.jpg" alt="SXH tam otomatik üst-alt kum püskürtmeli, alt kutu kaydırmalı kalıplama makinesi">
+
+
+
+  </div>
+
+
+
+  <div data-reveal>
+
+
+
+    <h2>Üst-alt kum püskürtme, kutu kaydırma</h2>
+
+
+
+    <p>Ayarlanabilir impuls portlarıyla dikey iki yönlü püskürtme; bağımsız kum hazneleri sertliği dengede tutar. Yatay ayırma yüzeyi ve kaydırılabilir alt derece, kalıp boşluğunun kontrolüne ve maça yerleştirmeye olanak tanır — orta ve büyük dökümlerin sürekli üretimi için tasarlandı.</p>
+
+
+
+    <div class="hl"><div><b>85–100<em> /h</em></b><span>Kalıplama hızı</span></div><div><b>550–750<em> mm</em></b><span>Kalıp genişliği</span></div><div><b>20–26<em> T</em></b><span>Makine ağırlığı</span></div><div><b>200–300<em> mm</em></b><span>Kalıp yüksekliği</span></div></div>
+
+
+
+  </div>
+
+
+
+</article>
+
+
+
+
+
+
+
+<article class="product product--rev" id="sx">
+
+
+
+  <div class="product__media" data-reveal>
+
+
+
+    <span class="product__series">SX · Üst-alt</span>
+
+
+
+    <img src="../assets/product-sx.png" alt="SX tam otomatik üst-alt kum püskürtmeli kalıplama makinesi">
+
+
+
+  </div>
+
+
+
+  <div data-reveal>
+
+
+
+    <h2>Üst-alt kum püskürtme</h2>
+
+
+
+    <p>Yatay ayırma yüzeyi ve kompakt yerleşimiyle dikey çift yönlü püskürtme; az maçalı ve karmaşık dış hatlı küçük-orta dökümler için uygundur. Parametre saklama özellikli bağımsız kapalı kontrol sistemi.</p>
+
+
+
+    <div class="hl">
+
+
+
+      <div><b>85–100<em> kalıp/sa</em></b><span>Çevrim hızı</span></div>
+
+
+
+      <div><b>550–750<em> mm</em></b><span>Kalıp genişliği</span></div>
+
+
+
+      <div><b>18–24<em> T</em></b><span>Makine ağırlığı</span></div>
+
+
+
+      <div><b>≥1<em> operatör</em></b><span>Operatör sayısı</span></div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</article>
+
+
+
+
+
+
+
+<article class="product" id="zh">
+
+
+
+  <div class="product__media" data-reveal>
+
+
+
+    <span class="product__series">ZH · Yan püskürtme · kutu kaydırma</span>
+
+
+
+    <img src="../assets/product-zh.png" alt="ZH tam otomatik yan püskürtmeli, alt kutu kaydırmalı kalıplama makinesi">
+
+
+
+  </div>
+
+
+
+  <div data-reveal>
+
+
+
+    <h2>Yan püskürtme, kutu kaydırma</h2>
+
+
+
+    <p>Kısa boylu, çok maçalı dökümler için yatay ayırmalı sol yan püskürtme; kaydırılabilir alt derece maça yerleşimini hassaslaştırır ve operatör yükünü azaltır. Kompakt ve düşük enerji tüketimli.</p>
+
+
+
+    <div class="hl">
+
+
+
+      <div><b>60–100<em> kalıp/sa</em></b><span>Çevrim hızı</span></div>
+
+
+
+      <div><b>510–850<em> mm</em></b><span>Kalıp genişliği</span></div>
+
+
+
+      <div><b>8.5–14<em> T</em></b><span>Makine ağırlığı</span></div>
+
+
+
+      <div><b>400<em> mm</em></b><span>Kalıp yüksekliği</span></div>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+</article>
+
+
+
+
+
+
+
+<!-- ================= SPECS ================= -->
+
+
+
+
+
+
+
+<section class="section" id="z"><div class="wrap product">
+
+
+
+  <div class="product__media"><span class="product__series">Z</span><img src="../assets/product-z.png" alt="Z moulding machine"></div>
+
+
+
+  <div><h3>Z serisi — yan püskürtme</h3><p>Az maçalı, basit ve düşük yükseklikte küçük dökümler; teorik 80–110 kalıp/sa.</p>
+
+
+
+  <div class="hl"><div><b>80–110<em>/h</em></b><span>Kalıplama hızı</span></div><div><b>420×520–610×710<em> mm</em></b><span>Kalıp ölçüsü</span></div><div><b>55–255<em> kg</em></b><span>Kalıp ağırlığı</span></div><div><b>7–9.5<em> t</em></b><span>Makine ağırlığı</span></div></div></div>
+
+
+
+</div></section>
+
+
+
+<section class="section section--tint" id="zs"><div class="wrap product product--rev">
+
+
+
+  <div class="product__media"><span class="product__series">ZS</span><img src="../assets/product-zs.png" alt="ZS moulding machine"></div>
+
+
+
+  <div><h3>ZS serisi — iki yönlü püskürtme</h3><p>Az maçalı, ince cidarlı orta-büyük dökümler; teorik 50–90 kalıp/sa.</p>
+
+
+
+  <div class="hl"><div><b>50–90<em>/h</em></b><span>Kalıplama hızı</span></div><div><b>750×750–1400×1400<em> mm</em></b><span>Kalıp ölçüsü</span></div><div><b>250–1470<em> kg</em></b><span>Kalıp ağırlığı</span></div><div><b>20–32<em> t</em></b><span>Makine ağırlığı</span></div></div></div>
+
+
+
+</div></section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ================= CASES ================= -->
+
+
+
+<section class="cases" id="cases">
+
+
+
+  <div class="cases__inner">
+
+
+
+    <div class="sec-head">
+
+
+
+      <h2 data-reveal>Vaka çalışmaları</h2>
+
+
+
+      <span class="hex" data-reveal data-i18n="caseHex">Vaka çalışmaları</span>
+
+
+
+    </div>
+
+
+
+    <div class="case-grid"><a class="case" href="case-1"><img src="../assets/rev/case_india_one_year.jpg" alt="Hindistan · Demir dökümhanesi"><div class="case__body"><h3>Hindistan · Demir dökümhanesi</h3><span>ZOOMZU otomatik kalıplama ekipmanı, Hindistan'daki bir demir dökümhanesinde bir yıldan uzun süredir çalışıyor.</span></div></a><a class="case" href="case-4"><img src="../assets/rev/case_thailand.jpg" alt="Tayland · Otomatik kalıplama hattı"><div class="case__body"><h3>Tayland · Otomatik kalıplama hattı</h3><span>Tayland'daki bir müşteri dökümhanesinde otomatik kalıplama hattı, Ağustos 2026: kalıplama ve döküm iş başında.</span></div></a><a class="case" href="case-9"><img src="../assets/rev/case_sxh700x800_new_machine.jpg" alt="Botou, Çin · SXH 700 × 800"><div class="case__body"><h3>Botou, Çin · SXH 700 × 800</h3><span>Kasım 2026'dan itibaren müşterinin atölyesinde yerine kurulmuş ve çalışır durumda; bu hattın saha paylaşımında üretimin iki katına çıktığı kaydedildi.</span></div></a></div>
+
+
+
+    
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<!-- ================= CTA ================= -->
+
+
+
+<section class="cta">
+
+
+
+  <div class="cta__inner">
+
+
+
+    <h2 data-i18n-html="ctaTitle">Döküm hattınızı planlayın</h2>
+
+
+
+    <a class="btn" href="mailto:jack@zoomzumachinery.com?subject=RFQ%20%C2%B7%20ZOOMZU%20molding%20machine" data-i18n="ctaBtn">Yerleşim önerisi isteyin →</a>
+
+
+
+  </div>
+
+
+
+</section>
+
+
+
+
+
+
+
+<footer>
+
+
+
+  <div class="foot">
+
+
+
+    <div>
+
+
+
+      <h4>Guangdong Zhongzhu Intelligent Equipment Co., Ltd.</h4>
+
+
+
+      <p>Döküm otomasyon ekipmanları üreticisi<br>Kalıplama makineleri · kum hazırlama tesisleri · bilyeli temizleme · anahtar teslim hatlar</p>
+
+
+
+    </div>
+
+
+
+    <div>
+
+
+
+      <h4>İletişim</h4>
+
+
+
+      <p>İlgili kişi: Liu Zechang (Yurt Dışı Satış ve Proje Sorumlusu)<br>WhatsApp / Tel: +86 133 2991 2722<br>WeChat: Liu13329912722<br>E-posta: jack@zoomzumachinery.com<br>Merkez: 10F, Yunling Digital Park, No.4 Furong Ave, Huadu, Guangzhou</p>
+
+
+
+    </div>
+
+
+
+    <div>
+
+
+
+      <h4>Üretim üssü</h4>
+
+
+
+      <p>Guangzhou, China<br>Küresel satış ağı · satış sonrası servis</p>
+
+
+
+    </div>
+
+
+
+  </div>
+
+
+
+  <div class="foot__bottom">
+
+
+
+    <span>© 2026 Guangdong Zhongzhu Intelligent Equipment Co., Ltd. ZOOMZU</span>
+
+
+
+    <span>ICP Kayıt No.: [beklemede]</span>
+
+
+
+  </div>
+
+
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+
+(function(){
+
+
+
+  const I18N = {
+
+
+
+    en: {
+
+
+
+        specTitle:'Main specifications &amp; technical parameters<i>主要规格型号和技术参数</i>',thModel:"Model",thMoldSize:"Mold size (L×W×H)",thMoldHeight:"Sand mold height",thShoot:"Sand shooting",thRate:"Theoretical rate",thMoldWeight:"Mold weight",thMachineWeight:"Machine weight",tableNote:"Note: cycle rate varies with site temperature, air pressure and squeeze force. Specifications are subject to change without notice.",
+
+
+
+      nav1:"Machines", nav2:"Turnkey lines", nav3:"Cases", nav4:"News", nav5:"Contact", navCta:"Get a quote",
+
+
+
+      crumbHome:"Home", crumb:"Kalıplama makineleri",
+
+
+
+      h1:'Kalıplama makineleri',
+
+
+
+      intro:"Three molding platforms — top & bottom sand shooting, box slide-out and side shooting — covering small, medium and medium-large castings. Engineered for green sand foundries that need consistent mold hardness and predictable cycle times.",
+
+
+
+      tabSxh:"SXH Series", tabSx:"SX Series", tabZh:"ZH Series",
+
+
+
+      caseHex:"Vaka çalışmaları",
+
+
+
+      ctaTitle:'Döküm hattınızı planlayın',
+
+
+
+      ctaBtn:"Request a layout proposal →"
+
+
+
+    },
+
+
+
+    zh: {
+
+
+
+        specTitle:'主要规格型号和技术参数<i>Main specifications and technical parameters</i>',thModel:"型号",thMoldSize:"砂型尺寸（长×宽×高）",thMoldHeight:"上砂型高度",thShoot:"射砂方式",thRate:"理论造型速度",thMoldWeight:"砂型重量",thMachineWeight:"机器重量",tableNote:"注：造型速度按客户现场温度、气压、挤压压力等条件变动；以上参数解释权归公司所有，如有变化恕不另行通知。",
+
+
+
+      nav1:"造型机设备", nav2:"整线解决方案", nav3:"真实案例", nav4:"新闻动态", nav5:"联系我们", navCta:"快速获取方案",
+
+
+
+      crumbHome:"首页", crumb:"造型机设备",
+
+
+
+      h1:'造型机设备',
+
+
+
+      intro:"三大造型平台——上下射砂、下箱滑出、侧面射砂，覆盖中小型到中大型铸件；为需要稳定砂型硬度与可预测节拍的绿砂铸造厂设计。",
+
+
+
+      tabSxh:"SXH 系列", tabSx:"SX 系列", tabZh:"ZH 系列",
+
+
+
+      caseHex:"案例展示",
+
+
+
+      ctaTitle:'规划你的铸造整线',
+
+
+
+      ctaBtn:"获取布局方案 →"
+
+
+
+    },
+
+
+
+    es: {
+
+
+
+        specTitle:'Especificaciones técnicas<i>主要规格型号和技术参数</i>',thModel:"Modelo",thMoldSize:"Medida del molde (L×A×H)",thMoldHeight:"Altura del molde",thShoot:"Soplado de arena",thRate:"Ritmo teórico",thMoldWeight:"Peso del molde",thMachineWeight:"Peso de la máquina",tableNote:"Nota: el ritmo varía según la temperatura, la presión de aire y la fuerza de compresión. Las especificaciones pueden cambiar sin previo aviso.",
+
+
+
+      nav1:"Máquinas", nav2:"Líneas completas", nav3:"Casos", nav4:"Noticias", nav5:"Contacto", navCta:"Cotización",
+
+
+
+      crumbHome:"Inicio", crumb:"Máquinas de moldeo",
+
+
+
+      h1:'Máquinas de moldeo',
+
+
+
+      intro:"Tres plataformas de moldeo — soplado superior e inferior, deslizamiento de caja y soplado lateral — para piezas pequeñas, medianas y medianas-grandes. Diseñadas para fundiciones de arena verde que necesitan dureza constante y ciclos predecibles.",
+
+
+
+      tabSxh:"Serie SXH", tabSx:"Serie SX", tabZh:"Serie ZH",
+
+
+
+      caseHex:"Casos",
+
+
+
+      ctaTitle:'Planifique su línea de fundición',
+
+
+
+      ctaBtn:"Solicitar propuesta →"
+
+
+
+    },
+
+
+
+    hi: {
+
+
+
+        specTitle:'मुख्य विनिर्देश और तकनीकी पैरामीटर<i>主要规格型号和技术参数</i>',thModel:"मॉडल",thMoldSize:"मोल्ड आकार (L×W×H)",thMoldHeight:"मोल्ड ऊँचाई",thShoot:"सैंड शूटिंग",thRate:"सैद्धांतिक दर",thMoldWeight:"मोल्ड वजन",thMachineWeight:"मशीन वजन",tableNote:"नोट: चक्र दर साइट के तापमान, वायु दाब और दबाव बल पर निर्भर करती है। विनिर्देश बिना सूचना के बदल सकते हैं।",
+
+
+
+      nav1:"मशीनें", nav2:"टर्नकी लाइन", nav3:"केस", nav4:"समाचार", nav5:"संपर्क", navCta:"कोटेशन",
+
+
+
+      crumbHome:"होम", crumb:"मोल्डिंग मशीन",
+
+
+
+      h1:'मोल्डिंग मशीन',
+
+
+
+      intro:"तीन मोल्डिंग प्लेटफॉर्म — ऊपर-नीचे सैंड शूटिंग, बॉक्स स्लाइड-आउट और साइड शूटिंग — छोटे, मध्यम और मध्यम-बड़े कास्टिंग के लिए। ग्रीन सैंड फाउंड्री के लिए डिज़ाइन किए गए।",
+
+
+
+      tabSxh:"SXH सीरीज़", tabSx:"SX सीरीज़", tabZh:"ZH सीरीज़",
+
+
+
+      caseHex:"केस स्टडीज़",
+
+
+
+      ctaTitle:'अपनी फाउंड्री लाइन की योजना बनाएं',
+
+
+
+      ctaBtn:"लेआउट प्रस्ताव पाएं →"
+
+
+
+    }
+
+
+
+  };
+
+
+
+
+
+
+
+  function setLang(lang){
+
+
+
+    const d = I18N[lang] || I18N.en;
+
+
+
+    document.documentElement.lang = lang;
+
+
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+
+
+
+      const k = el.dataset.i18n; if (d[k] != null) el.textContent = d[k];
+
+
+
+    });
+
+
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+
+
+
+      const k = el.dataset.i18nHtml; if (d[k] != null) el.innerHTML = d[k];
+
+
+
+    });
+
+
+
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
+
+
+
+    try { localStorage.setItem('zoomzu-lang', lang); } catch(e){}
+
+
+
+  }
+
+
+
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+
+
+  let saved = 'en';
+
+
+
+  try { saved = localStorage.getItem('zoomzu-lang') || 'en'; } catch(e){}
+
+
+
+  
+
+
+
+
+
+
+
+  /* tabs */
+
+
+
+  const tabs = document.querySelectorAll('.tabs button');
+
+
+
+  tabs.forEach(btn => {
+
+
+
+    btn.addEventListener('click', () => {
+
+
+
+      tabs.forEach(b => b.classList.remove('is-active'));
+
+
+
+      btn.classList.add('is-active');
+
+
+
+      document.querySelectorAll('.tables').forEach(t => t.classList.add('hidden'));
+
+
+
+      const target = document.getElementById('table-' + btn.dataset.tab);
+
+
+
+      if (target) target.classList.remove('hidden');
+
+
+
+    });
+
+
+
+  });
+
+
+
+
+
+
+
+  /* chips */
+
+
+
+  document.querySelectorAll('.chip').forEach(c => {
+
+
+
+    c.addEventListener('click', () => {
+
+
+
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('is-active'));
+
+
+
+      c.classList.add('is-active');
+
+
+
+    });
+
+
+
+  });
+
+
+
+
+
+
+
+  /* nav */
+
+
+
+  const nav = document.getElementById('nav');
+
+
+
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 12);
+
+
+
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+
+
+
+
+
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+
+
+
+
+
+
+  const io = new IntersectionObserver(entries => {
+
+
+
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+
+
+
+  }, {threshold:.12});
+
+
+
+  document.querySelectorAll('[data-reveal]').forEach((el, i) => {
+
+
+
+    el.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
+
+
+
+    io.observe(el);
+
+
+
+  });
+
+
+
+})();
+
+
+
+</script>
+
+
+
+
+
+
+
+<script>
+
+
+
+(function(){
+
+
+
+  /* mobile menu */
+
+
+
+  const burger = document.querySelector('.nav__burger');
+
+
+
+  const drawer = document.getElementById('navDrawer');
+
+
+
+  /* harden: always attach the drawer to <body> so no ancestor can become its containing block */
+
+
+
+  if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer);
+
+
+
+  if (burger && drawer) {
+
+
+
+    const setOpen = (open) => {
+
+
+
+      document.body.classList.toggle('menu-open', open);
+
+
+
+      burger.setAttribute('aria-expanded', String(open));
+
+
+
+      drawer.setAttribute('aria-hidden', String(!open));
+
+
+
+    };
+
+
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+
+
+
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+
+
+  }
+
+
+
+
+
+
+
+  /* language buttons also valid inside the drawer (delegate to the header switcher) */
+
+
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+
+
+    b.addEventListener('click', () => {
+
+
+
+      const target = document.querySelector('.lang button[data-lang="' + b.dataset.lang + '"]');
+
+
+
+      if (target) target.click();
+
+
+
+    });
+
+
+
+  });
+
+
+
+
+
+
+
+  /* drawer-lang buttons: reflect active state */
+
+
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+
+
+    b.addEventListener('click', () => {
+
+
+
+      document.querySelectorAll('.nav__drawer-lang button').forEach(x => x.classList.remove('is-active'));
+
+
+
+      b.classList.add('is-active');
+
+
+
+    });
+
+
+
+  });
+
+
+
+
+
+
+
+  /* close menu when tapping outside the drawer */
+
+
+
+  document.addEventListener('click', (e) => {
+
+
+
+    if (!document.body.classList.contains('menu-open')) return;
+
+
+
+    if (e.target.closest('.nav__drawer') || e.target.closest('.nav__burger')) return;
+
+
+
+    document.body.classList.remove('menu-open');
+
+
+
+    if (burger) { burger.setAttribute('aria-expanded','false'); }
+
+
+
+    if (drawer) { drawer.setAttribute('aria-hidden','true'); }
+
+
+
+  });
+
+
+
+
+
+
+
+  /* swipe hint above scrollable tables */
+
+
+
+  document.querySelectorAll('.table-wrap').forEach(w => {
+
+
+
+    if (w.previousElementSibling && w.previousElementSibling.classList.contains('swipe-hint')) return;
+
+
+
+    const hint = document.createElement('p');
+
+
+
+    hint.className = 'swipe-hint';
+
+
+
+    hint.textContent = 'görmek için kaydırın';
+
+
+
+    w.parentNode.insertBefore(hint, w);
+
+
+
+  });
+
+
+
+})();
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<a class="wa-float" href="https://wa.me/8613329922722?text=Hello%2C%20I%20am%20interested%20in%20ZOOMZU%20foundry%20molding%20machines.%20My%20casting%3A%20"
+
+
+
+   target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">
+
+
+
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+
+
+
+  <span>WhatsApp</span>
+
+
+
+</a>
+
+
+
+
+
+
+
+<script src="../assets/lang.js"></script>
+
+
+
+<script src="../assets/head-parallax.js"></script>
+
+
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+
+
+</html>
+
+
+

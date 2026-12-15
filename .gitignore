@@ -1,0 +1,21 @@
+# Secrets, tokens, and local configs
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+*credential*
+
+# Cloudflare Wrangler local cache & account state
+.wrangler/
+.dev.vars
+.dev.vars.*
+wrangler.local.*
+
+# OS / Editor / Node
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.log

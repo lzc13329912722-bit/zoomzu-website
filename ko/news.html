@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foundry Equipment News & Exhibitions | ZOOMZU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --blue:#1B4D8C; --blue-deep:#173F73; --blue-band:#1E4E7E;
+
+    --blue-tint:#EAF1F9; --blue-tint-2:#F4F8FC;
+
+    --orange:#E8952E; --orange-soft:#FDF2E3;
+
+    --ink:#1A1A1A; --muted:#5B6775; --line:#D8E2EE;
+
+    --sans:"Inter","Noto Sans SC","Noto Sans Devanagari","PingFang SC","Microsoft YaHei",sans-serif;
+
+    --pad:clamp(22px,4.4vw,72px);
+
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+
+  body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  a{color:inherit;text-decoration:none}
+
+  ::selection{background:var(--orange);color:#fff}
+
+
+
+  .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:24px;padding:14px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+
+  .nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(27,77,140,.06)}
+
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+  .brand__mark{width:38px;height:38px}
+
+  .brand__text{display:flex;flex-direction:column;line-height:1}
+
+  .brand__text b{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+
+  .brand__text i{font-style:normal;font-family:"Inter",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--orange);margin-top:5px}
+
+  .nav__links{display:flex;gap:24px;align-items:center;margin-left:auto}
+
+  .nav__links a{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#2C3A4B;position:relative;padding:4px 0;transition:color .25s}
+
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+
+  .nav__links a:hover{color:var(--blue)} .nav__links a:hover::after{width:100%}
+
+  .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);padding:3px;background:#fff}
+
+  .lang button{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 9px;cursor:pointer;transition:.2s}
+
+  .lang button:hover{color:var(--blue)}
+
+  .lang button.is-active{background:var(--blue);color:#fff}
+
+  .nav__cta{background:var(--blue);color:#fff;padding:12px 20px;font-family:"Noto Sans SC",sans-serif;font-size:13.5px;letter-spacing:.06em;transition:.3s;flex:0 0 auto}
+
+  .nav__cta:hover{background:var(--blue-deep)}
+
+
+
+  .head{position:relative;padding:150px var(--pad) 52px;background:linear-gradient(180deg,var(--blue-tint-2),#fff)}
+
+  .head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+
+  .head__inner{max-width:1560px;margin:0 auto}
+
+  .crumb{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px}
+
+  .crumb a:hover{color:var(--blue)} .crumb span{color:var(--orange)}
+
+  .head h1{margin-top:22px;font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.03em;color:var(--blue)}
+
+  .head h1 .cn{display:block;margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:.08em;color:var(--orange);line-height:1.5}
+
+  .head p{margin-top:22px;max-width:64ch;font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:1.9;color:var(--muted)}
+
+
+
+  .sec{padding:clamp(56px,7vw,96px) var(--pad)}
+
+  .sec__inner{max-width:1560px;margin:0 auto}
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--blue);padding-bottom:16px}
+
+  .sec-head h2{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:var(--blue)}
+
+  .sec-head h2 i{display:block;margin-top:8px;font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+
+  .filter{border:1px solid var(--line);background:#fff;padding:10px 18px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--blue);cursor:pointer;transition:.2s}
+
+  .filter:hover{border-color:var(--blue)}
+
+  .filter.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+
+  .featured{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,56px);margin-top:34px;border:1px solid var(--line);background:#fff;align-items:stretch}
+
+  .featured img{display:block;width:100%;height:100%;object-fit:cover;min-height:280px}
+
+  .featured__body{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+
+  .featured__body .tag{font-family:"Inter",sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+  .featured__body h3{margin-top:12px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:clamp(20px,2.2vw,27px);font-weight:700;color:var(--blue);line-height:1.3}
+
+  .featured__body p{margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:1.85;color:var(--muted)}
+
+  .featured__body .date{margin-top:20px;font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted)}
+
+
+
+  .list{margin-top:10px}
+
+  .item{display:grid;grid-template-columns:120px 150px 1fr 40px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:.3s}
+
+  .item:first-child{border-top:1px solid var(--line)}
+
+  .item:hover{padding-left:10px;border-bottom-color:var(--orange)}
+
+  .item time{font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+
+  .item .cat{font-family:"Inter",sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+
+  .item h3{font-family:"Inter","Noto Sans SC",sans-serif;font-size:17px;font-weight:700;color:var(--blue);line-height:1.4}
+
+  .item p{margin-top:6px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;line-height:1.7;color:var(--muted)}
+
+  .item .arrow{font-family:"Inter",sans-serif;font-size:16px;color:var(--muted);transition:.3s}
+
+  .item:hover .arrow{color:var(--orange);transform:translateX(4px)}
+
+
+
+  .pager{display:flex;gap:8px;justify-content:center;margin-top:40px}
+
+  .pager a{width:40px;height:40px;border:1px solid var(--line);display:grid;place-items:center;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--blue)}
+
+  .pager a.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .pager a:hover:not(.is-active){border-color:var(--blue)}
+
+  .note{margin-top:20px;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);line-height:1.8}
+
+
+
+  .cta{background:var(--blue-band);color:#fff;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);padding:74px var(--pad) 60px}
+
+  .cta__inner{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+
+  .cta h2{font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.02em}
+
+  .cta h2 .cn{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.08em}
+
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 28px;font-family:"Noto Sans SC",sans-serif;font-size:14.5px;transition:.3s}
+
+  .cta .btn:hover{background:#f0a344;transform:translateY(-1px)}
+
+
+
+  footer{background:var(--blue-deep);color:rgba(255,255,255,.8);padding:56px var(--pad) 28px}
+
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;max-width:1560px;margin:0 auto}
+
+  .foot h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;margin-bottom:16px}
+
+  .foot h4::after{content:"";display:block;width:24px;height:2px;background:var(--orange);margin-top:10px}
+
+  .foot p,.foot a{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:2;color:rgba(255,255,255,.75)}
+
+  .foot a:hover{color:var(--orange)}
+
+  .foot__bottom{max-width:1560px;margin:44px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+
+  [data-reveal].in{opacity:1;transform:none}
+
+
+
+  @media (max-width:1120px){ .nav__links{display:none} .lang{margin-left:auto} }
+
+  @media (max-width:980px){
+
+    .featured{grid-template-columns:1fr}
+
+    .item{grid-template-columns:1fr 30px;gap:10px}
+
+    .item time,.item .cat{display:none}
+
+  }
+
+  @media (max-width:820px){
+
+    .nav{gap:12px}.nav__cta{display:none}
+
+    .head{padding-top:120px}
+
+    .cta__inner{flex-direction:column;align-items:flex-start}
+
+    .foot{grid-template-columns:1fr;gap:26px}
+
+    .foot__bottom{flex-direction:column}
+
+  }
+
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important} }
+
+
+
+  /* ---------- mobile pass ---------- */
+
+  html{scroll-padding-top:84px}
+
+  .nav__burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;flex:0 0 44px;position:relative}
+
+  .nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--blue);transition:.25s}
+
+  .nav__burger span:nth-child(1){top:15px}
+
+  .nav__burger span:nth-child(2){top:21px}
+
+  .nav__burger span:nth-child(3){top:27px}
+
+  body.menu-open .nav__burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+
+  body.menu-open .nav__burger span:nth-child(2){opacity:0}
+
+  body.menu-open .nav__burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .nav__drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:#fff;z-index:59;
+
+    padding:86px 26px 28px;display:flex;flex-direction:column;gap:2px;
+
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+
+    box-shadow:-20px 0 50px rgba(27,77,140,.14);border-left:1px solid var(--line);overflow-y:auto}
+
+  body.menu-open .nav__drawer{transform:none}
+
+  .nav__drawer a{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:500;color:var(--blue);padding:14px 4px;border-bottom:1px solid var(--line)}
+
+  .nav__drawer a:active{color:var(--orange)}
+
+  .nav__drawer-cta{margin-top:22px;background:var(--blue);color:#fff !important;text-align:center;padding:16px !important;border:0 !important;font-size:15px !important}
+
+  .nav__drawer-lang{display:flex;gap:8px;margin-top:22px}
+
+  .nav__drawer-lang button{flex:1;border:1px solid var(--line);background:#fff;padding:12px 0;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+
+  .nav__drawer-lang button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .swipe-hint{display:none;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+  @media (max-width:1120px){
+
+    .nav__burger{display:block}
+
+    .nav__links{display:none}
+
+  }
+
+  @media (max-width:820px){
+
+    .swipe-hint{display:block}
+
+    .wa-float{bottom:calc(20px + env(safe-area-inset-bottom))}
+
+    .field input,.field select,.field textarea{font-size:16px}
+
+  }
+
+
+
+
+
+  /* mobile pass 2 */
+
+  body.menu-open{overflow:hidden}
+
+  @media (max-width:820px){
+
+    .nav > .lang{display:none}
+
+    .hero__video{display:none}
+
+    .hero__media{background:url(../assets/hero-poster.jpg) center/cover no-repeat}
+
+  }
+
+
+
+
+
+  /* mobile fix: drawer must live outside the header (backdrop-filter creates a containing block) */
+
+  body.menu-open::before{content:"";position:fixed;inset:0;background:rgba(21,20,15,.35);z-index:58}
+
+  .hero__poster-m{display:none}
+
+  @media (max-width:820px){
+
+    .hero__media{display:none!important}
+
+    .hero__poster-m{display:block;width:100%;height:auto;margin-top:26px;border:1px solid var(--line);background:#fff}
+
+    .actions{flex-direction:column;align-items:stretch}
+
+    .actions .btn{width:100%;justify-content:center}
+
+  }
+
+
+
+
+
+  /* floating WhatsApp */
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:9px;
+
+    background:#fff;border:1px solid var(--line);padding:12px 16px;
+
+    box-shadow:0 10px 30px rgba(27,77,140,.16);
+
+    font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+
+    color:var(--blue);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+
+  .wa-float svg{width:20px;height:20px;color:#25D366;flex:0 0 20px}
+
+  .wa-float:hover{transform:translateY(-2px);border-color:#25D366;box-shadow:0 14px 34px rgba(37,211,102,.22)}
+
+  @media (max-width:640px){ .wa-float span{display:none} .wa-float{padding:14px;border-radius:50%} }
+
+
+
+.brand img.brand-mark{width:40px;height:auto;display:block}
+
+
+
+.sec{padding-top:10px!important}
+
+.sec-head{margin-top:0!important}
+
+.filters{display:none!important}
+
+</style>
+
+<meta name="description" content="中铸智能展会动态、新机型发布与交付里程碑。">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="Foundry Equipment News & Exhibitions | ZOOMZU">
+
+<meta property="og:description" content="中铸智能展会动态、新机型发布与交付里程碑。">
+
+<meta property="og:image" content="https://zoomzumachinery.com/assets/hero-poster.jpg">
+
+<meta name="theme-color" content="#1B4D8C">
+
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+
+<meta property="og:url" content="https://zoomzumachinery.com/news.html">
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+<link rel="canonical" href="https://zoomzumachinery.com/ko/news">
+
+<link rel="alternate" hreflang="en" href="https://zoomzumachinery.com/en/news">
+
+<link rel="alternate" hreflang="zh" href="https://zoomzumachinery.com/zh/news">
+
+<link rel="alternate" hreflang="hi" href="https://zoomzumachinery.com/hi/news">
+
+<link rel="alternate" hreflang="ur" href="https://zoomzumachinery.com/ur/news">
+
+<link rel="alternate" hreflang="ar" href="https://zoomzumachinery.com/ar/news">
+
+<link rel="alternate" hreflang="es" href="https://zoomzumachinery.com/es/news">
+
+<link rel="alternate" hreflang="ru" href="https://zoomzumachinery.com/ru/news">
+
+<link rel="alternate" hreflang="tr" href="https://zoomzumachinery.com/tr/news">
+
+<link rel="alternate" hreflang="id" href="https://zoomzumachinery.com/id/news">
+
+<link rel="alternate" hreflang="th" href="https://zoomzumachinery.com/th/news">
+
+<link rel="alternate" hreflang="vi" href="https://zoomzumachinery.com/vi/news">
+
+<link rel="alternate" hreflang="ko" href="https://zoomzumachinery.com/ko/news">
+
+<link rel="alternate" hreflang="x-default" href="https://zoomzumachinery.com/en/news">
+
+</head>
+
+<body>
+
+
+
+<header class="nav" id="nav">
+  <a class="brand" href="./">
+    <img class="brand-mark" src="../assets/logo-mark.png" alt="ZOOMZU 中铸智能" width="40" height="44">
+    <span class="brand__text"><b>中铸智能</b><i>ZOOMZU</i></span>
+  </a>
+    <nav class="nav__links">
+    <a href="product-page" data-i18n="nav1">조형기</a>
+    <a href="line-solutions" data-i18n="nav2">턴키 라인</a>
+    <a href="cases" data-i18n="nav3">사례</a>
+    <a href="news" data-i18n="nav4">뉴스</a>
+    <a href="contact" data-i18n="nav5">문의</a>
+  </nav>
+  <button class="nav__burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  <div id="langSwitch"></div>
+  <a class="nav__cta" href="contact" data-i18n="navCta">견적 문의</a>
+
+</header>
+
+
+
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+
+    <a href="product-page" data-i18n="nav1">Machines</a>
+
+    <a href="line-solutions" data-i18n="nav2">Turnkey lines</a>
+
+    <a href="cases" data-i18n="nav3">Cases</a>
+
+    <a href="news" data-i18n="nav4">News</a>
+
+    <a href="contact" data-i18n="nav5">Contact</a>
+
+    <a class="nav__drawer-cta" href="contact" data-i18n="navCta">Get a quote</a>
+
+  </div>
+
+
+
+
+
+<section class="head">
+
+  <div class="head__inner">
+
+    <div class="crumb"><a href="./" data-i18n="crumbHome">홈</a> <span>/</span> <span data-i18n="crumb">뉴스</span></div>
+
+    <h1 data-i18n-html="h1">뉴스 및 업데이트</h1>
+
+    <p data-i18n="intro">전시회, 신모델, 납품 마일스톤, 애프터서비스 소식 — ZOOMZU와 주조 현장에서 일어나는 일.</p>
+
+  </div>
+
+</section>
+
+
+
+<section class="sec">
+
+  <div class="sec__inner">
+
+    <div class="sec-head">
+
+      <h2 data-reveal>최신 뉴스<i>최신</i></h2>
+
+      <span class="hex" style="display:inline-block;background:var(--orange);color:#fff;font-family:'Noto Sans SC',sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)" data-reveal data-i18n="hex">업데이트</span>
+
+    </div>
+
+
+
+    <div class="list"><article class="item"><time>6 2026-11</time><span class="cat">News</span><div><h3><a href="news-n1.html">Hebei Botou에 설치된 SXH 700 × 800 조형기</a></h3><p>2026년 10월 Hebei Botou의 주물 공장으로 발송된 SXH 700 × 800 조형기는 11월 6일 고객사 작업장에 설치되어 가동 중이었습니다. 이 라인의 현장 게시물은 새 기기가 도입되면서 생산량이 두 배로 늘었다고 기록했습니다. 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>26 2026-10</time><span class="cat">News</span><div><h3><a href="news-n2.html">SXH 610 × 710 조형기 생산 가동</a></h3><p>2026년 10월 26일 게시된 영상은 고객사 작업장에서 가동 중인 ZOOMZU SXH 610 × 710 조형기를 보여주며, 같은 영상 후반부에 주입 장면이 나옵니다. 이 라인의 현장 게시물에 따르면 조형은 오후에, 주입은 저녁에 이루어지며, 주형 1개당 약 80–100 kg의 용탕을 주입하고, 하루 약 200개의 주형에 15–20톤가량의 용탕을 주입합니다. 고객사와 지역은 밝히지 않았습니다.</p></div></article><article class="item"><time>10–2026-11</time><span class="cat">News</span><div><h3><a href="news-n3.html">Hubei Shiyan에서 SXH 550 × 650 조형기 설치 및 시운전</a></h3><p>ZOOMZU SXH 550 × 650 조형기는 2026년 10월 19일 Hubei Shiyan의 고객 현장에 설치되었고, 11월에는 생산 투입을 위한 시운전이 진행 중이었습니다. 2026년 11월 12일자 현장 영상은 '설치 및 시동 진행 중'이라는 제목이며 명판이 표시되어 있습니다. 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>9 2026-10</time><span class="cat">News</span><div><h3><a href="news-n4.html">SXH 650 × 750 조형기 해외 출하 준비</a></h3><p>2026년 10월 9일, ZOOMZU SXH 650 × 750 조형기가 해외 출하를 위해 공장에서 준비되었습니다. 원문 게시물은 목적 국가를 밝히지 않았으며, 이 글에서도 언급하지 않습니다.</p></div></article><article class="item"><time>4 2026-10</time><span class="cat">News</span><div><h3><a href="news-n5.html">Hebei Botou로 발송된 700 × 800 조형기</a></h3><p>2026년 10월 4일, 700 × 800 (300/300) 자동 상하 사격식 조형기가 ZOOMZU 공장에서 Hebei Botou로 발송되었습니다. 명판에는 SXH 700 × 800으로 표기되어 있습니다. 이는 이후 Botou의 주물 공장에 설치되어 가동 중인 것으로 기록된 동일 기기입니다. N1을 참조하십시오. 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>22 2026-09</time><span class="cat">News</span><div><h3><a href="news-n6.html">Zhejiang Lishui의 850 × 950 조형기, 사출기용 주물 생산</a></h3><p>하형 롤아웃 및 코어 세팅 기능을 갖춘 850 × 950 조형기는 2026년 9월 2일 Zhejiang Lishui로 발송되어 고객 현장에서 가동 중이며, 사출기용 내부 주물을 생산하고 있습니다. 9월 22일자 이 라인의 현장 게시물은 주형 1개당 약 120–180 kg의 용탕을 주입한다고 밝히고 있습니다. 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>20 2026-09</time><span class="cat">News</span><div><h3><a href="news-n7.html">Fujian로 발송된 1500 × 1500 조형기용 자동 대차 오픈 라인</a></h3><p>2026년 9월 20일, 1500 × 1500 조형기에 매칭되는 자동 대차 오픈 라인이 ZOOMZU 공장에서 Fujian로 발송되었습니다. 이는 Fujian의 동일 고객사를 위한 연속 프로젝트로, 해당 고객사의 1500 × 1500 조형기는 이미 5월에 현장에서 시운전을 마쳤습니다(N17 참조). 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>13 2026-09</time><span class="cat">News</span><div><h3><a href="news-n8.html">Vietnam에서 설치 및 시운전 진행 중</a></h3><p>2026년 9월 13일, Vietnam의 고객 현장에서 설치 및 시운전이 진행 중이었습니다. 영상에는 조형 라인과 샌드 시스템 설비가 담겨 있습니다. 고객사와 도시는 밝히지 않았습니다.</p></div></article><article class="item"><time>2 2026-09</time><span class="cat">News</span><div><h3><a href="news-n9.html">Zhejiang Lishui로 발송된 850 × 950 조형기</a></h3><p>2026년 9월 2일, 850 × 950 (300/300) 자동 상하 사격식 조형기가 ZOOMZU 공장에서 Zhejiang Lishui로 발송되었습니다. 이는 이후 고객 현장에서 사출기용 내부 주물을 생산하며 가동 중인 것으로 기록된 동일 기기입니다. N6을 참조하십시오. 고객사는 밝히지 않았습니다.</p></div></article><article class="item"><time>5–6 2026-08</time><span class="cat">News</span><div><h3><a href="news-n10.html">Thailand에서 가동 중인 ZOOMZU 자동 조형 라인</a></h3><p>2026년 8월 5–6일, ZOOMZU는 태국 Phanat Nikhom의 고객 주물 공장에서 자동 조형 라인을 촬영했습니다. 조형기 가동과 주입 장면이 포함되어 있습니다. 고객사는 밝히지 않았습니다. 이틀간의 영상은 같은 공장에서 촬영된 것이므로 하나의 항목으로 제시해야 합니다.</p></div></article><article class="item"><time>2 2026-08</time><span class="cat">News</span><div><h3><a href="news-n11.html">동주물용으로 Foshan Luocun에 발송된 450 × 550 측면 사격식 수평 조형기</a></h3><p>2026년 8월 2일, 450 × 550 측면 사격식 수평 조형기가 Guangdong Foshan Luocun으로의 동주물용 납품을 위해 ZOOMZU 공장에서 리프팅 및 적입되었습니다. 영상은 고객사 주물 공장이 아닌 ZOOMZU 자체 작업장에서 촬영되었습니다.</p></div></article><article class="item"><time>21–24 2026-07</time><span class="cat">News</span><div><h3><a href="news-n12.html">São Paulo에서 열린 FENAF 2026 참가</a></h3><p>2026년 7월 21일부터 24일까지, Guangdong Zhongzhu Intelligent Equipment Co., Ltd(ZOOMZU)가 São Paulo Expo의 D08-2 부스에서 제21회 라틴아메리카 주물 박람회인 FENAF 2026에 참가했습니다. 팀은 부스에서 방문객을 맞이하고 자동 조형기와 완전 자동 라인 솔루션을 소개했습니다.</p></div></article><article class="item"><time>26 2026-06</time><span class="cat">News</span><div><h3><a href="news-n13.html">Tanzania행 대차 오픈 라인 컨테이너 적입</a></h3><p>2026년 6월 26일, Tanzania로의 출하를 위해 ZOOMZU 공장에서 대차 오픈 라인이 컨테이너에 적입되었습니다. 원문 게시물에서는 고객사를 밝히지 않았습니다.</p></div></article><article class="item"><time>17 2026-06</time><span class="cat">News</span><div><h3><a href="news-n14.html">배관 피팅 및 밸브용 자동 조형</a></h3><p>2026년 6월 17일 게시된 영상은 배관 피팅 및 밸브의 자동 조형 작업을 보여줍니다. 고객사와 지역은 밝히지 않았습니다.</p></div></article><article class="item"><time>12 2026-06</time><span class="cat">News</span><div><h3><a href="news-n15.html">출하 전 피로 시험</a></h3><p>2026년 6월 12일, 조형기가 출하 전 피로 시험을 거쳤습니다. 이 출하 전 시험 관련 게시물은 기기가 2,000회 이상 드라이 사이클(모래 없이 가동)되었다고 밝히고 있습니다.</p></div></article><article class="item"><time>8 2026-06</time><span class="cat">News</span><div><h3><a href="news-n16.html">Guangdong Huizhou 주물 공장의 850 × 1100 조형기</a></h3><p>2026년 6월 8일, Guangdong Huizhou의 주물 공장에서 850 × 1100 조형기가 주물을 생산하는 모습이 촬영되었습니다. 고객사는 밝히지 않았습니다. 영상은 주형을 근접 촬영한 것으로, 구체적인 주물 명칭은 제시하지 않습니다.</p></div></article><article class="item"><time>31 2026-05</time><span class="cat">News</span><div><h3><a href="news-n17.html">Fujian에서 1500 × 1500 조형기 시운전</a></h3><p>2026년 5월 31일, 1500 × 1500 (300/300) 조형기가 Fujian의 고객 현장에서 성공적으로 시운전되었습니다. 이 라인의 현장 게시물은 조형 압축이 요구 기준을 충족했다고 밝히고 있습니다. 이는 Fujian의 동일 고객사를 위한 연속 프로젝트로, 1500 × 1500 조형기는 앞서 발송되었고 9월에는 매칭되는 자동 대차 오픈 라인이 이어졌습니다(N7 참조). 고객사는 밝히지 않았으며, 이 항목은 India의 레드 머신 사례와 함께 다루어서는 안 됩니다.</p></div></article>
+
+    </div>
+
+
+
+    
+
+  </div>
+
+</section>
+
+
+
+<section class="cta">
+
+  <div class="cta__inner">
+
+    <h2 data-i18n-html="ctaTitle">최신 데이터시트 받기<span class="cn">최신 데이터시트와 견적</span></h2>
+
+    <a class="btn" href="contact" data-i18n="ctaBtn">문의하기 →</a>
+
+  </div>
+
+</section>
+
+
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>광둥중주지능장비유한공사</h4>
+      <p>주조 자동화 설비 제조사<br>조형기 · 모래 처리 설비 · 쇼트 블라스팅 · 턴키 라인</p>
+    </div>
+    <div>
+      <h4>문의처</h4>
+      <p>담당: Liu Zechang (해외 영업 및 프로젝트 리드)<br>WhatsApp / 전화: +86 133 2991 2722<br>WeChat: Liu13329912722<br>이메일: jack@zoomzumachinery.com<br>본사: 광둥성 광저우시 화두구 푸룽대로 4호 윈링디지털파크 10층</p>
+    </div>
+    <div>
+      <h4>생산 기지</h4>
+      <p>광둥성 포산시 싼수이구 러핑진 촹넝파크 13호<br>글로벌 판매 네트워크 · 애프터서비스</p>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <span>© 2026 광둥중주지능장비유한공사 ZOOMZU</span>
+    <span>ICP 등록번호: [심사 중]</span>
+  </div>
+</footer>
+
+
+
+<script>
+
+(function(){
+
+  const I18N = {
+
+    en:{nav1:"Machines",nav2:"Turnkey lines",nav3:"Cases",nav4:"News",nav5:"Contact",navCta:"Get a quote",crumbHome:"Home",crumb:"News",
+
+        h1:'뉴스 및 업데이트<span class="cn">新闻动态</span>',
+
+        intro:"전시회, 신모델, 납품 마일스톤, 애프터서비스 소식 — ZOOMZU와 주조 현장에서 일어나는 일.",
+
+        hex:"Updates",fAll:"All",fExpo:"Exhibitions",fProduct:"Products",fCompany:"Company",featTag:"Delivery milestone",
+
+        ctaTitle:'최신 데이터시트 받기<span class="cn">获取最新产品资料与报价</span>',ctaBtn:"문의하기 →"},
+
+    zh:{nav1:"造型机设备",nav2:"整线解决方案",nav3:"真实案例",nav4:"新闻动态",nav5:"联系我们",navCta:"快速获取方案",crumbHome:"首页",crumb:"新闻动态",
+
+        h1:'新闻动态<span class="cn">뉴스 및 업데이트</span>',
+
+        intro:"展会、新机型、交付里程碑与售后动态，了解中铸智能与铸造现场正在发生的事。",
+
+        hex:"最新动态",fAll:"全部",fExpo:"展会",fProduct:"产品",fCompany:"公司",featTag:"交付里程碑",
+
+        ctaTitle:'获取最新资料<span class="cn">产品样本、参数与报价</span>',ctaBtn:"联系我们 →"},
+
+    es:{nav1:"Máquinas",nav2:"Líneas completas",nav3:"Casos",nav4:"Noticias",nav5:"Contacto",navCta:"Cotización",crumbHome:"Inicio",crumb:"Noticias",
+
+        h1:'Noticias y novedades<span class="cn">新闻动态</span>',
+
+        intro:"Ferias, nuevos modelos, hitos de entrega y notas de posventa.",
+
+        hex:"Novedades",fAll:"Todo",fExpo:"Ferias",fProduct:"Productos",fCompany:"Empresa",featTag:"Hito de entrega",
+
+        ctaTitle:'Obtenga la ficha técnica<span class="cn">获取最新产品资料与报价</span>',ctaBtn:"Contacto →"},
+
+    hi:{nav1:"मशीनें",nav2:"टर्नकी लाइन",nav3:"केस",nav4:"समाचार",nav5:"संपर्क",navCta:"कोटेशन",crumbHome:"होम",crumb:"समाचार",
+
+        h1:'समाचार और अपडेट<span class="cn">新闻动态</span>',
+
+        intro:"प्रदर्शनियाँ, नए मॉडल, डिलीवरी माइलस्टोन और आफ्टरमार्केट अपडेट।",
+
+        hex:"अपडेट",fAll:"सभी",fExpo:"प्रदर्शनी",fProduct:"उत्पाद",fCompany:"कंपनी",featTag:"डिलीवरी माइलस्टोन",
+
+        ctaTitle:'लेटेस्ट डेटाशीट पाएं<span class="cn">获取最新产品资料与报价</span>',ctaBtn:"संपर्क करें →"}
+
+  };
+
+  function setLang(lang){
+
+    const d = I18N[lang] || I18N.en;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(d[k]!=null) el.textContent=d[k];});
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml; if(d[k]!=null) el.innerHTML=d[k];});
+
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('is-active', b.dataset.lang===lang));
+
+    try{localStorage.setItem('zoomzu-lang',lang);}catch(e){}
+
+  }
+
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+  let saved='en';
+
+  
+
+
+
+  document.querySelectorAll('.filter').forEach(f=>{
+
+    f.addEventListener('click',()=>{
+
+      document.querySelectorAll('.filter').forEach(x=>x.classList.remove('is-active'));
+
+      f.classList.add('is-active');
+
+      const v=f.dataset.filter;
+
+      document.querySelectorAll('.item').forEach(c=>{c.style.display=(v==='all'||c.dataset.filter===v)?'':'none';});
+
+    });
+
+  });
+
+
+
+  const nav=document.getElementById('nav');
+
+  const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>12);
+
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+
+  document.querySelectorAll('[data-reveal]').forEach((el,i)=>{el.style.transitionDelay=`${Math.min(i*50,220)}ms`;io.observe(el);});
+
+})();
+
+</script>
+
+
+
+<script>
+
+(function(){
+
+  /* mobile menu */
+
+  const burger = document.querySelector('.nav__burger');
+
+  const drawer = document.getElementById('navDrawer');
+
+  /* harden: always attach the drawer to <body> so no ancestor can become its containing block */
+
+  if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer);
+
+  if (burger && drawer) {
+
+    const setOpen = (open) => {
+
+      document.body.classList.toggle('menu-open', open);
+
+      burger.setAttribute('aria-expanded', String(open));
+
+      drawer.setAttribute('aria-hidden', String(!open));
+
+    };
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  }
+
+
+
+  /* language buttons also valid inside the drawer (delegate to the header switcher) */
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+    b.addEventListener('click', () => {
+
+      const target = document.querySelector('.lang button[data-lang="' + b.dataset.lang + '"]');
+
+      if (target) target.click();
+
+    });
+
+  });
+
+
+
+  /* drawer-lang buttons: reflect active state */
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+    b.addEventListener('click', () => {
+
+      document.querySelectorAll('.nav__drawer-lang button').forEach(x => x.classList.remove('is-active'));
+
+      b.classList.add('is-active');
+
+    });
+
+  });
+
+
+
+  /* close menu when tapping outside the drawer */
+
+  document.addEventListener('click', (e) => {
+
+    if (!document.body.classList.contains('menu-open')) return;
+
+    if (e.target.closest('.nav__drawer') || e.target.closest('.nav__burger')) return;
+
+    document.body.classList.remove('menu-open');
+
+    if (burger) { burger.setAttribute('aria-expanded','false'); }
+
+    if (drawer) { drawer.setAttribute('aria-hidden','true'); }
+
+  });
+
+
+
+  /* swipe hint above scrollable tables */
+
+  document.querySelectorAll('.table-wrap').forEach(w => {
+
+    if (w.previousElementSibling && w.previousElementSibling.classList.contains('swipe-hint')) return;
+
+    const hint = document.createElement('p');
+
+    hint.className = 'swipe-hint';
+
+    hint.textContent = 'swipe to view';
+
+    w.parentNode.insertBefore(hint, w);
+
+  });
+
+})();
+
+</script>
+
+
+
+
+
+<a class="wa-float" href="https://wa.me/8613329922722?text=Hello%2C%20I%20am%20interested%20in%20ZOOMZU%20foundry%20molding%20machines.%20My%20casting%3A%20"
+
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+
+  <span>WhatsApp</span>
+
+</a>
+
+
+
+<script src="/assets/lang.js"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>
+

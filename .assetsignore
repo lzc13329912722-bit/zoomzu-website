@@ -1,0 +1,10 @@
+# Exclude non-public files from Cloudflare Workers Assets bundle
+worker.js
+wrangler.jsonc
+wrangler.toml
+.gitignore
+.assetsignore
+.git
+.wrangler
+_audit
+README.md

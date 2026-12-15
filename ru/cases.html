@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Foundry Installation Cases | ZOOMZU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Devanagari:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+  :root{
+
+    --blue:#1B4D8C; --blue-deep:#173F73; --blue-band:#1E4E7E;
+
+    --blue-tint:#EAF1F9; --blue-tint-2:#F4F8FC;
+
+    --orange:#E8952E; --orange-soft:#FDF2E3;
+
+    --ink:#1A1A1A; --muted:#5B6775; --line:#D8E2EE;
+
+    --sans:"Inter","Noto Sans SC","Noto Sans Devanagari","PingFang SC","Microsoft YaHei",sans-serif;
+
+    --pad:clamp(22px,4.4vw,72px);
+
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{scroll-behavior:smooth}
+
+  body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+  a{color:inherit;text-decoration:none}
+
+  ::selection{background:var(--orange);color:#fff}
+
+
+
+  .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:24px;padding:14px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+
+  .nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(27,77,140,.06)}
+
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+  .brand__mark{width:38px;height:38px}
+
+  .brand__text{display:flex;flex-direction:column;line-height:1}
+
+  .brand__text b{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+
+  .brand__text i{font-style:normal;font-family:"Inter",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--orange);margin-top:5px}
+
+  .nav__links{display:flex;gap:24px;align-items:center;margin-left:auto}
+
+  .nav__links a{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#2C3A4B;position:relative;padding:4px 0;transition:color .25s}
+
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+
+  .nav__links a:hover{color:var(--blue)} .nav__links a:hover::after{width:100%}
+
+  .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);padding:3px;background:#fff}
+
+  .lang button{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 9px;cursor:pointer;transition:.2s}
+
+  .lang button:hover{color:var(--blue)}
+
+  .lang button.is-active{background:var(--blue);color:#fff}
+
+  .nav__cta{background:var(--blue);color:#fff;padding:12px 20px;font-family:"Noto Sans SC",sans-serif;font-size:13.5px;letter-spacing:.06em;transition:.3s;flex:0 0 auto}
+
+  .nav__cta:hover{background:var(--blue-deep)}
+
+
+
+  .head{position:relative;padding:150px var(--pad) 52px;background:linear-gradient(180deg,var(--blue-tint-2),#fff)}
+
+  .head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+
+  .head__inner{max-width:1560px;margin:0 auto}
+
+  .crumb{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px}
+
+  .crumb a:hover{color:var(--blue)} .crumb span{color:var(--orange)}
+
+  .head h1{margin-top:22px;font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.03em;color:var(--blue)}
+
+  .head h1 .cn{display:block;margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:.08em;color:var(--orange);line-height:1.5}
+
+  .head p{margin-top:22px;max-width:64ch;font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:1.9;color:var(--muted)}
+
+
+
+  .sec{padding:clamp(56px,7vw,96px) var(--pad)}
+
+  .sec__inner{max-width:1560px;margin:0 auto}
+
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--blue);padding-bottom:16px}
+
+  .sec-head h2{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:var(--blue)}
+
+  .sec-head h2 i{display:block;margin-top:8px;font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+
+  .hex{display:inline-block;background:var(--orange);color:#fff;font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+
+
+  /* filters */
+
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+
+  .filter{border:1px solid var(--line);background:#fff;padding:10px 18px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--blue);cursor:pointer;transition:.2s}
+
+  .filter:hover{border-color:var(--blue)}
+
+  .filter.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+
+
+  /* featured */
+
+  .featured{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;margin-top:34px;border:1px solid var(--line);background:#fff}
+
+  .featured img{display:block;width:100%;height:100%;object-fit:cover;min-height:300px}
+
+  .featured__body{padding:clamp(22px,3vw,44px)}
+
+  .featured__body .tag{font-family:"Inter",sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+
+  .featured__body h3{margin-top:12px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:clamp(20px,2.2vw,28px);font-weight:700;color:var(--blue);line-height:1.3}
+
+  .featured__body p{margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:14px;line-height:1.85;color:var(--muted)}
+
+  .featured__meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+
+
+
+  /* grid */
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+
+  .card{background:#fff;display:flex;flex-direction:column}
+
+  .card__media{position:relative}
+
+  .card__media img{display:block;width:100%;height:210px;object-fit:cover}
+
+  .card__tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--blue);font-family:"Inter",sans-serif;font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px}
+
+  .card__body{padding:20px 22px 26px;display:flex;flex-direction:column;flex:1}
+
+  .card__body .meta{font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+
+  .card__body h3{margin-top:10px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:17px;font-weight:700;color:var(--blue);line-height:1.35}
+
+  .card__body p{margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;line-height:1.8;color:var(--muted)}
+
+  .card__body .link{margin-top:auto;padding-top:18px;font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+
+  .card__body .link:hover{color:var(--orange)}
+
+
+
+  .note{margin-top:20px;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);line-height:1.8}
+
+
+
+  .cta{background:var(--blue-band);color:#fff;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);padding:74px var(--pad) 60px}
+
+  .cta__inner{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+
+  .cta h2{font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.02em}
+
+  .cta h2 .cn{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.08em}
+
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 28px;font-family:"Noto Sans SC",sans-serif;font-size:14.5px;transition:.3s}
+
+  .cta .btn:hover{background:#f0a344;transform:translateY(-1px)}
+
+
+
+  footer{background:var(--blue-deep);color:rgba(255,255,255,.8);padding:56px var(--pad) 28px}
+
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;max-width:1560px;margin:0 auto}
+
+  .foot h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;margin-bottom:16px}
+
+  .foot h4::after{content:"";display:block;width:24px;height:2px;background:var(--orange);margin-top:10px}
+
+  .foot p,.foot a{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:2;color:rgba(255,255,255,.75)}
+
+  .foot a:hover{color:var(--orange)}
+
+  .foot__bottom{max-width:1560px;margin:44px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+
+  [data-reveal].in{opacity:1;transform:none}
+
+
+
+  @media (max-width:1120px){ .nav__links{display:none} .lang{margin-left:auto} }
+
+  @media (max-width:980px){
+
+    .featured{grid-template-columns:1fr}
+
+    .grid{grid-template-columns:1fr 1fr}
+
+  }
+
+  @media (max-width:820px){
+
+    .nav{gap:12px}.nav__cta{display:none}
+
+    .head{padding-top:120px}
+
+    .grid{grid-template-columns:1fr}
+
+    .cta__inner{flex-direction:column;align-items:flex-start}
+
+    .foot{grid-template-columns:1fr;gap:26px}
+
+    .foot__bottom{flex-direction:column}
+
+  }
+
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important} }
+
+
+
+  /* ---------- mobile pass ---------- */
+
+  html{scroll-padding-top:84px}
+
+  .nav__burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;flex:0 0 44px;position:relative}
+
+  .nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--blue);transition:.25s}
+
+  .nav__burger span:nth-child(1){top:15px}
+
+  .nav__burger span:nth-child(2){top:21px}
+
+  .nav__burger span:nth-child(3){top:27px}
+
+  body.menu-open .nav__burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+
+  body.menu-open .nav__burger span:nth-child(2){opacity:0}
+
+  body.menu-open .nav__burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  .nav__drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:#fff;z-index:59;
+
+    padding:86px 26px 28px;display:flex;flex-direction:column;gap:2px;
+
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+
+    box-shadow:-20px 0 50px rgba(27,77,140,.14);border-left:1px solid var(--line);overflow-y:auto}
+
+  body.menu-open .nav__drawer{transform:none}
+
+  .nav__drawer a{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:500;color:var(--blue);padding:14px 4px;border-bottom:1px solid var(--line)}
+
+  .nav__drawer a:active{color:var(--orange)}
+
+  .nav__drawer-cta{margin-top:22px;background:var(--blue);color:#fff !important;text-align:center;padding:16px !important;border:0 !important;font-size:15px !important}
+
+  .nav__drawer-lang{display:flex;gap:8px;margin-top:22px}
+
+  .nav__drawer-lang button{flex:1;border:1px solid var(--line);background:#fff;padding:12px 0;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+
+  .nav__drawer-lang button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .swipe-hint{display:none;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+
+  @media (max-width:1120px){
+
+    .nav__burger{display:block}
+
+    .nav__links{display:none}
+
+  }
+
+  @media (max-width:820px){
+
+    .swipe-hint{display:block}
+
+    .wa-float{bottom:calc(20px + env(safe-area-inset-bottom))}
+
+    .field input,.field select,.field textarea{font-size:16px}
+
+  }
+
+
+
+
+
+  /* mobile pass 2 */
+
+  body.menu-open{overflow:hidden}
+
+  @media (max-width:820px){
+
+    .nav > .lang{display:none}
+
+    .hero__video{display:none}
+
+    .hero__media{background:url(/assets/hero-poster.jpg) center/cover no-repeat}
+
+  }
+
+
+
+
+
+  /* mobile fix: drawer must live outside the header (backdrop-filter creates a containing block) */
+
+  body.menu-open::before{content:"";position:fixed;inset:0;background:rgba(21,20,15,.35);z-index:58}
+
+  .hero__poster-m{display:none}
+
+  @media (max-width:820px){
+
+    .hero__media{display:none!important}
+
+    .hero__poster-m{display:block;width:100%;height:auto;margin-top:26px;border:1px solid var(--line);background:#fff}
+
+    .actions{flex-direction:column;align-items:stretch}
+
+    .actions .btn{width:100%;justify-content:center}
+
+  }
+
+
+
+
+
+  /* floating WhatsApp */
+
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:9px;
+
+    background:#fff;border:1px solid var(--line);padding:12px 16px;
+
+    box-shadow:0 10px 30px rgba(27,77,140,.16);
+
+    font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+
+    color:var(--blue);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+
+  .wa-float svg{width:20px;height:20px;color:#25D366;flex:0 0 20px}
+
+  .wa-float:hover{transform:translateY(-2px);border-color:#25D366;box-shadow:0 14px 34px rgba(37,211,102,.22)}
+
+  @media (max-width:640px){ .wa-float span{display:none} .wa-float{padding:14px;border-radius:50%} }
+
+
+
+.brand img.brand-mark{width:40px;height:auto;display:block}
+
+
+
+.sec{padding-top:24px!important}
+
+.sec-head{margin-top:0!important;margin-bottom:18px}
+
+.filters{display:none!important}
+
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;margin:44px 0 10px}
+
+.pager .filter{min-width:46px;height:46px;border:1px solid #D8E2EE;background:#fff;color:#1B4D8C;font:600 13px/1 Inter,sans-serif;cursor:pointer;transition:.2s}
+
+.pager .filter:hover{border-color:#1B4D8C}
+
+.pager .filter.is-active{background:#1B4D8C;border-color:#1B4D8C;color:#fff}
+
+</style>
+
+<meta name="description" content="印度、南亚与中国铸造厂的真实交付案例：Molding线、整线项目与铸件展示。">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="Foundry Installation Cases | ZOOMZU">
+
+<meta property="og:description" content="印度、南亚与中国铸造厂的真实交付案例：Molding线、整线项目与铸件展示。">
+
+<meta property="og:image" content="https://zoomzumachinery.com/assets/hero-poster.jpg">
+
+<meta name="theme-color" content="#1B4D8C">
+
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+
+<meta property="og:url" content="https://zoomzumachinery.com/cases.html">
+
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+
+<link rel="canonical" href="https://zoomzumachinery.com/ru/cases">
+
+<link rel="alternate" hreflang="en" href="https://zoomzumachinery.com/en/cases">
+
+<link rel="alternate" hreflang="zh" href="https://zoomzumachinery.com/zh/cases">
+
+<link rel="alternate" hreflang="hi" href="https://zoomzumachinery.com/hi/cases">
+
+<link rel="alternate" hreflang="ur" href="https://zoomzumachinery.com/ur/cases">
+
+<link rel="alternate" hreflang="ar" href="https://zoomzumachinery.com/ar/cases">
+
+<link rel="alternate" hreflang="es" href="https://zoomzumachinery.com/es/cases">
+
+<link rel="alternate" hreflang="ru" href="https://zoomzumachinery.com/ru/cases">
+
+<link rel="alternate" hreflang="tr" href="https://zoomzumachinery.com/tr/cases">
+
+<link rel="alternate" hreflang="id" href="https://zoomzumachinery.com/id/cases">
+
+<link rel="alternate" hreflang="th" href="https://zoomzumachinery.com/th/cases">
+
+<link rel="alternate" hreflang="vi" href="https://zoomzumachinery.com/vi/cases">
+
+<link rel="alternate" hreflang="ko" href="https://zoomzumachinery.com/ko/cases">
+
+<link rel="alternate" hreflang="x-default" href="https://zoomzumachinery.com/en/cases">
+
+</head>
+
+<body>
+
+
+
+<header class="nav" id="nav">
+  <a class="brand" href="./">
+    <img class="brand-mark" src="../assets/logo-mark.png" alt="ZOOMZU 中铸智能" width="40" height="44">
+    <span class="brand__text"><b>中铸智能</b><i>ZOOMZU</i></span>
+  </a>
+    <nav class="nav__links">
+    <a href="product-page" data-i18n="nav1">Оборудование</a>
+    <a href="line-solutions" data-i18n="nav2">Линии под ключ</a>
+    <a href="cases" data-i18n="nav3">Проекты</a>
+    <a href="news" data-i18n="nav4">Новости</a>
+    <a href="contact" data-i18n="nav5">Контакты</a>
+  </nav>
+  <button class="nav__burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  <div id="langSwitch"></div>
+  <a class="nav__cta" href="contact" data-i18n="navCta">Запросить расчёт</a>
+
+</header>
+
+
+
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+
+    <a href="product-page" data-i18n="nav1">Machines</a>
+
+    <a href="line-solutions" data-i18n="nav2">Turnkey lines</a>
+
+    <a href="cases" data-i18n="nav3">Cases</a>
+
+    <a href="news" data-i18n="nav4">News</a>
+
+    <a href="contact" data-i18n="nav5">Contact</a>
+
+    <a class="nav__drawer-cta" href="contact" data-i18n="navCta">Get a quote</a>
+
+  </div>
+
+
+
+
+
+<section class="head">
+
+  <div class="head__inner">
+
+    <div class="crumb"><a href="./" data-i18n="crumbHome">Главная</a> <span>/</span> <span data-i18n="crumb">Проекты</span></div>
+
+    <h1 data-i18n-html="h1">Избранные проекты<span class="cn">Примеры внедрения</span></h1>
+
+    <p data-i18n="intro">От отдельных машин до kompleks литейных линий — подборка установок в Индии, Южной Азии и Китае. Каждый проект начинается с образца отливки, а не с каталога.</p>
+
+  </div>
+
+</section>
+
+
+
+<section class="sec">
+
+  <div class="sec__inner">
+
+    <div class="sec-head">
+
+      <h2 data-reveal>Избранные проекты<i>Reference projects</i></h2>
+
+      <span class="hex" data-reveal data-i18n="hex">Обновления</span>
+
+    </div>
+
+
+
+    <div class="grid"><a class="card" href="case-1.html"><div class="card__media"><img src="/assets/case-india-4.jpg" alt="Литейный завод чёрного литья в Индия" loading="lazy"></div><div class="card__body"><div class="meta">Индия</div><h3>Литейный завод чёрного литья в Индия</h3><p>Оборудование ZOOMZU для автоматической формовки эксплуатируется более года на литейном заводе чёрного литья в Индия. Эта страница описывает только площадку: заказчик не называется, показатели производительности не приводятся.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-2.html"><div class="card__media"><img src="../../../assets/rev/case_india_new_plant_202610.jpg" alt="Новый литейный цех в Индия, октябрь 2026 года" loading="lazy"></div><div class="card__body"><div class="meta">2026-10 · Индия</div><h3>Новый литейный цех в Индия, октябрь 2026 года</h3><p>В октябре 2026 года оборудование ZOOMZU для автоматической формовки было введено в эксплуатацию в новом цехе литейного завода в Индия. На фотографиях показаны формовочная машина, формовочная линия и специалисты ZOOMZU на площадке. Название предприятия, модель машины и показатели выпуска не указываются.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-3.html"><div class="card__media"><img src="../../../assets/rev/case_brake_disc.jpg" alt="Данные по применению: автоматическая формовка тормозных дисков" loading="lazy"></div><div class="card__body"><div class="meta"></div><h3>Данные по применению: автоматическая формовка тормозных дисков</h3><p>Это данные по применению, а не кейс с указанием заказчика, и они не привязаны к какой-либо стране. Автоматическая формовочная машина с вертикальным прессованием может работать в паре с конвейером формовочных тележек и автоматической заливочной машиной. В этом применении бригаду можно сократить с примерно восьми–десяти человек до одного оператора; заполнение глубоких полостей превышает 98 процентов, а такие дефекты, как песчаные раковины и вспучивание, можно сократить более чем на 70 процентов.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-4.html"><div class="card__media"><img src="../../../assets/rev/case_thailand.jpg" alt="Автоматическая формовочная линия в Таиланд" loading="lazy"></div><div class="card__body"><div class="meta">5–6 2026-08 · Таиланд</div><h3>Автоматическая формовочная линия в Таиланд</h3><p>В августе 2026 года ZOOMZU сняла автоматическую формовочную линию на литейном заводе заказчика в Phanat Nikhom, Таиланд, в том числе работу формовочной машины и заливку. Заказчик не называется.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-5.html"><div class="card__media"><img src="../../../assets/rev/case_vietnam.jpg" alt="Монтаж и пусконаладка во Вьетнам" loading="lazy"></div><div class="card__body"><div class="meta">13 2026-09 · Вьетнам</div><h3>Монтаж и пусконаладка во Вьетнам</h3><p>В сентябре 2026 года на площадке заказчика во Вьетнам велись монтаж и пусконаладка. На фотографиях показаны формовочная линия и оборудование песчаной системы. Заказчик и город не называются.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-6.html"><div class="card__media"><img src="../../../assets/rev/case_fujian_1500.jpg" alt="Линия формовки 1500 × 1500 в Fujian" loading="lazy"></div><div class="card__body"><div class="meta">05–2026-09 · Fujian, Китай · Flask 1500 × 1500</div><h3>Линия формовки 1500 × 1500 в Fujian</h3><p>Это продолжающийся проект для одного заказчика в Fujian. Формовочная машина 1500 × 1500 (300/300) была поставлена первой и успешно введена в эксплуатацию на площадке в мае 2026 года; в публикации с площадки по этой линии указано, что уплотнение формы соответствовало требуемому стандарту. Затем в сентябре тому же заказчику была отгружена соответствующая автоматическая открытая тележечная линия. Заказчик не называется, и этот кейс не следует объединять с кейсом «красной машины» в Индия.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-7.html"><div class="card__media"><img src="../../../assets/rev/case_huizhou_850x1100.jpg" alt="Формовочная машина 850 × 1100 в Huizhou, Guangdong" loading="lazy"></div><div class="card__body"><div class="meta">8 2026-06 · Huizhou, Guangdong, Китай · Flask 850 × 1100</div><h3>Формовочная машина 850 × 1100 в Huizhou, Guangdong</h3><p>В июне 2026 года формовочная машина 850 × 1100 была зафиксирована в работе на литейном заводе в Huizhou, Guangdong, при изготовлении отливок. Заказчик не называется, конкретное наименование отливки не приводится.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-8.html"><div class="card__media"><img src="../../../assets/rev/case_shiyan_hubei.jpg" alt="SXH 550 × 650 введена в эксплуатацию в Shiyan, Hubei" loading="lazy"></div><div class="card__body"><div class="meta">10–2026-11 · Shiyan, Hubei, Китай · SXH 550 × 650</div><h3>SXH 550 × 650 введена в эксплуатацию в Shiyan, Hubei</h3><p>Формовочная машина ZOOMZU SXH 550 × 650 была установлена на площадке заказчика в Shiyan, Hubei в октябре 2026 года и в ноябре вводилась в производственную эксплуатацию, что зафиксировано на видео с площадки от 12 ноября 2026 года, озаглавленном как «монтаж и пуск в процессе». Заказчик не называется.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-9.html"><div class="card__media"><img src="../../../assets/rev/case_sxh700x800_new_machine.jpg" alt="Формовочная машина SXH 700 × 800 установлена в Botou, Hebei" loading="lazy"></div><div class="card__body"><div class="meta">10–2026-11 · Botou, Hebei, Китай · SXH 700 × 800</div><h3>Формовочная машина SXH 700 × 800 установлена в Botou, Hebei</h3><p>Формовочная машина SXH 700 × 800, отгруженная в октябре 2026 года на литейный завод в Botou, Hebei, в ноябре была установлена и работала в цехе заказчика. В публикации с площадки по этой линии отмечено, что с установкой новой машины выпуск удвоился. Заказчик не называется.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-10.html"><div class="card__media"><img src="../../../assets/rev/case_app_850x950_injection_parts.jpg" alt="Формовочная машина 850 × 950 в Lishui, Zhejiang, для отливок термопластавтоматов" loading="lazy"></div><div class="card__body"><div class="meta">2026-09 · Lishui, Zhejiang, Китай · Flask 850 × 950</div><h3>Формовочная машина 850 × 950 в Lishui, Zhejiang, для отливок термопластавтоматов</h3><p>Формовочная машина 850 × 950 с выкатом нижней опоки и установкой стержней, отгруженная в Lishui, Zhejiang в сентябре 2026 года, работает на площадке заказчика и выпускает собственные отливки для термопластавтоматов. В публикации с площадки по этой линии указано, что на каждую форму заливается около 120–180 кг чугуна. Заказчик не называется.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-11.html"><div class="card__media"><img src="../../../assets/rev/case_app_pipe_valve.jpg" alt="Автоматизированная формовка фитингов и клапанов" loading="lazy"></div><div class="card__body"><div class="meta">17 2026-06</div><h3>Автоматизированная формовка фитингов и клапанов</h3><p>На фотографиях показана автоматизированная формовка фитингов и клапанов. Заказчик и место не называются.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-12.html"><div class="card__media"><img src="../../../assets/rev/case_sxh610x710_production.jpg" alt="Формовочная машина SXH 610 × 710 в производстве" loading="lazy"></div><div class="card__body"><div class="meta">26 2026-10 · SXH 610 × 710</div><h3>Формовочная машина SXH 610 × 710 в производстве</h3><p>Показана работа формовочной машины ZOOMZU SXH 610 × 710 в цехе заказчика, в тот же визит зафиксирована заливка. Согласно публикации с площадки по этой линии, формы изготавливаются во второй половине дня, а заливаются вечером; на каждую форму заливается около 80–100 кг чугуна, в день изготавливается около 200 форм и заливается примерно 15–20 тонн чугуна. Заказчик и место не называются.</p><span class="link">Смотреть проект →</span></div></a><a class="card" href="case-13.html"><div class="card__media"><img src="../../../assets/rev/case_akshay_visit.jpg" alt="Визит в Akshay в Индия" loading="lazy"></div><div class="card__body"><div class="meta">20 2026-03 · Индия</div><h3>Визит в Akshay в Индия</h3><p>Команда ZOOMZU посетила компанию Akshay в Индия: состоялись обсуждения в цехе и групповое фото перед машиной ZOOMZU. Это запись о визите, и она не является тем же материалом, что и другие кейсы по Индия.</p><span class="link">Смотреть проект →</span></div></a>
+
+    </div>
+
+  </div>
+
+  <nav class="pager" id="revPager" aria-label="Pagination"></nav>
+
+</section>
+
+
+
+<section class="cta">
+
+  <div class="cta__inner">
+
+    <h2 data-i18n-html="ctaTitle">Расскажите о вашей отливке<span class="cn">Расскажите об отливке и плановом выпуске</span></h2>
+
+    <a class="btn" href="contact" data-i18n="ctaBtn">Запросить предложение →</a>
+
+  </div>
+
+</section>
+
+
+
+<footer>
+  <div class="foot">
+    <div>
+      <h4>Guangdong Zhongzhu Intelligent Equipment Co., Ltd.</h4>
+      <p>Производитель оборудования для автоматизации литейного производства<br>Формовочные машины · участки подготовки песка · дробеструйная очистка · линии под ключ</p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p>Контакт: Liu Zechang (руководитель по продажам и проектам за рубежом)<br>WhatsApp / тел.: +86 133 2991 2722<br>WeChat: Liu13329912722<br>E-mail: jack@zoomzumachinery.com<br>Офис: 10F, Yunling Digital Park, No.4 Furong Ave, Huadu, Guangzhou</p>
+    </div>
+    <div>
+      <h4>Производственная площадка</h4>
+      <p>Guangzhou, China<br>Глобальная сеть продаж · послепродажное обслуживание</p>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <span>© 2026 Guangdong Zhongzhu Intelligent Equipment Co., Ltd. ZOOMZU</span>
+    <span>Номер ICP: [в процессе оформления]</span>
+  </div>
+</footer>
+
+
+
+<script>
+
+(function(){
+
+  const I18N = {
+
+    en:{nav1:"Machines",nav2:"Turnkey lines",nav3:"Cases",nav4:"News",nav5:"Contact",navCta:"Get a quote",crumbHome:"Home",crumb:"Cases",
+
+        h1:'Избранные проекты<span class="cn">真实案例</span>',
+
+        intro:"От отдельных машин до kompleks литейных линий — подборка установок в Индии, Южной Азии и Китае. Каждый проект начинается с образца отливки, а не с каталога.",
+
+        hex:"Примеры внедрения",fAll:"All",fLine:"Turnkey lines",fTag:"Featured · Turnkey line",
+
+        ctaTitle:'Расскажите о вашей отливке<span class="cn">告诉我们你的铸件与产能目标</span>',ctaBtn:"Запросить предложение →"},
+
+    zh:{nav1:"造型机设备",nav2:"整线解决方案",nav3:"真实案例",nav4:"新闻动态",nav5:"联系我们",navCta:"快速获取方案",crumbHome:"首页",crumb:"真实案例",
+
+        h1:'真实案例<span class="cn">Избранные проекты</span>',
+
+        intro:"从单机到整线，覆盖印度、南亚与中国的交付案例。每个项目都从一件铸件样品开始，而不是从画册开始。",
+
+        hex:"案例展示",fAll:"全部",fLine:"整线",fTag:"精选 · 整线交付",
+
+        ctaTitle:'告诉我们你的铸件<span class="cn">产能目标与现有厂房条件</span>',ctaBtn:"获取报价 →"},
+
+    es:{nav1:"Máquinas",nav2:"Líneas completas",nav3:"Casos",nav4:"Noticias",nav5:"Contacto",navCta:"Cotización",crumbHome:"Inicio",crumb:"Casos",
+
+        h1:'Instalaciones seleccionadas<span class="cn">真实案例</span>',
+
+        intro:"Desde máquinas individuales hasta líneas completas — instalaciones en Индия, Asia del Sur y Китай.",
+
+        hex:"Casos",fAll:"Todos",fLine:"Líneas completas",fTag:"Destacado · Línea completa",
+
+        ctaTitle:'Cuéntenos su pieza<span class="cn">告诉我们你的铸件与产能目标</span>',ctaBtn:"Solicitar cotización →"},
+
+    hi:{nav1:"मशीनें",nav2:"टर्नकी लाइन",nav3:"केस",nav4:"समाचार",nav5:"संपर्क",navCta:"कोटेशन",crumbHome:"होम",crumb:"केस",
+
+        h1:'चयनित इंस्टॉलेशन<span class="cn">真实案例</span>',
+
+        intro:"एकल मशीन से पूरी फाउंड्री लाइन तक — भारत, दक्षिण एशिया और चीन में इंस्टॉलेशन।",
+
+        hex:"केस स्टडीज़",fAll:"सभी",fLine:"टर्नकी लाइन",fTag:"फीचर्ड · टर्नकी लाइन",
+
+        ctaTitle:'अपनी कास्टिंग बताएं<span class="cn">告诉我们你的铸件与产能目标</span>',ctaBtn:"कोटेशन पाएं →"}
+
+  };
+
+  function setLang(lang){
+
+    const d = I18N[lang] || I18N.en;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(d[k]!=null) el.textContent=d[k];});
+
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml; if(d[k]!=null) el.innerHTML=d[k];});
+
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('is-active', b.dataset.lang===lang));
+
+    try{localStorage.setItem('zoomzu-lang',lang);}catch(e){}
+
+  }
+
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+  let saved='en';
+
+  
+
+
+
+  /* filters */
+
+  document.querySelectorAll('.filter').forEach(f=>{
+
+    f.addEventListener('click',()=>{
+
+      document.querySelectorAll('.filter').forEach(x=>x.classList.remove('is-active'));
+
+      f.classList.add('is-active');
+
+      const v=f.dataset.filter;
+
+      document.querySelectorAll('.card').forEach(c=>{
+
+        c.style.display = (v==='all' || c.dataset.filter===v) ? '' : 'none';
+
+      });
+
+    });
+
+  });
+
+
+
+  const nav=document.getElementById('nav');
+
+  const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>12);
+
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+
+  document.querySelectorAll('[data-reveal]').forEach((el,i)=>{el.style.transitionDelay=`${Math.min(i*50,220)}ms`;io.observe(el);});
+
+})();
+
+</script>
+
+
+
+<script>
+
+(function(){
+
+  /* mobile menu */
+
+  const burger = document.querySelector('.nav__burger');
+
+  const drawer = document.getElementById('navDrawer');
+
+  /* harden: always attach the drawer to <body> so no ancestor can become its containing block */
+
+  if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer);
+
+  if (burger && drawer) {
+
+    const setOpen = (open) => {
+
+      document.body.classList.toggle('menu-open', open);
+
+      burger.setAttribute('aria-expanded', String(open));
+
+      drawer.setAttribute('aria-hidden', String(!open));
+
+    };
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+
+  }
+
+
+
+  /* language buttons also valid inside the drawer (delegate to the header switcher) */
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+    b.addEventListener('click', () => {
+
+      const target = document.querySelector('.lang button[data-lang="' + b.dataset.lang + '"]');
+
+      if (target) target.click();
+
+    });
+
+  });
+
+
+
+  /* drawer-lang buttons: reflect active state */
+
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+
+    b.addEventListener('click', () => {
+
+      document.querySelectorAll('.nav__drawer-lang button').forEach(x => x.classList.remove('is-active'));
+
+      b.classList.add('is-active');
+
+    });
+
+  });
+
+
+
+  /* close menu when tapping outside the drawer */
+
+  document.addEventListener('click', (e) => {
+
+    if (!document.body.classList.contains('menu-open')) return;
+
+    if (e.target.closest('.nav__drawer') || e.target.closest('.nav__burger')) return;
+
+    document.body.classList.remove('menu-open');
+
+    if (burger) { burger.setAttribute('aria-expanded','false'); }
+
+    if (drawer) { drawer.setAttribute('aria-hidden','true'); }
+
+  });
+
+
+
+  /* swipe hint above scrollable tables */
+
+  document.querySelectorAll('.table-wrap').forEach(w => {
+
+    if (w.previousElementSibling && w.previousElementSibling.classList.contains('swipe-hint')) return;
+
+    const hint = document.createElement('p');
+
+    hint.className = 'swipe-hint';
+
+    hint.textContent = 'swipe to view';
+
+    w.parentNode.insertBefore(hint, w);
+
+  });
+
+})();
+
+</script>
+
+
+
+
+
+<a class="wa-float" href="https://wa.me/8613329922722?text=Hello%2C%20I%20am%20interested%20in%20ZOOMZU%20foundry%20molding%20machines.%20My%20casting%3A%20"
+
+   target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+
+  <span>WhatsApp</span>
+
+</a>
+
+
+
+<script src="/assets/lang.js"></script>
+
+<script>(function(){var cards=[].slice.call(document.querySelectorAll(".grid .card"));var per=6,pages=Math.ceil(cards.length/per),cur=1,pager=document.getElementById("revPager");function go(n){cur=n;cards.forEach(function(c,i){c.style.display=(i>=(cur-1)*per&&i<cur*per)?"":"none"});pager.innerHTML="";for(var i=1;i<=pages;i++){var b=document.createElement("button");b.className="filter"+(i===cur?" is-active":"");b.textContent=i;b.onclick=function(){go(+this.textContent)};pager.appendChild(b);}}go(1);})();</script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>
+

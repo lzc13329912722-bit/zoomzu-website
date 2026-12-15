@@ -1,0 +1,95 @@
+{
+  "sitemap_total": 444,
+  "pages_ok": 444,
+  "pages_failed": 0,
+  "failed_pages_list": [],
+  "extra_404_pages": [
+    {
+      "path": "/en/404.html",
+      "status": 200,
+      "bytes": 1139,
+      "error": ""
+    },
+    {
+      "path": "/zh/404.html",
+      "status": 200,
+      "bytes": 1143,
+      "error": ""
+    },
+    {
+      "path": "/hi/404.html",
+      "status": 200,
+      "bytes": 1198,
+      "error": ""
+    },
+    {
+      "path": "/es/404.html",
+      "status": 200,
+      "bytes": 1155,
+      "error": ""
+    },
+    {
+      "path": "/ar/404.html",
+      "status": 200,
+      "bytes": 1187,
+      "error": ""
+    },
+    {
+      "path": "/ru/404.html",
+      "status": 200,
+      "bytes": 1193,
+      "error": ""
+    },
+    {
+      "path": "/tr/404.html",
+      "status": 200,
+      "bytes": 1150,
+      "error": ""
+    },
+    {
+      "path": "/vi/404.html",
+      "status": 200,
+      "bytes": 1166,
+      "error": ""
+    },
+    {
+      "path": "/id/404.html",
+      "status": 200,
+      "bytes": 1160,
+      "error": ""
+    },
+    {
+      "path": "/th/404.html",
+      "status": 200,
+      "bytes": 1182,
+      "error": ""
+    },
+    {
+      "path": "/ur/404.html",
+      "status": 200,
+      "bytes": 1161,
+      "error": ""
+    },
+    {
+      "path": "/ko/404.html",
+      "status": 200,
+      "bytes": 1182,
+      "error": ""
+    }
+  ],
+  "assets_total_discovered": 103,
+  "assets_ok": 102,
+  "assets_failed": 1,
+  "assets_total_bytes": 53237500,
+  "failed_assets_list": [
+    {
+      "path": "/assets/style.css",
+      "url": "https://zoomzumachinery.com/assets/style.css",
+      "status": 404,
+      "bytes": 1078,
+      "content_type": "text/html",
+      "local_path": "assets/style.css",
+      "error": "HTTP 404"
+    }
+  ]
+}

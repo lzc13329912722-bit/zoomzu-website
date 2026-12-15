@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>턴키 주조 라인 및 모래 처리 설비 | ZOOMZU</title>
+<style>
+  :root{
+    --blue:#1B4D8C; --blue-deep:#173F73; --blue-band:#1E4E7E;
+    --blue-tint:#EAF1F9; --blue-tint-2:#F4F8FC;
+    --orange:#E8952E; --orange-soft:#FDF2E3;
+    --ink:#1A1A1A; --muted:#5B6775; --line:#D8E2EE;
+    --sans:"Inter","Noto Sans SC","Noto Sans Devanagari","PingFang SC","Microsoft YaHei",sans-serif;
+    --pad:clamp(22px,4.4vw,72px);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#fff;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--orange);color:#fff}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:24px;padding:14px var(--pad);background:rgba(255,255,255,.97);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  .nav.is-scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px rgba(27,77,140,.06)}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+  .brand__mark{width:38px;height:38px}
+  .brand__text{display:flex;flex-direction:column;line-height:1}
+  .brand__text b{font-family:"Noto Sans SC",sans-serif;font-size:18px;font-weight:900;color:var(--blue);letter-spacing:.06em}
+  .brand__text i{font-style:normal;font-family:"Inter",sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.34em;color:var(--orange);margin-top:5px}
+  .nav__links{display:flex;gap:26px;align-items:center;margin-left:auto}
+  .nav__links a{font-family:"Noto Sans SC",sans-serif;font-size:14px;color:#2C3A4B;position:relative;padding:4px 0;transition:color .25s}
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--orange);transition:width .3s}
+  .nav__links a:hover{color:var(--blue)} .nav__links a:hover::after{width:100%}
+  .lang{display:flex;align-items:center;gap:2px;border:1px solid var(--line);padding:3px;background:#fff}
+  .lang button{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;border:0;background:transparent;color:var(--muted);padding:7px 9px;cursor:pointer;transition:.2s}
+  .lang button:hover{color:var(--blue)}
+  .lang button.is-active{background:var(--blue);color:#fff}
+  .nav__cta{background:var(--blue);color:#fff;padding:12px 20px;font-family:"Noto Sans SC",sans-serif;font-size:13.5px;letter-spacing:.06em;transition:.3s;flex:0 0 auto}
+  .nav__cta:hover{background:var(--blue-deep)}
+
+  /* head */
+  .head{position:relative;padding:150px var(--pad) 56px;background:linear-gradient(180deg,var(--blue-tint-2),#fff)}
+  .head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+  .head__inner{max-width:1560px;margin:0 auto}
+  .crumb{font-family:"Inter",sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px}
+  .crumb a:hover{color:var(--blue)} .crumb span{color:var(--orange)}
+  .head h1{margin-top:22px;font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.03em;color:var(--blue)}
+  .head h1 .cn{display:block;margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:clamp(16px,1.6vw,22px);font-weight:500;letter-spacing:.08em;color:var(--orange);line-height:1.5}
+  .head p{margin-top:22px;max-width:64ch;font-family:"Noto Sans SC",sans-serif;font-size:15.5px;line-height:1.9;color:var(--muted)}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+  .chip{border:1px solid var(--line);padding:10px 18px;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--blue);background:#fff}
+
+  /* section head */
+  .sec{padding:clamp(70px,9vw,120px) var(--pad)}
+  .sec--tint{background:var(--blue-tint-2)}
+  .sec__inner{max-width:1560px;margin:0 auto}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--blue);padding-bottom:16px}
+  .sec-head h2{font-family:"Noto Sans SC",sans-serif;font-size:clamp(24px,2.6vw,34px);font-weight:900;color:var(--blue)}
+  .sec-head h2 i{display:block;margin-top:8px;font-style:normal;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+  .hex{display:inline-block;background:var(--orange);color:#fff;font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 20px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+  /* flow */
+  .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}
+  .flow__step{padding:24px 16px 0 0;position:relative}
+  .flow__step::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;background:var(--orange);transform:rotate(45deg)}
+  .flow__step b{display:block;font-family:"Inter",sans-serif;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.1em}
+  .flow__step h3{margin-top:10px;font-family:"Inter","Noto Sans SC",sans-serif;font-size:15px;font-weight:700;color:var(--blue);line-height:1.35}
+  .flow__step h3 span{display:block;margin-top:4px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+  .flow__step p{margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:12px;line-height:1.7;color:var(--muted)}
+
+  /* capability */
+  .cap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:44px}
+  .cap__media{border:1px solid var(--line);background:#fff;position:relative;padding:0;overflow:hidden}
+  .cap__media img{display:block;width:100%;height:auto}
+  .cap__badge{position:absolute;left:0;top:0;background:var(--blue);color:#fff;font-family:"Inter",sans-serif;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:8px 14px}
+  .cap__list{display:grid;gap:0}
+  .cap__item{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .cap__item:first-child{border-top:1px solid var(--line)}
+  .cap__item b{font-family:"Inter",sans-serif;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.1em}
+  .cap__item h3{font-family:"Inter","Noto Sans SC",sans-serif;font-size:17px;font-weight:700;color:var(--blue)}
+  .cap__item h3 span{display:inline-block;margin-left:8px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+  .cap__item p{margin-top:8px;font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.8;color:var(--muted)}
+
+  /* delivery rows */
+  .deliver{margin-top:36px}
+  .deliver__row{display:grid;grid-template-columns:70px 1.1fr 1.4fr 130px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:.3s}
+  .deliver__row:first-child{border-top:1px solid var(--line)}
+  .deliver__row:hover{padding-left:10px;border-bottom-color:var(--orange)}
+  .deliver__row b{font-family:"Inter",sans-serif;font-size:12px;font-weight:700;color:var(--orange);letter-spacing:.12em}
+  .deliver__row h3{font-family:"Inter","Noto Sans SC",sans-serif;font-size:17px;font-weight:700;color:var(--blue)}
+  .deliver__row p{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:1.8;color:var(--muted)}
+  .deliver__row span{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.1em;text-align:right}
+
+  /* cta */
+  .cta{position:relative;background:var(--blue-band);color:#fff;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);padding:74px var(--pad) 60px}
+  .cta__inner{max-width:1560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .cta h2{font-family:"Inter","Noto Sans SC",sans-serif;font-weight:700;font-size:clamp(26px,3vw,40px);line-height:1.15;letter-spacing:-.02em}
+  .cta h2 .cn{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);letter-spacing:.08em}
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 28px;font-family:"Noto Sans SC",sans-serif;font-size:14.5px;transition:.3s}
+  .cta .btn:hover{background:#f0a344;transform:translateY(-1px)}
+
+  /* footer */
+  footer{background:var(--blue-deep);color:rgba(255,255,255,.8);padding:56px var(--pad) 28px}
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;max-width:1560px;margin:0 auto}
+  .foot h4{font-family:"Noto Sans SC",sans-serif;font-size:13px;font-weight:700;letter-spacing:.16em;color:#fff;margin-bottom:16px}
+  .foot h4::after{content:"";display:block;width:24px;height:2px;background:var(--orange);margin-top:10px}
+  .foot p,.foot a{font-family:"Noto Sans SC",sans-serif;font-size:13px;line-height:2;color:rgba(255,255,255,.75)}
+  .foot a:hover{color:var(--orange)}
+  .foot__bottom{max-width:1560px;margin:44px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(255,255,255,.5)}
+
+  [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  @media (max-width:1120px){ .nav__links{display:none} .lang{margin-left:auto} }
+  @media (max-width:980px){
+    .flow{grid-template-columns:repeat(2,1fr);gap:0}
+    .cap{grid-template-columns:1fr}
+    .deliver__row{grid-template-columns:44px 1fr;gap:14px}
+    .deliver__row p{grid-column:2}
+    .deliver__row span{display:none}
+  }
+  @media (max-width:820px){
+    .nav{gap:12px}.nav__cta{display:none}
+    .head{padding-top:120px}
+    .flow{grid-template-columns:1fr}
+    .cta__inner{flex-direction:column;align-items:flex-start}
+    .foot{grid-template-columns:1fr;gap:26px}
+    .foot__bottom{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important} }
+
+  /* ---------- mobile pass ---------- */
+  html{scroll-padding-top:84px}
+  .nav__burger{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;flex:0 0 44px;position:relative}
+  .nav__burger span{position:absolute;left:11px;right:11px;height:2px;background:var(--blue);transition:.25s}
+  .nav__burger span:nth-child(1){top:15px}
+  .nav__burger span:nth-child(2){top:21px}
+  .nav__burger span:nth-child(3){top:27px}
+  body.menu-open .nav__burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  body.menu-open .nav__burger span:nth-child(2){opacity:0}
+  body.menu-open .nav__burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .nav__drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,340px);background:#fff;z-index:59;
+    padding:86px 26px 28px;display:flex;flex-direction:column;gap:2px;
+    transform:translateX(100%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+    box-shadow:-20px 0 50px rgba(27,77,140,.14);border-left:1px solid var(--line);overflow-y:auto}
+  body.menu-open .nav__drawer{transform:none}
+  .nav__drawer a{font-family:"Noto Sans SC",sans-serif;font-size:17px;font-weight:500;color:var(--blue);padding:14px 4px;border-bottom:1px solid var(--line)}
+  .nav__drawer a:active{color:var(--orange)}
+  .nav__drawer-cta{margin-top:22px;background:var(--blue);color:#fff !important;text-align:center;padding:16px !important;border:0 !important;font-size:15px !important}
+  .nav__drawer-lang{display:flex;gap:8px;margin-top:22px}
+  .nav__drawer-lang button{flex:1;border:1px solid var(--line);background:#fff;padding:12px 0;font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+  .nav__drawer-lang button.is-active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .swipe-hint{display:none;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  @media (max-width:1120px){
+    .nav__burger{display:block}
+    .nav__links{display:none}
+  }
+  @media (max-width:820px){
+    .swipe-hint{display:block}
+    .wa-float{bottom:calc(20px + env(safe-area-inset-bottom))}
+    .field input,.field select,.field textarea{font-size:16px}
+  }
+
+
+  /* mobile pass 2 */
+  body.menu-open{overflow:hidden}
+  @media (max-width:820px){
+    .nav > .lang{display:none}
+    .hero__video{display:none}
+    .hero__media{background:url(../assets/hero-poster.jpg) center/cover no-repeat}
+  }
+
+
+  /* mobile fix: drawer must live outside the header (backdrop-filter creates a containing block) */
+  body.menu-open::before{content:"";position:fixed;inset:0;background:rgba(21,20,15,.35);z-index:58}
+  .hero__poster-m{display:none}
+  @media (max-width:820px){
+    .hero__media{display:none!important}
+    .hero__poster-m{display:block;width:100%;height:auto;margin-top:26px;border:1px solid var(--line);background:#fff}
+    .actions{flex-direction:column;align-items:stretch}
+    .actions .btn{width:100%;justify-content:center}
+  }
+
+
+  /* floating WhatsApp */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:9px;
+    background:#fff;border:1px solid var(--line);padding:12px 16px;
+    box-shadow:0 10px 30px rgba(27,77,140,.16);
+    font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--blue);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .wa-float svg{width:20px;height:20px;color:#25D366;flex:0 0 20px}
+  .wa-float:hover{transform:translateY(-2px);border-color:#25D366;box-shadow:0 14px 34px rgba(37,211,102,.22)}
+  @media (max-width:640px){ .wa-float span{display:none} .wa-float{padding:14px;border-radius:50%} }
+
+.brand img.brand-mark{width:40px;height:auto;display:block}
+
+@media (max-width:820px){
+  .flow{grid-template-columns:1fr;border-top:0;margin-top:14px}
+  .flow__step{border-left:1px solid var(--line);padding:16px 0 16px 20px}
+  .flow__step::before{top:21px;left:-4px}
+  .flow__step h3{font-size:16px}
+}
+
+
+.head{overflow:hidden;background:#fff}
+.head__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.head__bg img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.head__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.9) 52%,rgba(255,255,255,.42) 74%,rgba(255,255,255,.04) 100%)}
+.head__inner{position:relative;z-index:1}
+@media (max-width:820px){
+  .head__bg img{object-position:center}
+  .head__bg::after{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,.72) 70%,rgba(255,255,255,.4) 100%)}
+}
+
+
+/* spacing pass: tighten vertical rhythm */
+.head{padding-top:112px !important;padding-bottom:34px !important}
+.sec,.section{padding-top:46px !important;padding-bottom:46px !important}
+.cases,.specs{padding-top:40px !important;padding-bottom:40px !important}
+.product{padding-top:30px !important;padding-bottom:30px !important}
+.sec + .sec,.section + .section{border-top:1px solid var(--line)}
+@media (max-width:820px){
+  .head{padding-top:96px !important;padding-bottom:26px !important}
+  .sec,.section{padding-top:34px !important;padding-bottom:34px !important}
+}
+
+
+/* head band pass: taller image band + tighter gap */
+.head{min-height:400px;display:flex;align-items:flex-end;padding-top:96px !important;padding-bottom:30px !important}
+.head__inner{width:100%}
+.head__bg::after{background:linear-gradient(180deg,rgba(255,255,255,0) 55%,#fff 100%),linear-gradient(90deg,#fff 0%,#fff 36%,rgba(255,255,255,.9) 52%,rgba(255,255,255,.42) 74%,rgba(255,255,255,.04) 100%)}
+.sec,.section{padding-top:32px !important}
+@media (max-width:820px){
+  .head{min-height:0;display:block;padding-top:96px !important;padding-bottom:22px !important}
+}
+
+
+/* head chips */
+.head-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.head-chips span{border:1px solid var(--line);background:rgba(255,255,255,.8);padding:7px 12px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--blue)}
+
+
+/* head video parallax */
+.head__bg{overflow:hidden}
+.head__bg video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);will-change:transform}
+.head__bg img{display:none}
+@media (max-width:820px){.head__bg video{display:block}}
+@media (prefers-reduced-motion: reduce){.head__bg video{transform:none !important}}
+
+
+/* system font stack (no external font requests) */
+:root{--sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Inter","Helvetica Neue",Arial,system-ui,-apple-system,"Segoe UI",sans-serif}
+body,.nav__links a,.head h1,.hero h1,h1,h2,h3{font-family:var(--sans)}
+
+
+/* v3 head media */
+.head__bg img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;background:#fff}
+.head__bg video{width:100%;height:100%;object-fit:cover;display:block}
+.head__bg::after{background:linear-gradient(90deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 28%,rgba(255,255,255,0) 42%)}
+.head-badge{position:absolute;right:var(--pad);bottom:24px;z-index:3;background:rgba(27,77,140,.85);color:#fff;font-size:11px;font-weight:600;letter-spacing:.06em;padding:7px 12px}
+
+/* head scrim like contact */
+/* head scrim like contact */
+.head__bg::after{background:
+ linear-gradient(90deg,#fff 0%,#fff 26%,rgba(255,255,255,.94) 40%,rgba(255,255,255,.55) 58%,rgba(255,255,255,.06) 78%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 18%)}
+@media (max-width:820px){.head__bg::after{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 26%,rgba(255,255,255,.86) 42%,rgba(255,255,255,.35) 62%,rgba(255,255,255,0) 82%)}}
+
+/* mobile head tune v2 */
+@media (max-width:820px){
+.head__bg::after{background:
+ linear-gradient(90deg,#fff 0%,rgba(255,255,255,.98) 42%,rgba(255,255,255,.88) 60%,rgba(255,255,255,.45) 78%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.98) 46%,rgba(255,255,255,.8) 64%,rgba(255,255,255,0) 88%)}
+.head h1{font-size:clamp(22px,6.4vw,32px)!important;line-height:1.12}
+.head p{font-size:13.5px!important;line-height:1.75;max-width:34ch}
+.head__inner{max-width:100%}
+}
+
+/* mobile head tune v3 */
+@media (max-width:820px){
+.head__bg::after{background:
+ linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 16%,rgba(255,255,255,.55) 36%,rgba(255,255,255,.15) 56%,rgba(255,255,255,0) 74%),
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.88) 20%,rgba(255,255,255,.5) 36%,rgba(255,255,255,0) 60%)}
+}
+
+/* mobile head tune v4 */
+@media (max-width:820px){
+.head__bg::after{background:
+ linear-gradient(90deg,#fff 0%,#fff 34%,rgba(255,255,255,.98) 52%,rgba(255,255,255,.86) 68%,rgba(255,255,255,.4) 84%,rgba(255,255,255,0) 100%),
+ linear-gradient(180deg,#fff 0%,rgba(255,255,255,.96) 22%,rgba(255,255,255,.6) 40%,rgba(255,255,255,0) 62%)}
+}
+/* line mobile soft grad */
+@media (max-width:820px){
+.head__bg::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 18%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.24) 58%,rgba(255,255,255,.06) 72%,rgba(255,255,255,0) 84%)}
+}
+/* line mobile grad exact */
+@media (max-width:820px){
+.head__bg::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 20%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.4) 75%,rgba(255,255,255,0) 85%)}
+}
+/* line video shift + grad v5 */
+@media (max-width:820px){
+.head__bg::after{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.9) 20%,rgba(255,255,255,.8) 50%,rgba(255,255,255,.55) 65%,rgba(255,255,255,.3) 80%,rgba(255,255,255,0) 90%)}
+}
+.head__bg video{transform:translateX(60px) scale(1.06)}
+
+</style>
+<meta name="description" content="주조 공장 턴키 라인: 모래 준비, 조형, 주입, 냉각, 탈형, 쇼트 블라스팅, 모래 재생의 7단계 공정.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="턴키 주조 라인 및 모래 처리 설비 | ZOOMZU">
+<meta property="og:description" content="주조 공장 턴키 라인: 모래 준비, 조형, 주입, 냉각, 탈형, 쇼트 블라스팅, 모래 재생의 7단계 공정.">
+<meta property="og:image" content="https://zoomzumachinery.com/assets/hero-poster.jpg">
+<meta name="theme-color" content="#1B4D8C">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="canonical" href="https://zoomzumachinery.com/ko/line-solutions">
+<meta property="og:url" content="https://zoomzumachinery.com/line-solutions.html">
+<link rel="alternate" hreflang="en" href="https://zoomzumachinery.com/en/line-solutions">
+<link rel="alternate" hreflang="zh" href="https://zoomzumachinery.com/zh/line-solutions">
+<link rel="alternate" hreflang="hi" href="https://zoomzumachinery.com/hi/line-solutions">
+<link rel="alternate" hreflang="ur" href="https://zoomzumachinery.com/ur/line-solutions">
+<link rel="alternate" hreflang="ar" href="https://zoomzumachinery.com/ar/line-solutions">
+<link rel="alternate" hreflang="es" href="https://zoomzumachinery.com/es/line-solutions">
+<link rel="alternate" hreflang="ru" href="https://zoomzumachinery.com/ru/line-solutions">
+<link rel="alternate" hreflang="tr" href="https://zoomzumachinery.com/tr/line-solutions">
+<link rel="alternate" hreflang="id" href="https://zoomzumachinery.com/id/line-solutions">
+<link rel="alternate" hreflang="th" href="https://zoomzumachinery.com/th/line-solutions">
+<link rel="alternate" hreflang="vi" href="https://zoomzumachinery.com/vi/line-solutions">
+<link rel="alternate" hreflang="ko" href="https://zoomzumachinery.com/ko/line-solutions">
+<link rel="alternate" hreflang="x-default" href="https://zoomzumachinery.com/en/line-solutions">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="brand" href="./">
+    <img class="brand-mark" src="../assets/logo-mark.png" alt="ZOOMZU 中铸智能" width="40" height="44">
+    <span class="brand__text"><b>中铸智能</b><i>ZOOMZU</i></span>
+  </a>
+    <nav class="nav__links">
+    <a href="product-page" data-i18n="nav1">조형기</a>
+    <a href="line-solutions" data-i18n="nav2">턴키 라인</a>
+    <a href="cases" data-i18n="nav3">사례</a>
+    <a href="news" data-i18n="nav4">뉴스</a>
+    <a href="contact" data-i18n="nav5">문의</a>
+  </nav>
+  <button class="nav__burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span><span></span></button>
+  <div id="langSwitch"></div>
+  <a class="nav__cta" href="contact" data-i18n="navCta">견적 문의</a>
+
+</header>
+
+  <div class="nav__drawer" id="navDrawer" aria-hidden="true">
+    <a href="product-page" data-i18n="nav1">조형기</a>
+    <a href="line-solutions" data-i18n="nav2">턴키 라인</a>
+    <a href="cases" data-i18n="nav3">사례</a>
+    <a href="news" data-i18n="nav4">뉴스</a>
+    <a href="contact" data-i18n="nav5">문의</a>
+    <a class="nav__drawer-cta" href="contact" data-i18n="navCta">견적 문의</a>
+  </div>
+
+
+<section class="head">
+<div class="head__bg"><video class="head__vid" autoplay muted loop playsinline preload="metadata" poster="../assets/hero-line.jpg" style="object-position:65% 45%"><source src="../assets/hero-line.mp4" type="video/mp4"></video></div>
+  <div class="head__inner">
+    <div class="crumb"><a href="./" data-i18n="crumbHome">홈</a> <span>/</span> <span data-i18n="crumb">턴키 라인</span></div>
+    <h1 data-i18n-html="h1">턴키 주조 라인</h1>
+    <p data-i18n="intro">레이아웃 설계와 설비 선정부터 설치, 시운전, 운전자 교육까지 — 한 팀이 라인 전체를 책임지므로 계획대로 생산을 시작할 수 있습니다.</p>
+    <div class="chips"><span class="chip">자동 조형</span><span class="chip">샌드 플랜트</span><span class="chip">자동화</span></div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="sec">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <h2 data-reveal>공정 흐름</h2>
+      <span class="hex" data-reveal>7단계</span>
+    </div>
+    <div class="flow">
+  <div class="flow__step" data-reveal><b>01</b><h3>조형<span>조형</span></h3><p></p></div>
+  <div class="flow__step" data-reveal><b>02</b><h3>주입<span>주입</span></h3><p>냉각과 동기화된 이송 대차 및 주입 설비.</p></div>
+  <div class="flow__step" data-reveal><b>03</b><h3>냉각<span>냉각</span></h3><p>냉각 터널로 탈형 온도와 택트를 관리합니다.</p></div>
+  <div class="flow__step" data-reveal><b>04</b><h3>탈형<span>탈형</span></h3><p>진동 탈형기로 주물과 모래를 분리합니다.</p></div>
+  <div class="flow__step" data-reveal><b>05</b><h3>쇼트 블라스팅<span>쇼트 블라스팅</span></h3><p>표면 세정으로 잔사와 산화 피막을 제거합니다.</p></div>
+  <div class="flow__step" data-reveal><b>06</b><h3>재생<span>모래 재생</span></h3><p>사용한 모래를 처리해 공정으로 되돌립니다.</p></div>
+  <div class="flow__step" data-reveal><b>07</b><h3>모래 준비<span>모래 준비</span></h3><p>재생, 혼합, 수분 및 온도 관리.</p></div>
+
+      
+      
+      
+      
+      
+      
+      
+    </div>
+    <p class="table-note" style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8">* 표시된 일정은 참고용이며, 실제 기간은 프로젝트 범위, 구성 및 현장 조건에 따라 달라집니다.</p>
+  </div>
+</section>
+
+<!-- CAPABILITY -->
+<section class="sec sec--tint">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <h2 data-reveal>제공 범위</h2>
+      <span class="hex" data-reveal>턴키</span>
+    </div>
+    <div class="cap">
+      <div class="cap__media" data-reveal>
+        <span class="cap__badge">주조 공장 전체 라인</span>
+        <img src="../assets/line-render.jpg" alt="라인 레이아웃 3D 렌더링">
+      </div>
+      <div class="cap__list">
+        <div class="cap__item" data-reveal><b>01</b><div><h3>레이아웃 엔지니어링<span>레이아웃 엔지니어링</span></h3><p>건물 규모, 목표 생산량, 주물 구성에 맞춘 공장 레이아웃과 정비·물류 동선 확보.</p></div></div>
+        <div class="cap__item" data-reveal><b>02</b><div><h3>설비 통합<span>설비 통합</span></h3><p>조형, 모래, 주입, 냉각, 블라스팅을 인터페이스와 택트에 맞춰 통합.</p></div></div>
+        <div class="cap__item" data-reveal><b>03</b><div><h3>설치 및 시운전<span>설치 및 시운전</span></h3><p>현장 설치, 연동 시운전, 주형 품질과 택트가 충족될 때까지 시생산.</p></div></div>
+        <div class="cap__item" data-reveal><b>04</b><div><h3>교육 및 애프터마켓<span>교육 및 애프터마켓</span></h3><p>운전·정비 교육, 예비 부품, 원격 지원으로 장기 가동률 유지.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="sec" id="contact">
+  <div class="sec__inner">
+    <div class="sec-head">
+      <h2 data-reveal>프로젝트 진행 방식</h2>
+      <span class="hex" data-reveal>5단계</span>
+    </div>
+    <div class="deliver">
+      <div class="deliver__row" data-reveal><b>01</b><h3>요구 사항 검토</h3><p>주물 종류, 목표 생산량, 기존 설비, 예산.</p><span>1–2주</span></div>
+      <div class="deliver__row" data-reveal><b>02</b><h3>공정 제안</h3><p>레이아웃, 설비 목록, 택트 계산, 투자 견적.</p><span>2–4주</span></div>
+      <div class="deliver__row" data-reveal><b>03</b><h3>제조 및 시험</h3><p>설비 제작, 공장 시험, 사전 검수.</p><span>10–16주</span></div>
+      <div class="deliver__row" data-reveal><b>04</b><h3>설치 및 시운전</h3><p>현장 설치, 연동 시운전, 시생산.</p><span>4–8주</span></div>
+      <div class="deliver__row" data-reveal><b>05</b><h3>교육 및 애프터마켓</h3><p>운전 교육, 예비 부품, 원격 지원.</p><span>상시</span></div>
+    </div>
+    <p class="table-note" style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8">* 표시된 일정은 참고용이며, 실제 기간은 프로젝트 범위, 구성 및 현장 조건에 따라 달라집니다.</p>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta__inner">
+    <h2 data-i18n-html="ctaTitle">주조 라인 계획하기</h2>
+    <a class="btn" href="mailto:jack@zoomzumachinery.com?subject=RFQ%20%C2%B7%20ZOOMZU%20turnkey%20foundry%20line" data-i18n="ctaBtn">레이아웃 제안 요청 →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><h4>광둥중주지능장비유한공사</h4><p>주조 자동화 설비 제조사<br>조형기 · 모래 처리 설비 · 쇼트 블라스팅 · 턴키 라인</p></div>
+    <div><h4>문의처</h4><p>담당: Liu Zechang (해외 영업 및 프로젝트 리드)<br>WhatsApp / 전화: +86 133 2991 2722<br>WeChat: Liu13329912722<br>이메일: jack@zoomzumachinery.com<br>본사: 광둥성 광저우시 화두구 푸룽대로 4호 윈링디지털파크 10층</p></div>
+    <div><h4>생산 기지</h4><p>광둥성 포산시 싼수이구 러핑진 촹넝파크 13호<br>글로벌 판매 네트워크 · 애프터서비스</p></div>
+  </div>
+  <div class="foot__bottom"><span>© 2026 광둥중주지능장비유한공사 ZOOMZU</span><span>ICP 등록번호: [심사 중]</span></div>
+</footer>
+
+<script>
+(function(){
+  const I18N = {
+    en:{nav1:"Machines",nav2:"Turnkey lines",nav3:"Cases",nav4:"News", nav5:"Contact",navCta:"Get a quote",crumbHome:"Home",crumb:"Turnkey lines",
+        h1:'Turnkey foundry lines',
+        intro:"From layout design and equipment selection to installation, commissioning and operator training — one team responsible for the whole line, so your foundry starts producing on schedule.",
+        ctaTitle:'Plan your foundry line',ctaBtn:"Request a layout proposal →"},
+    zh:{nav1:"造型机设备",nav2:"整线解决方案",nav3:"真实案例",nav4:"新闻动态", nav5:"联系我们",navCta:"快速获取方案",crumbHome:"首页",crumb:"整线解决方案",
+        h1:'整线解决方案',
+        intro:"从工艺布局、设备选型到安装调试与操作培训，一条整线由一个团队负责，让铸造厂按计划投产。",
+        ctaTitle:'规划你的铸造整线',ctaBtn:"获取布局方案 →"},
+    es:{nav1:"Máquinas",nav2:"Líneas completas",nav3:"Casos",nav4:"Noticias", nav5:"Contacto",navCta:"Cotización",crumbHome:"Inicio",crumb:"Líneas completas",
+        h1:'Líneas completas de fundición',
+        intro:"Desde el diseño de planta y la selección de equipos hasta la instalación, puesta en marcha y formación — un solo equipo responsable de toda la línea.",
+        ctaTitle:'Planifique su línea de fundición',ctaBtn:"Solicitar propuesta →"},
+    hi:{nav1:"मशीनें",nav2:"टर्नकी लाइन",nav3:"केस",nav4:"समाचार", nav5:"संपर्क",navCta:"कोटेशन",crumbHome:"होम",crumb:"टर्नकी लाइन",
+        h1:'टर्नकी फाउंड्री लाइन',
+        intro:"लेआउट डिज़ाइन और उपकरण चयन से लेकर इंस्टॉलेशन, कमीशनिंग और ऑपरेटर प्रशिक्षण तक — पूरी लाइन की ज़िम्मेदारी एक टीम की।",
+        ctaTitle:'अपनी फाउंड्री लाइन की योजना बनाएं',ctaBtn:"लेआउट प्रस्ताव पाएं →"}
+  };
+  function setLang(lang){
+    const d = I18N[lang] || I18N.en;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n; if(d[k]!=null) el.textContent=d[k];});
+    document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml; if(d[k]!=null) el.innerHTML=d[k];});
+    document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('is-active', b.dataset.lang===lang));
+    try{localStorage.setItem('zoomzu-lang',lang);}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  let saved='en';
+  
+
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>12);
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+  document.querySelectorAll('[data-reveal]').forEach((el,i)=>{el.style.transitionDelay=`${Math.min(i*50,220)}ms`;io.observe(el);});
+})();
+</script>
+
+<script>
+(function(){
+  /* mobile menu */
+  const burger = document.querySelector('.nav__burger');
+  const drawer = document.getElementById('navDrawer');
+  /* harden: always attach the drawer to <body> so no ancestor can become its containing block */
+  if (drawer && drawer.parentElement !== document.body) document.body.appendChild(drawer);
+  if (burger && drawer) {
+    const setOpen = (open) => {
+      document.body.classList.toggle('menu-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('aria-hidden', String(!open));
+    };
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  }
+
+  /* language buttons also valid inside the drawer (delegate to the header switcher) */
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+    b.addEventListener('click', () => {
+      const target = document.querySelector('.lang button[data-lang="' + b.dataset.lang + '"]');
+      if (target) target.click();
+    });
+  });
+
+  /* drawer-lang buttons: reflect active state */
+  document.querySelectorAll('.nav__drawer-lang button').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.nav__drawer-lang button').forEach(x => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+    });
+  });
+
+  /* close menu when tapping outside the drawer */
+  document.addEventListener('click', (e) => {
+    if (!document.body.classList.contains('menu-open')) return;
+    if (e.target.closest('.nav__drawer') || e.target.closest('.nav__burger')) return;
+    document.body.classList.remove('menu-open');
+    if (burger) { burger.setAttribute('aria-expanded','false'); }
+    if (drawer) { drawer.setAttribute('aria-hidden','true'); }
+  });
+
+  /* swipe hint above scrollable tables */
+  document.querySelectorAll('.table-wrap').forEach(w => {
+    if (w.previousElementSibling && w.previousElementSibling.classList.contains('swipe-hint')) return;
+    const hint = document.createElement('p');
+    hint.className = 'swipe-hint';
+    hint.textContent = '보려면 스와이프';
+    w.parentNode.insertBefore(hint, w);
+  });
+})();
+</script>
+
+
+<a class="wa-float" href="https://wa.me/8613329922722?text=Hello%2C%20I%20am%20interested%20in%20ZOOMZU%20foundry%20molding%20machines.%20My%20casting%3A%20"
+   target="_blank" rel="noopener" aria-label="WhatsApp으로 채팅">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-3-.2-.3A8 8 0 1 1 20 12a8 8 0 0 1-8 8zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script src="../assets/lang.js"></script>
+<script src="../assets/head-parallax.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

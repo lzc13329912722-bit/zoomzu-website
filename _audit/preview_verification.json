@@ -1,0 +1,419 @@
+{
+  "route_checks": [
+    {
+      "path": "/",
+      "local_status": 301,
+      "local_loc": "/en/",
+      "local_len": 0
+    },
+    {
+      "path": "/index.html",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 552
+    },
+    {
+      "path": "/en",
+      "local_status": 404,
+      "local_loc": null,
+      "local_len": 1078
+    },
+    {
+      "path": "/en/",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 52841
+    },
+    {
+      "path": "/en/index.html",
+      "local_status": 301,
+      "local_loc": "/en/",
+      "local_len": 0
+    },
+    {
+      "path": "/en/product-page",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 47342
+    },
+    {
+      "path": "/en/product-page.html",
+      "local_status": 301,
+      "local_loc": "/en/product-page",
+      "local_len": 0
+    },
+    {
+      "path": "/zh/news-n17",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 3571
+    },
+    {
+      "path": "/zh/news-n17.html",
+      "local_status": 301,
+      "local_loc": "/zh/news-n17",
+      "local_len": 0
+    },
+    {
+      "path": "/en/404.html",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 1139
+    },
+    {
+      "path": "/404.html",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 1078
+    },
+    {
+      "path": "/not-exist-xyz",
+      "local_status": 404,
+      "local_loc": null,
+      "local_len": 1078
+    },
+    {
+      "path": "/en/not-exist-xyz",
+      "local_status": 404,
+      "local_loc": null,
+      "local_len": 1139
+    },
+    {
+      "path": "/en/cases/",
+      "local_status": 404,
+      "local_loc": null,
+      "local_len": 1139
+    },
+    {
+      "path": "/assets/lang.js",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 2176
+    },
+    {
+      "path": "/sitemap.xml",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 49625
+    },
+    {
+      "path": "/robots.txt",
+      "local_status": 200,
+      "local_loc": null,
+      "local_len": 75
+    }
+  ],
+  "page_comparisons": [
+    {
+      "path": "/en/",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 8,
+      "broken_local_imgs": [],
+      "title": "Foundry Moulding Machines & Turnkey Lines | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/en/product-page",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 9,
+      "link_count": 14,
+      "broken_local_imgs": [],
+      "title": "Automatic Moulding Machines — SXH / SX / ZH Series | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/en/cases",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 14,
+      "link_count": 20,
+      "broken_local_imgs": [],
+      "title": "Foundry Installation Cases | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/en/case-1",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 5,
+      "broken_local_imgs": [],
+      "title": "Ferrous foundry in India",
+      "overall_match": true
+    },
+    {
+      "path": "/en/news",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 24,
+      "broken_local_imgs": [],
+      "title": "Foundry Equipment News & Exhibitions | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/en/news-n17",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 4,
+      "broken_local_imgs": [],
+      "title": "1500 × 1500 moulding machine commissioned in Fujian",
+      "overall_match": true
+    },
+    {
+      "path": "/en/contact",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 3,
+      "link_count": 11,
+      "broken_local_imgs": [],
+      "title": "Contact & RFQ — Moulding Machines | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 8,
+      "broken_local_imgs": [],
+      "title": "铸造自动化整线方案 | 中铸智能 ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/product-page",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 9,
+      "link_count": 14,
+      "broken_local_imgs": [],
+      "title": "全自动造型机 SXH / SX / ZH 系列 | 中铸智能 ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/cases",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 14,
+      "link_count": 20,
+      "broken_local_imgs": [],
+      "title": "铸造厂安装案例 | 中铸智能 ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/case-1",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 5,
+      "broken_local_imgs": [],
+      "title": "印度黑色金属铸造厂",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/news",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 24,
+      "broken_local_imgs": [],
+      "title": "铸造设备新闻与展会 | 中铸智能 ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/news-n17",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 4,
+      "broken_local_imgs": [],
+      "title": "1500×1500 造型机在福建调试成功",
+      "overall_match": true
+    },
+    {
+      "path": "/zh/contact",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 3,
+      "link_count": 11,
+      "broken_local_imgs": [],
+      "title": "联系我们 · 获取报价 | 中铸智能 ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/es/",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 8,
+      "broken_local_imgs": [],
+      "title": "Máquinas de moldeo y líneas llave en mano | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/es/product-page",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 9,
+      "link_count": 14,
+      "broken_local_imgs": [],
+      "title": "Máquinas de moldeo automáticas — series SXH / SX / ZH | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/es/cases",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 14,
+      "link_count": 20,
+      "broken_local_imgs": [],
+      "title": "Foundry Installation Cases | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/es/case-1",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 5,
+      "broken_local_imgs": [],
+      "title": "Fundición de metales ferrosos en la India",
+      "overall_match": true
+    },
+    {
+      "path": "/es/news",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 24,
+      "broken_local_imgs": [],
+      "title": "Foundry Equipment News & Exhibitions | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/es/news-n17",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 1,
+      "link_count": 4,
+      "broken_local_imgs": [],
+      "title": "Máquina de moldeo de 1500 × 1500 puesta en marcha en Fujian",
+      "overall_match": true
+    },
+    {
+      "path": "/es/contact",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 3,
+      "link_count": 11,
+      "broken_local_imgs": [],
+      "title": "Contacto y solicitud de cotización — Máquinas de moldeo | ZOOMZU",
+      "overall_match": true
+    },
+    {
+      "path": "/ar/",
+      "local_status": 200,
+      "live_status": 200,
+      "title_match": true,
+      "body_match": true,
+      "imgs_match": true,
+      "links_match": true,
+      "img_count": 2,
+      "link_count": 8,
+      "broken_local_imgs": [],
+      "title": "ماكينات التشكيل الأوتوماتيكية وخطوط تسليم المفتاح | ZOOMZU",
+      "overall_match": true
+    }
+  ],
+  "total_sampled": 22,
+  "total_passed": 22,
+  "all_ok": true
+}
