@@ -1,0 +1,200 @@
+{
+  "id": "CMS-20261215194813-ef705a",
+  "status": "published_preview",
+  "source": {
+    "channel": "feishu_group",
+    "message_id": "om_x100b7d2dd90178a4df89c6c76d4ed65",
+    "chat_id": "oc_6a2d4ae167a6c1701454dad783baebb8",
+    "sender_open_id": "ou_f828a21221f01930b9d934dd1e41c1b0",
+    "sender_user_id": "",
+    "received_at": "2026-12-15T19:48:13.672Z",
+    "received_at_bj": "2026-12-16 03:48:13 (UTC+8)",
+    "user": "ou_f828a21***",
+    "raw_text": "中铸智能[握手][握手][握手]Akshay\n强强联手  全力服务于印度客户！[玫瑰][玫瑰][玫瑰]"
+  },
+  "raw": {
+    "message_type": "post",
+    "text": "中铸智能[握手][握手][握手]Akshay\n强强联手  全力服务于印度客户！[玫瑰][玫瑰][玫瑰]",
+    "attachments": [
+      {
+        "type": "image",
+        "key": "img_v3_0218e_054237ba-d6c4-4419-b9dd-5b2edcf12efg"
+      },
+      {
+        "type": "image",
+        "key": "img_v3_0218e_7c5b6748-3bd2-4035-8bc2-e33d51d6974g"
+      },
+      {
+        "type": "image",
+        "key": "img_v3_0218e_48d9096c-543a-4a95-a57c-85e9840905bg"
+      },
+      {
+        "type": "image",
+        "key": "img_v3_0218e_bfb74ecf-276d-446a-910d-7ee34a77c1fg"
+      },
+      {
+        "type": "image",
+        "key": "img_v3_0218e_e95dc181-094e-4630-bc37-76568ff5a66g"
+      },
+      {
+        "type": "image",
+        "key": "img_v3_0218e_f1c6066b-c7b4-4b36-81e7-1744d9670ebg"
+      }
+    ]
+  },
+  "review": {
+    "decision": "approve",
+    "operator": "Liu Zechang",
+    "reason": "",
+    "decided_at": "2026-12-15T19:55:58.694771+00:00",
+    "decided_at_bj": "2026-12-16 03:55:58 (UTC+8)"
+  },
+  "published": {
+    "slug": "news-n18",
+    "pages_created": 12,
+    "sitemap_urls_added": 12,
+    "published_at": "2026-12-15T19:56:02.001724+00:00",
+    "published_at_bj": "2026-12-16 03:56:02 (UTC+8)"
+  },
+  "media": [],
+  "kind": "news",
+  "content": {
+    "en": {
+      "title": "ZOOMZU partners with Akshay to support foundry customers in India",
+      "date_label": "16 December 2026",
+      "chips": [
+        "Date: 16 December 2026",
+        "Country or region: India",
+        "Partnership"
+      ],
+      "summary": "ZOOMZU and Akshay are working together to provide local support and automatic moulding solutions for foundry customers across India.",
+      "body": "ZOOMZU is strengthening its cooperation with Akshay to better serve foundry customers in India. Combining ZOOMZU's automatic moulding equipment capabilities with local support on the ground, both sides aim to provide responsive technical communication and service for Indian foundries. No unverified performance figures or commercial terms are included in this update."
+    },
+    "zh": {
+      "title": "中铸智能携手 Akshay，深化服务印度铸造客户",
+      "date_label": "2026年12月16日",
+      "chips": [
+        "日期：2026年12月16日",
+        "国家或地区：印度",
+        "合作动态"
+      ],
+      "summary": "中铸智能与 Akshay 强强联手，进一步加强印度本地化支持，为印度铸造客户提供全自动造型设备与服务。",
+      "body": "中铸智能与 Akshay 进一步深化合作，携手服务印度铸造客户。双方将结合中铸智能在全自动造型设备领域的技术积累与印度本地服务响应能力，为当地铸造企业提供更及时的技术对接与售后支持。本动态仅记录合作进展，不涉及具体商务条款与未提供参数。"
+    },
+    "hi": {
+      "title": "भारत में फाउंड्री ग्राहकों की सेवा के लिए ZOOMZU और Akshay की साझेदारी",
+      "date_label": "16 दिसंबर 2026",
+      "chips": [
+        "16 दिसंबर 2026",
+        "भारत",
+        "साझेदारी"
+      ],
+      "summary": "ZOOMZU और Akshay भारत में फाउंड्री ग्राहकों को स्वचालित मोल्डिंग समाधान और स्थानीय सहायता प्रदान करने के लिए मिलकर काम कर रहे हैं।",
+      "body": "ZOOMZU भारत में फाउंड्री ग्राहकों को बेहतर सेवा देने के लिए Akshay के साथ अपने सहयोग को मजबूत कर रहा है। दोनों पक्ष भारतीय फाउंड्रियों को त्वरित तकनीकी संवाद और स्थानीय सहायता प्रदान करने के लिए मिलकर काम कर रहे हैं।"
+    },
+    "es": {
+      "title": "ZOOMZU se asocia con Akshay para atender a clientes de fundición en la India",
+      "date_label": "16 de diciembre de 2026",
+      "chips": [
+        "16 de diciembre de 2026",
+        "India",
+        "Colaboración"
+      ],
+      "summary": "ZOOMZU y Akshay trabajan juntos para ofrecer soluciones de moldeo automático y soporte local a clientes de fundición en la India.",
+      "body": "ZOOMZU refuerza su colaboración con Akshay para atender mejor a las fundiciones en la India, combinando su experiencia en equipos de moldeo automático con soporte técnico local."
+    },
+    "ar": {
+      "title": "شراكة بين ZOOMZU وAkshay لخدمة عملاء المسابك في الهند",
+      "date_label": "16 ديسمبر 2026",
+      "chips": [
+        "16 ديسمبر 2026",
+        "الهند",
+        "شراكة"
+      ],
+      "summary": "تتعاون ZOOMZU مع Akshay لتقديم حلول التشكيل الأوتوماتيكي والدعم المحلي لعملاء المسابك في الهند.",
+      "body": "تعزز ZOOMZU تعاونها مع Akshay لخدمة عملاء المسابك في الهند بشكل أفضل، من خلال الجمع بين قدرات معدات التشكيل الأوتوماتيكي والدعم الفني المحلي."
+    },
+    "ru": {
+      "title": "ZOOMZU и Akshay объединяют усилия для поддержки литейных предприятий Индии",
+      "date_label": "16 декабря 2026",
+      "chips": [
+        "16 декабря 2026",
+        "Индия",
+        "Партнёрство"
+      ],
+      "summary": "ZOOMZU и Akshay совместно развивают локальную поддержку и решения автоматической формовки для литейных заказчиков в Индии.",
+      "body": "ZOOMZU укрепляет сотрудничество с Akshay для более оперативного обслуживания литейных предприятий Индии, объединяя опыт в области автоматического формовочного оборудования и локальную техническую поддержку."
+    },
+    "tr": {
+      "title": "ZOOMZU, Hindistan'daki dökümhane müşterilerine hizmet için Akshay ile iş birliği yapıyor",
+      "date_label": "16 Aralık 2026",
+      "chips": [
+        "16 Aralık 2026",
+        "Hindistan",
+        "İş birliği"
+      ],
+      "summary": "ZOOMZU ve Akshay, Hindistan genelindeki dökümhane müşterilerine otomatik kalıplama çözümleri ve yerel destek sunmak için birlikte çalışıyor.",
+      "body": "ZOOMZU, Hindistan'daki dökümhane müşterilerine daha hızlı teknik iletişim ve yerel destek sağlamak amacıyla Akshay ile iş birliğini güçlendiriyor."
+    },
+    "vi": {
+      "title": "ZOOMZU hợp tác cùng Akshay phục vụ khách hàng ngành đúc tại Ấn Độ",
+      "date_label": "16/12/2026",
+      "chips": [
+        "16/12/2026",
+        "Ấn Độ",
+        "Hợp tác"
+      ],
+      "summary": "ZOOMZU và Akshay cùng phối hợp cung cấp giải pháp tạo khuôn tự động và hỗ trợ kỹ thuật tại chỗ cho các xưởng đúc tại Ấn Độ.",
+      "body": "ZOOMZU tăng cường hợp tác với Akshay nhằm phục vụ tốt hơn các khách hàng ngành đúc tại Ấn Độ, kết hợp năng lực thiết bị tạo khuôn tự động với sự hỗ trợ kỹ thuật tại địa phương."
+    },
+    "id": {
+      "title": "ZOOMZU bermitra dengan Akshay untuk melayani pelanggan pengecoran di India",
+      "date_label": "16 Desember 2026",
+      "chips": [
+        "16 Desember 2026",
+        "India",
+        "Kemitraan"
+      ],
+      "summary": "ZOOMZU dan Akshay bekerja sama menyediakan solusi pencetakan otomatis dan dukungan lokal bagi pelanggan pengecoran di India.",
+      "body": "ZOOMZU memperkuat kerja sama dengan Akshay untuk melayani pelanggan pengecoran di India secara lebih optimal melalui dukungan teknis lokal dan peralatan pencetakan otomatis."
+    },
+    "th": {
+      "title": "ZOOMZU ร่วมมือกับ Akshay เพื่อให้บริการลูกค้าโรงหล่อในอินเดีย",
+      "date_label": "16 ธันวาคม 2026",
+      "chips": [
+        "16 ธันวาคม 2026",
+        "อินเดีย",
+        "ความร่วมมือ"
+      ],
+      "summary": "ZOOMZU และ Akshay ร่วมมือกันเพื่อมอบโซลูชันการขึ้นรูปแม่พิมพ์อัตโนมัติและการสนับสนุนในพื้นที่สำหรับลูกค้าโรงหล่อในอินเดีย",
+      "body": "ZOOMZU เสริมสร้างความร่วมมือกับ Akshay เพื่อให้บริการลูกค้าโรงหล่อในประเทศอินเดียอย่างเต็มที่ โดยผสานความเชี่ยวชาญด้านเครื่องขึ้นรูปอัตโนมัติเข้ากับการสนับสนุนทางเทคนิคในพื้นที่"
+    },
+    "ur": {
+      "title": "بھارت میں فاؤنڈری صارفین کی خدمت کے لیے ZOOMZU اور Akshay کی شراکت داری",
+      "date_label": "16 دسمبر 2026",
+      "chips": [
+        "16 دسمبر 2026",
+        "بھارت",
+        "شراکت داری"
+      ],
+      "summary": "ZOOMZU اور Akshay بھارت میں فاؤنڈری صارفین کو خودکار مولڈنگ سلوشنز اور مقامی تکنیکی معاونت فراہم کرنے کے لیے مل کر کام کر رہے ہیں۔",
+      "body": "ZOOMZU بھارت میں فاؤنڈری صارفین کو بہتر خدمات فراہم کرنے کے لیے Akshay کے ساتھ تعاون کو مضبوط کر رہا ہے، تاکہ مقامی تکنیکی رابطہ اور معاونت مزید مؤثر بنائی جا سکے۔"
+    },
+    "ko": {
+      "title": "ZOOMZU, 인도 주조 고객 지원을 위해 Akshay와 협력 강화",
+      "date_label": "2026년 12월 16일",
+      "chips": [
+        "2026년 12월 16일",
+        "인도",
+        "파트너십"
+      ],
+      "summary": "ZOOMZU와 Akshay는 인도 주조 고객에게 자동 조형 설비 솔루션과 현지 기술 지원을 제공하기 위해 긴밀히 협력하고 있습니다.",
+      "body": "ZOOMZU는 인도 주조 고객을 보다 신속하게 지원하기 위해 Akshay와의 협력을 강화하고 있으며, 자동 조형 설비 기술력과 현지 지원 역량을 결합해 대응하고 있습니다."
+    }
+  },
+  "compliance": {
+    "passed": true,
+    "errors": [],
+    "warnings": []
+  }
+}
