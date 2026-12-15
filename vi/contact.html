@@ -530,13 +530,15 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
         <h3>Yêu cầu báo giá</h3>
         <p class="sub" data-i18n="formSub">Hãy cho chúng tôi biết vật đúc, sản lượng và nhà xưởng hiện có — chúng tôi sẽ phản hồi phương án chọn máy.</p>
         <div class="row2">
-          <div class="field"><label for="f-name" data-i18n="lName">Họ tên</label><input id="f-name" name="name" type="text" required></div>
-          <div class="field"><label for="f-company" data-i18n="lCompany">Công ty</label><input id="f-company" name="company" type="text"></div>
+          <div class="field"><label for="f-name" data-i18n="lName">Họ tên</label><input id="f-name" name="name" type="text" maxlength="120" required></div>
+          <div class="field"><label for="f-company" data-i18n="lCompany">Công ty</label><input id="f-company" name="company" type="text" maxlength="160"></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="f-country" data-i18n="lCountry">Quốc gia</label><input id="f-country" name="country" type="text"></div>
-          <div class="field"><label for="f-contact" data-i18n="lContact">Thư điện tử / WhatsApp</label><input id="f-contact" name="contact" type="text" required></div>
+          <div class="field"><label for="f-country" data-i18n="lCountry">Quốc gia</label><input id="f-country" name="country" type="text" maxlength="100" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" maxlength="200" required></div>
         </div>
+                <div class="field"><label for="f-whatsapp">WhatsApp / Điện thoại (tùy chọn)</label><input id="f-whatsapp" name="whatsapp" type="text" maxlength="80"></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field">
           <label for="f-product" data-i18n="lProduct">Quan tâm đến</label>
           <select id="f-product" name="product">
@@ -547,9 +549,10 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
             <option>Phụ tùng / hậu mãi</option>
           </select>
         </div>
-        <div class="field"><label for="f-msg" data-i18n="lMsg">Vật đúc &amp; yêu cầu</label><textarea id="f-msg" name="message" placeholder="Loại vật đúc, trọng lượng, sản lượng mục tiêu (khuôn/giờ), diện tích nhà xưởng…"></textarea></div>
+        <div class="field"><label for="f-msg" data-i18n="lMsg">Vật đúc &amp; yêu cầu</label><textarea id="f-msg" name="message" placeholder="Loại vật đúc, trọng lượng, sản lượng mục tiêu (khuôn/giờ), diện tích nhà xưởng…" required minlength="5" maxlength="3000"></textarea></div>
         <button class="submit" type="submit" data-i18n="submit">Gửi yêu cầu</button>
         <p class="ok" id="formOk" data-i18n="okMsg">Ứng dụng thư của bạn sẽ mở với yêu cầu đã soạn sẵn — chỉ cần nhấn Gửi.</p>
+        <p class="err" id="formErr" role="alert" style="display:none;color:#b91c1c;margin-top:10px;font-size:14px;line-height:1.5;"></p>
         <p class="fallback" id="mailtoFallbackWrap">Nếu ứng dụng thư không mở, <a id="mailtoFallback" href="mailto:jack@zoomzumachinery.com?subject=RFQ">nhấn vào đây để gửi thủ công</a>.</p>
         <p class="privacy" data-i18n="privacy">Bằng việc gửi, bạn đồng ý được liên hệ về yêu cầu của mình. Chúng tôi không chia sẻ dữ liệu của bạn. Xem chính sách bảo mật.</p>
       </form>
@@ -648,55 +651,8 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
     });
   }
 
-  /* demo form */
-  const form = document.getElementById('rfqForm');
-  const ok = document.getElementById('formOk');
-  if(form){
-    form.addEventListener('submit', (e)=>{
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+  /* form handled by ../assets/inquiry-form.js */
 
-      const val = (id) => (document.getElementById(id)?.value || '').trim();
-      const name = val('f-name');
-      const company = val('f-company');
-      const country = val('f-country');
-      const contact = val('f-contact');
-      const product = document.getElementById('f-product')?.value || '';
-      const message = val('f-msg');
-
-      const subject = 'RFQ · ' + (company || name || 'ZOOMZU website')
-        + (product ? ' — ' + product.split('—')[0].trim() : '');
-
-      const body = [
-        'Name: ' + name,
-        'Company: ' + company,
-        'Country: ' + country,
-        'Email / WhatsApp: ' + contact,
-        'Interested in: ' + product,
-        '',
-        'Casting & requirements:',
-        message,
-        '',
-        '— Sent from the ZOOMZU website contact form'
-      ].join('\r\n');
-
-      const href = 'mailto:jack@zoomzumachinery.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-
-      const fb = document.getElementById('mailtoFallback');
-      const wrap = document.getElementById('mailtoFallbackWrap');
-      if (fb) fb.href = href;
-      if (wrap) wrap.style.display = 'block';
-      if (ok) ok.style.display = 'block';
-
-      const btn = form.querySelector('.submit');
-      const originalBtn = btn ? btn.textContent : '';
-      if (btn) btn.textContent = 'Đang mở email…';
-      window.location.href = href;
-      setTimeout(() => { if (btn) btn.textContent = originalBtn; }, 2600);
-    });
-  }
 
   const nav=document.getElementById('nav');
   const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>12);
@@ -770,6 +726,7 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
 </a>
 
 <script src="../assets/lang.js"></script>
+<script src="../assets/inquiry-form.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

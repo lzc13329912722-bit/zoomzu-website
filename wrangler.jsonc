@@ -8,5 +8,22 @@
     "html_handling": "none",
     "not_found_handling": "none",
     "run_worker_first": true
+  },
+  // Non-sensitive runtime configuration placeholders (leave empty until provided by owner)
+  "vars": {
+    "GA4_MEASUREMENT_ID": "",
+    "GSC_VERIFICATION_TOKEN": "",
+    "CRM_INQUIRY_ENDPOINT": "",
+    "RATE_LIMIT_MAX": "5",
+    "RATE_LIMIT_WINDOW_SEC": "600"
   }
+  // Cloudflare KV retry queue binding (uncomment and fill namespace id created by owner):
+  // "kv_namespaces": [
+  //   { "binding": "INQUIRY_KV", "id": "<REPLACE_WITH_KV_NAMESPACE_ID>" }
+  // ]
+  //
+  // Secrets (NEVER commit; configure via `wrangler secret put` or local `.dev.vars`):
+  // - FEISHU_WEBHOOK_URL     (required: Feishu custom bot webhook URL)
+  // - FEISHU_WEBHOOK_SECRET  (optional: Feishu bot signing secret)
+  // - CRM_API_TOKEN          (optional: Bearer token for CRM_INQUIRY_ENDPOINT)
 }

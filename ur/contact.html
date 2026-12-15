@@ -541,13 +541,15 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
         <h3>کوٹیشن کی درخواست</h3>
         <p class="sub" data-i18n="formSub">کاسٹنگ، پیداوار اور اپنے پلانٹ کے بارے میں بتائیں — ہم مشین کے انتخاب کے ساتھ جواب دیں گے۔</p>
         <div class="row2">
-          <div class="field"><label for="f-name" data-i18n="lName">نام</label><input id="f-name" name="name" type="text" required></div>
-          <div class="field"><label for="f-company" data-i18n="lCompany">کمپنی</label><input id="f-company" name="company" type="text"></div>
+          <div class="field"><label for="f-name" data-i18n="lName">نام</label><input id="f-name" name="name" type="text" maxlength="120" required></div>
+          <div class="field"><label for="f-company" data-i18n="lCompany">کمپنی</label><input id="f-company" name="company" type="text" maxlength="160"></div>
         </div>
         <div class="row2">
-          <div class="field"><label for="f-country" data-i18n="lCountry">ملک</label><input id="f-country" name="country" type="text"></div>
-          <div class="field"><label for="f-contact" data-i18n="lContact">ای میل / واٹس ایپ</label><input id="f-contact" name="contact" type="text" required></div>
+          <div class="field"><label for="f-country" data-i18n="lCountry">ملک</label><input id="f-country" name="country" type="text" maxlength="100" required></div>
+          <div class="field"><label for="f-email">ای میل</label><input id="f-email" name="email" type="email" maxlength="200" required></div>
         </div>
+                <div class="field"><label for="f-whatsapp">واٹس ایپ / فون (اختیاری)</label><input id="f-whatsapp" name="whatsapp" type="text" maxlength="80"></div>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="field">
           <label for="f-product" data-i18n="lProduct">دلچسپی کا شعبہ</label>
           <select id="f-product" name="product">
@@ -558,9 +560,10 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
             <option>اسپیئر پارٹس / آفٹر مارکیٹ</option>
           </select>
         </div>
-        <div class="field"><label for="f-msg" data-i18n="lMsg">کاسٹنگ اور ضروریات</label><textarea id="f-msg" name="message" placeholder="کاسٹنگ کی قسم، وزن، ہدف پیداوار (مولڈ فی گھنٹہ)، پلانٹ کا سائز…"></textarea></div>
+        <div class="field"><label for="f-msg" data-i18n="lMsg">کاسٹنگ اور ضروریات</label><textarea id="f-msg" name="message" placeholder="کاسٹنگ کی قسم، وزن، ہدف پیداوار (مولڈ فی گھنٹہ)، پلانٹ کا سائز…" required minlength="5" maxlength="3000"></textarea></div>
         <button class="submit" type="submit" data-i18n="submit">درخواست بھیجیں</button>
         <p class="ok" id="formOk" data-i18n="okMsg">آپ کا ای میل ایپ درخواست پہلے سے بھری ہوئی حالت میں کھل جائے گا — صرف بھیجنے کا بٹن دبائیں۔</p>
+        <p class="err" id="formErr" role="alert" style="display:none;color:#b91c1c;margin-top:10px;font-size:14px;line-height:1.5;"></p>
         <p class="fallback" id="mailtoFallbackWrap">اگر آپ کا میل ایپ نہیں کھلا، تو <a id="mailtoFallback" href="mailto:jack@zoomzumachinery.com?subject=RFQ">یہاں کلک کر کے دستی طور پر بھیجیں</a>۔</p>
         <p class="privacy" data-i18n="privacy">درخواست بھیجنے سے آپ اپنے استفسار کے حوالے سے رابطے کی اجازت دیتے ہیں۔ ہم آپ کا ڈیٹا شیئر نہیں کرتے۔ پرائیویسی پالیسی دیکھیں۔</p>
       </form>
@@ -659,55 +662,8 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
     });
   }
 
-  /* demo form */
-  const form = document.getElementById('rfqForm');
-  const ok = document.getElementById('formOk');
-  if(form){
-    form.addEventListener('submit', (e)=>{
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
+  /* form handled by ../assets/inquiry-form.js */
 
-      const val = (id) => (document.getElementById(id)?.value || '').trim();
-      const name = val('f-name');
-      const company = val('f-company');
-      const country = val('f-country');
-      const contact = val('f-contact');
-      const product = document.getElementById('f-product')?.value || '';
-      const message = val('f-msg');
-
-      const subject = 'RFQ · ' + (company || name || 'ZOOMZU website')
-        + (product ? ' — ' + product.split('—')[0].trim() : '');
-
-      const body = [
-        'Name: ' + name,
-        'Company: ' + company,
-        'Country: ' + country,
-        'Email / WhatsApp: ' + contact,
-        'Interested in: ' + product,
-        '',
-        'Casting & requirements:',
-        message,
-        '',
-        '— Sent from the ZOOMZU website contact form'
-      ].join('\r\n');
-
-      const href = 'mailto:jack@zoomzumachinery.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-
-      const fb = document.getElementById('mailtoFallback');
-      const wrap = document.getElementById('mailtoFallbackWrap');
-      if (fb) fb.href = href;
-      if (wrap) wrap.style.display = 'block';
-      if (ok) ok.style.display = 'block';
-
-      const btn = form.querySelector('.submit');
-      const originalBtn = btn ? btn.textContent : '';
-      if (btn) btn.textContent = 'ای میل کھل رہا ہے…';
-      window.location.href = href;
-      setTimeout(() => { if (btn) btn.textContent = originalBtn; }, 2600);
-    });
-  }
 
   const nav=document.getElementById('nav');
   const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>12);
@@ -781,6 +737,7 @@ background-size:cover,cover;background-position:center,66% 50%;background-repeat
 </a>
 
 <script src="../assets/lang.js"></script>
+<script src="../assets/inquiry-form.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4d7f4f11305640879095aa721d1617c7","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
