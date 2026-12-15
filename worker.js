@@ -538,6 +538,244 @@ async function handleInquiryPost(request, env) {
   );
 }
 
+function generateDraftId(now) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}` +
+    `${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}`;
+  const bytes = new Uint8Array(3);
+  crypto.getRandomValues(bytes);
+  const rand = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  return `CMS-${stamp}-${rand}`;
+}
+
+function checkCmsAuth(request, env) {
+  const configured = (env.CMS_ADMIN_TOKEN || "").trim();
+  if (!configured) {
+    return { ok: false, status: 503, error: "CMS_ADMIN_TOKEN not configured" };
+  }
+  const provided = (request.headers.get("X-CMS-Token") || "").trim();
+  if (!provided || provided !== configured) {
+    return { ok: false, status: 401, error: "Unauthorized" };
+  }
+  return { ok: true };
+}
+
+function parseFeishuMessageContent(msgType, rawContent) {
+  let parsed = {};
+  try { parsed = JSON.parse(rawContent || "{}"); } catch (_) {}
+  const attachments = [];
+  let text = "";
+  if (msgType === "text") {
+    text = parsed.text || "";
+  } else if (msgType === "image" && parsed.image_key) {
+    attachments.push({ type: "image", key: parsed.image_key });
+  } else if ((msgType === "media" || msgType === "file") && parsed.file_key) {
+    attachments.push({ type: msgType, key: parsed.file_key, image_key: parsed.image_key || null, file_name: parsed.file_name || "" });
+  } else if (msgType === "post") {
+    const blocks = [];
+    const postRoot = parsed.zh_cn || parsed.en_us || parsed;
+    if (postRoot.title) blocks.push(postRoot.title);
+    const lines = Array.isArray(postRoot.content) ? postRoot.content : [];
+    for (const line of lines) {
+      if (!Array.isArray(line)) continue;
+      for (const node of line) {
+        if (node.tag === "text" && node.text) blocks.push(node.text);
+        if (node.tag === "img" && node.image_key) attachments.push({ type: "image", key: node.image_key });
+        if (node.tag === "media" && node.file_key) attachments.push({ type: "media", key: node.file_key });
+      }
+    }
+    text = blocks.join("\n").trim();
+  }
+  return { text: text.trim(), attachments };
+}
+
+async function handleCmsFeishuEvent(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+  }
+  let body;
+  try { body = await request.json(); } catch (_) {
+    return jsonResponse({ ok: false, error: "Invalid JSON" }, 400);
+  }
+
+  const expectedToken = (env.FEISHU_VERIFICATION_TOKEN || "").trim();
+  const incomingToken = body.token || (body.header && body.header.token) || "";
+  if (expectedToken && incomingToken !== expectedToken) {
+    return jsonResponse({ ok: false, error: "Invalid verification token" }, 403);
+  }
+
+  // Feishu URL verification handshake
+  if (body.type === "url_verification" && body.challenge) {
+    return jsonResponse({ challenge: body.challenge }, 200);
+  }
+
+  if (!env.CONTENT_KV) {
+    return jsonResponse({ ok: false, error: "CONTENT_KV not bound" }, 503);
+  }
+
+  const eventType = (body.header && body.header.event_type) || "";
+  if (eventType !== "im.message.receive_v1") {
+    return jsonResponse({ ok: true, ignored: true, event_type: eventType }, 200);
+  }
+
+  const ev = body.event || {};
+  const msg = ev.message || {};
+  const sender = (ev.sender && ev.sender.sender_id) || {};
+  const now = new Date();
+  const draftId = generateDraftId(now);
+  const parsed = parseFeishuMessageContent(msg.message_type || "text", msg.content || "{}");
+
+  const record = {
+    id: draftId,
+    status: "pending_draft",
+    source: {
+      channel: "feishu_group",
+      message_id: msg.message_id || "",
+      chat_id: msg.chat_id || "",
+      sender_open_id: sender.open_id || "",
+      sender_user_id: sender.user_id || "",
+      received_at: now.toISOString(),
+      received_at_bj: formatBeijingTime(now)
+    },
+    raw: {
+      message_type: msg.message_type || "text",
+      text: parsed.text,
+      attachments: parsed.attachments
+    },
+    review: null,
+    published: null
+  };
+
+  await env.CONTENT_KV.put(`draft:${draftId}`, JSON.stringify(record));
+  return jsonResponse({ ok: true, id: draftId, status: record.status }, 200);
+}
+
+async function handleCmsFeishuCard(request, env) {
+  if (request.method !== "POST") {
+    return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+  }
+  let body;
+  try { body = await request.json(); } catch (_) {
+    return jsonResponse({ ok: false, error: "Invalid JSON" }, 400);
+  }
+
+  const expectedToken = (env.FEISHU_VERIFICATION_TOKEN || "").trim();
+  const incomingToken = body.token || (body.header && body.header.token) || "";
+  if (expectedToken && incomingToken !== expectedToken) {
+    return jsonResponse({ ok: false, error: "Invalid verification token" }, 403);
+  }
+
+  if (body.type === "url_verification" && body.challenge) {
+    return jsonResponse({ challenge: body.challenge }, 200);
+  }
+
+  if (!env.CONTENT_KV) {
+    return jsonResponse({ ok: false, error: "CONTENT_KV not bound" }, 503);
+  }
+
+  const actionVal = (body.action && body.action.value) || (body.event && body.event.action && body.event.action.value) || {};
+  const draftId = String(actionVal.draft_id || "").trim();
+  const decision = String(actionVal.decision || "").trim();
+  if (!draftId || !["approve", "reject"].includes(decision)) {
+    return jsonResponse({ ok: false, error: "Missing draft_id or invalid decision" }, 400);
+  }
+
+  const key = `draft:${draftId}`;
+  const raw = await env.CONTENT_KV.get(key);
+  if (!raw) {
+    return jsonResponse({ ok: false, error: "Draft not found" }, 404);
+  }
+
+  const record = JSON.parse(raw);
+  const now = new Date();
+  const operator = body.open_id || (body.event && body.event.operator && body.event.operator.open_id) || "owner";
+  record.status = decision === "approve" ? "approved" : "rejected";
+  record.review = {
+    decision,
+    operator,
+    decided_at: now.toISOString(),
+    decided_at_bj: formatBeijingTime(now)
+  };
+  await env.CONTENT_KV.put(key, JSON.stringify(record));
+
+  const approved = decision === "approve";
+  return jsonResponse({
+    toast: {
+      type: approved ? "success" : "info",
+      content: approved ? `已确认发布：${draftId}` : `已驳回（不会发布）：${draftId}`
+    },
+    card: {
+      config: { wide_screen_mode: true },
+      header: {
+        template: approved ? "green" : "grey",
+        title: {
+          tag: "plain_text",
+          content: approved ? `✅ 已确认发布 · ${draftId}` : `❌ 已驳回（不发布）· ${draftId}`
+        }
+      },
+      elements: [
+        {
+          tag: "markdown",
+          content: approved
+            ? `**状态**：已由泽昌确认发布（${record.review.decided_at_bj}）\n**下一步**：发布管线将按模板生成 12 语言页面与 sitemap 并上传预览版。`
+            : `**状态**：已驳回（${record.review.decided_at_bj}）\n**结果**：该草稿已归档拦截，绝不生成页面、不入列表、不进 sitemap。`
+        }
+      ]
+    }
+  }, 200);
+}
+
+async function handleCmsApi(request, env, pathname) {
+  if (pathname === "/api/cms/feishu/event") {
+    return handleCmsFeishuEvent(request, env);
+  }
+  if (pathname === "/api/cms/feishu/card") {
+    return handleCmsFeishuCard(request, env);
+  }
+
+  const auth = checkCmsAuth(request, env);
+  if (!auth.ok) {
+    return jsonResponse({ ok: false, error: auth.error }, auth.status);
+  }
+  if (!env.CONTENT_KV) {
+    return jsonResponse({ ok: false, error: "CONTENT_KV not bound" }, 503);
+  }
+
+  // GET /api/cms/drafts
+  if (pathname === "/api/cms/drafts" && request.method === "GET") {
+    const listed = await env.CONTENT_KV.list({ prefix: "draft:" });
+    const items = [];
+    for (const k of listed.keys) {
+      const val = await env.CONTENT_KV.get(k.name);
+      if (val) {
+        try { items.push(JSON.parse(val)); } catch (_) {}
+      }
+    }
+    return jsonResponse({ ok: true, count: items.length, drafts: items }, 200);
+  }
+
+  // POST /api/cms/intake (create/upsert draft into CONTENT_KV)
+  if (pathname === "/api/cms/intake" && request.method === "POST") {
+    let body;
+    try { body = await request.json(); } catch (_) {
+      return jsonResponse({ ok: false, error: "Invalid JSON" }, 400);
+    }
+    const now = new Date();
+    const id = (body.id && String(body.id).trim()) || generateDraftId(now);
+    const record = {
+      ...body,
+      id,
+      status: body.status || "pending_draft",
+      updated_at: now.toISOString(),
+      updated_at_bj: formatBeijingTime(now)
+    };
+    await env.CONTENT_KV.put(`draft:${id}`, JSON.stringify(record));
+    return jsonResponse({ ok: true, id, status: record.status }, 200);
+  }
+
+  return jsonResponse({ ok: false, error: "Unknown CMS endpoint" }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -546,6 +784,11 @@ export default {
     // 0. Inquiry backend API
     if (pathname === "/api/inquiry") {
       return handleInquiryPost(request, env);
+    }
+
+    // 0.2 CMS Feishu Intake & Card Confirmation API
+    if (pathname.startsWith("/api/cms/")) {
+      return handleCmsApi(request, env, pathname);
     }
 
     // 0.5 Root /favicon.ico -> proxy /assets/favicon.ico to fix 404

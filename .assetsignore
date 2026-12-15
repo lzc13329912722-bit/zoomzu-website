@@ -11,4 +11,7 @@ wrangler.toml
 .git
 .wrangler
 _audit
+tools
+content_archive
+docs
 README.md

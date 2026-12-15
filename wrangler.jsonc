@@ -21,10 +21,16 @@
     {
       "binding": "INQUIRY_KV",
       "id": "2414a8d7f68541618e89dfdb263115ba"
+    },
+    {
+      "binding": "CONTENT_KV",
+      "id": "e05112e75a394544ba14c6b1b94dbaa1"
     }
   ]
-  // Secrets (NEVER commit; configure via `wrangler secret put` or `wrangler versions secret put`):
-  // - FEISHU_WEBHOOK_URL     (required: Feishu custom bot webhook URL)
-  // - FEISHU_WEBHOOK_SECRET  (optional: Feishu bot signing secret)
-  // - CRM_API_TOKEN          (optional: Bearer token for CRM_INQUIRY_ENDPOINT)
+  // Secrets (NEVER commit; configure via `wrangler versions secret put`):
+  // - FEISHU_WEBHOOK_URL        (required: Feishu custom bot webhook URL)
+  // - FEISHU_WEBHOOK_SECRET     (optional: Feishu bot signing secret)
+  // - CRM_API_TOKEN             (optional: Bearer token for CRM_INQUIRY_ENDPOINT)
+  // - FEISHU_VERIFICATION_TOKEN (optional: Feishu Event/Card callback verification token)
+  // - CMS_ADMIN_TOKEN           (optional: admin token for /api/cms/* pipeline sync)
 }
