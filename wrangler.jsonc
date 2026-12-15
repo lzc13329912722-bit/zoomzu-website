@@ -33,4 +33,6 @@
   // - CRM_API_TOKEN             (optional: Bearer token for CRM_INQUIRY_ENDPOINT)
   // - FEISHU_VERIFICATION_TOKEN (optional: Feishu Event/Card callback verification token)
   // - CMS_ADMIN_TOKEN           (optional: admin token for /api/cms/* pipeline sync)
+  // - FEISHU_APP_ID             (optional: Feishu self-built app ID for auto-downloading group media)
+  // - FEISHU_APP_SECRET         (optional: Feishu self-built app secret for auto-downloading group media)
 }

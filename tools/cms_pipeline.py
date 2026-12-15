@@ -35,6 +35,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -578,9 +579,116 @@ def cmd_publish(args):
         raise
 
 
+def cmd_send_card(args):
+    draft = load_draft(args.id)
+    card = build_review_card(draft)
+    # Prefer cloud Worker push (uses Cloudflare FEISHU_WEBHOOK_URL secret; no local webhook needed)
+    cms_token = os.environ.get("CMS_ADMIN_TOKEN", "").strip()
+    api_base = (args.api_base or os.environ.get("CMS_API_BASE") or SITE_ORIGIN).rstrip("/")
+    if cms_token and not args.local_webhook:
+        url = f"{api_base}/api/cms/drafts/{urllib.parse.quote(draft['id'])}/send-card"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps({"card": card}, ensure_ascii=False).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json; charset=utf-8",
+                "X-CMS-Token": cms_token,
+                "User-Agent": "ZOOMZU-CMS-Pipeline/1.0"
+            },
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = r.read().decode("utf-8", errors="replace")
+                print(json.dumps({"ok": r.status == 200, "mode": "cloud_worker", "id": draft["id"], "response": body[:300]}, ensure_ascii=False, indent=2))
+                return
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="replace")
+            print(json.dumps({"ok": False, "mode": "cloud_worker", "status": e.code, "error": err_body[:300]}, ensure_ascii=False, indent=2))
+            sys.exit(1)
+
+    res = send_feishu_webhook(card)
+    print(json.dumps({"ok": res.get("ok", False), "mode": "local_webhook", "id": draft["id"], "card": res}, ensure_ascii=False, indent=2))
+    if not res.get("ok"):
+        sys.exit(1)
+
+
+def cmd_fetch_media(args):
+    """Download group images/videos for a draft via cloud Worker proxy (/api/cms/feishu/media)."""
+    draft = load_draft(args.id)
+    cms_token = os.environ.get("CMS_ADMIN_TOKEN", "").strip()
+    if not cms_token:
+        raise RuntimeError("CMS_ADMIN_TOKEN env var is required to call cloud /api/cms/feishu/media")
+    api_base = (args.api_base or os.environ.get("CMS_API_BASE") or SITE_ORIGIN).rstrip("/")
+    message_id = draft.get("source", {}).get("message_id", "")
+    attachments = draft.get("raw", {}).get("attachments", [])
+    if not message_id or not attachments:
+        print(json.dumps({"ok": True, "id": draft["id"], "downloaded": 0, "reason": "No message_id or attachments"}))
+        return
+
+    ensure_dirs()
+    media_records = []
+    safe_id = draft["id"].lower().replace("-", "_")
+    for idx, att in enumerate(attachments, start=1):
+        file_key = att.get("key") or att.get("image_key") or att.get("file_key")
+        if not file_key:
+            continue
+        mtype = "image" if att.get("type") == "image" else "file"
+        qs = urllib.parse.urlencode({"message_id": message_id, "file_key": file_key, "type": mtype})
+        url = f"{api_base}/api/cms/feishu/media?{qs}"
+        req = urllib.request.Request(
+            url,
+            headers={"X-CMS-Token": cms_token, "User-Agent": "ZOOMZU-CMS-Pipeline/1.0"},
+            method="GET"
+        )
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = r.read()
+            ct = (r.headers.get("Content-Type") or "").lower()
+        ext = ".jpg"
+        if "png" in ct:
+            ext = ".png"
+        elif "webp" in ct:
+            ext = ".webp"
+        elif "mp4" in ct:
+            ext = ".mp4"
+        dest_name = f"cms_{safe_id}_{idx}{ext}"
+        dest = ASSETS_REV_DIR / dest_name
+        dest.write_bytes(data)
+        media_records.append({
+            "original_filename": att.get("file_name") or f"{file_key}{ext}",
+            "feishu_key": file_key,
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "bytes": len(data),
+            "archived_path": f"assets/rev/{dest_name}"
+        })
+
+    draft["media"] = media_records
+    save_draft(draft)
+    append_manifest({
+        "event": "fetch_media",
+        "draft_id": draft["id"],
+        "downloaded": len(media_records),
+        "media": media_records,
+        "at": now_bj_str()
+    })
+    kv_res = sync_draft_to_kv(draft)
+    print(json.dumps({"ok": True, "id": draft["id"], "downloaded": len(media_records), "kv": kv_res}, ensure_ascii=False, indent=2))
+
+
 def main():
     ap = argparse.ArgumentParser(description="ZOOMZU Case/News Auto-Publish Pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p_sc = sub.add_parser("send-card", help="Push Feishu review card via cloud Worker (default) or local webhook")
+    p_sc.add_argument("--id", required=True)
+    p_sc.add_argument("--api-base", default="", help="Override Worker URL (e.g. preview URL)")
+    p_sc.add_argument("--local-webhook", action="store_true", help="Force local FEISHU_WEBHOOK_URL env instead of cloud Worker")
+    p_sc.set_defaults(func=cmd_send_card)
+
+    p_fm = sub.add_parser("fetch-media", help="Auto-download Feishu group images/videos via cloud Worker proxy into assets/rev/")
+    p_fm.add_argument("--id", required=True)
+    p_fm.add_argument("--api-base", default="", help="Override Worker URL (e.g. preview URL)")
+    p_fm.set_defaults(func=cmd_fetch_media)
 
     p_in = sub.add_parser("intake", help="Archive incoming material and register draft")
     p_in.add_argument("--id", help="Optional custom draft ID")

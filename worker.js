@@ -647,6 +647,22 @@ async function handleCmsFeishuEvent(request, env) {
   };
 
   await env.CONTENT_KV.put(`draft:${draftId}`, JSON.stringify(record));
+  // Cloud auto-ack card via Worker FEISHU_WEBHOOK_URL secret (non-blocking if not configured)
+  if ((env.FEISHU_WEBHOOK_URL || "").trim()) {
+    await sendFeishuRawCard(env, {
+      config: { wide_screen_mode: true },
+      header: {
+        template: "blue",
+        title: { tag: "plain_text", content: `📥 已收到官网素材进料 · ${draftId}` }
+      },
+      elements: [
+        {
+          tag: "markdown",
+          content: `**时间**：${record.source.received_at_bj}\n**消息类型**：${record.raw.message_type}\n**附件数量**：${record.raw.attachments.length}\n**状态**：已入池 \`CONTENT_KV\`，待 AI 成稿后推送确认卡片。`
+        }
+      ]
+    });
+  }
   return jsonResponse({ ok: true, id: draftId, status: record.status }, 200);
 }
 
@@ -725,6 +741,152 @@ async function handleCmsFeishuCard(request, env) {
   }, 200);
 }
 
+async function sendFeishuRawCard(env, card) {
+  const webhook = (env.FEISHU_WEBHOOK_URL || "").trim();
+  if (!webhook) {
+    return { ok: false, error: "FEISHU_WEBHOOK_URL not configured" };
+  }
+  const payload = { msg_type: "interactive", card };
+  const secret = (env.FEISHU_WEBHOOK_SECRET || "").trim();
+  if (secret) {
+    const ts = String(Math.floor(Date.now() / 1000));
+    payload.timestamp = ts;
+    payload.sign = await signFeishu(secret, ts);
+  }
+  try {
+    const res = await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const text = await res.text();
+    let parsed = {};
+    try { parsed = JSON.parse(text); } catch (_) {}
+    const code = parsed.code ?? parsed.StatusCode;
+    if (res.ok && (code === 0 || code === undefined)) {
+      return { ok: true, status: res.status };
+    }
+    return { ok: false, status: res.status, error: `Feishu rejected: ${text.slice(0, 200)}` };
+  } catch (err) {
+    return { ok: false, error: `Feishu network error: ${err.message || err}` };
+  }
+}
+
+function buildCmsReviewCard(draft) {
+  const en = (draft.content && draft.content.en) || {};
+  const zh = (draft.content && draft.content.zh) || {};
+  const kindLabel = draft.kind === "case" ? "案例 (Case)" : "新闻 (News)";
+  const attCount = (draft.media && draft.media.length) || (draft.raw && draft.raw.attachments && draft.raw.attachments.length) || 0;
+  const checks = draft.compliance || {};
+  const checkStr = checks.passed
+    ? "✅ 全部通过（隐客户名/无价格/不编数字/British moulding）"
+    : `⚠️ 状态：${JSON.stringify(checks.errors || [])}`;
+
+  const md = [
+    `**草稿 ID**：\`${draft.id}\``,
+    `**判定栏目**：${kindLabel}`,
+    `**接收时间**：${(draft.source && draft.source.received_at_bj) || ""}`,
+    `**合规硬校验**：${checkStr}`,
+    `**附件图片数**：${attCount}`,
+    "---",
+    `**中文标题**：${zh.title || "(待成稿)"}`,
+    `**中文正文**：${zh.body || ""}`,
+    "---",
+    `**EN Title**：${en.title || "(pending)"}`,
+    `**EN Body**：${en.body || ""}`
+  ].join("\n");
+
+  return {
+    config: { wide_screen_mode: true },
+    header: {
+      template: "orange",
+      title: { tag: "plain_text", content: `📝 官网发布确认 · ${kindLabel} · ${draft.id}` }
+    },
+    elements: [
+      { tag: "markdown", content: md },
+      {
+        tag: "action",
+        actions: [
+          {
+            tag: "button",
+            text: { tag: "plain_text", content: "✅ 确认发布" },
+            type: "primary",
+            value: { draft_id: draft.id, decision: "approve" }
+          },
+          {
+            tag: "button",
+            text: { tag: "plain_text", content: "❌ 驳回（不发布）" },
+            type: "danger",
+            value: { draft_id: draft.id, decision: "reject" }
+          }
+        ]
+      }
+    ]
+  };
+}
+
+async function getFeishuTenantToken(env) {
+  const appId = (env.FEISHU_APP_ID || "").trim();
+  const appSecret = (env.FEISHU_APP_SECRET || "").trim();
+  if (!appId || !appSecret) {
+    return { ok: false, error: "FEISHU_APP_ID / FEISHU_APP_SECRET not configured" };
+  }
+  const cacheKey = "sys:feishu_tenant_token";
+  if (env.CONTENT_KV) {
+    try {
+      const cached = await env.CONTENT_KV.get(cacheKey);
+      if (cached) return { ok: true, token: cached };
+    } catch (_) {}
+  }
+  try {
+    const res = await fetch("https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({ app_id: appId, app_secret: appSecret })
+    });
+    const data = await res.json();
+    if (!res.ok || data.code !== 0 || !data.tenant_access_token) {
+      return { ok: false, error: `Feishu auth failed: ${JSON.stringify(data).slice(0, 200)}` };
+    }
+    const ttl = Math.max(300, Math.min(5400, (data.expire || 7200) - 600));
+    if (env.CONTENT_KV) {
+      try { await env.CONTENT_KV.put(cacheKey, data.tenant_access_token, { expirationTtl: ttl }); } catch (_) {}
+    }
+    return { ok: true, token: data.tenant_access_token };
+  } catch (err) {
+    return { ok: false, error: `Feishu auth network error: ${err.message || err}` };
+  }
+}
+
+async function handleCmsFeishuMedia(request, env) {
+  if (request.method !== "GET") {
+    return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+  }
+  const url = new URL(request.url);
+  const messageId = (url.searchParams.get("message_id") || "").trim();
+  const fileKey = (url.searchParams.get("file_key") || "").trim();
+  const mediaType = (url.searchParams.get("type") || "image").trim();
+  if (!messageId || !fileKey) {
+    return jsonResponse({ ok: false, error: "Missing message_id or file_key" }, 400);
+  }
+  const authRes = await getFeishuTenantToken(env);
+  if (!authRes.ok) {
+    return jsonResponse({ ok: false, error: authRes.error }, 503);
+  }
+  const feishuUrl = `https://open.feishu.cn/open-apis/im/v1/messages/${encodeURIComponent(messageId)}/resources/${encodeURIComponent(fileKey)}?type=${encodeURIComponent(mediaType)}`;
+  const res = await fetch(feishuUrl, {
+    headers: { "Authorization": `Bearer ${authRes.token}` }
+  });
+  if (!res.ok) {
+    const errTxt = (await res.text()).slice(0, 300);
+    return jsonResponse({ ok: false, status: res.status, error: `Feishu media fetch failed: ${errTxt}` }, 502);
+  }
+  const headers = new Headers();
+  headers.set("Content-Type", res.headers.get("Content-Type") || "application/octet-stream");
+  headers.set("Cache-Control", "no-store");
+  return new Response(res.body, { status: 200, headers });
+}
+
 async function handleCmsApi(request, env, pathname) {
   if (pathname === "/api/cms/feishu/event") {
     return handleCmsFeishuEvent(request, env);
@@ -739,6 +901,33 @@ async function handleCmsApi(request, env, pathname) {
   }
   if (!env.CONTENT_KV) {
     return jsonResponse({ ok: false, error: "CONTENT_KV not bound" }, 503);
+  }
+
+  // GET /api/cms/feishu/media?message_id=...&file_key=...&type=image
+  if (pathname === "/api/cms/feishu/media") {
+    return handleCmsFeishuMedia(request, env);
+  }
+
+  // POST /api/cms/drafts/<id>/send-card (cloud push via Worker FEISHU_WEBHOOK_URL secret)
+  const sendCardMatch = pathname.match(/^\/api\/cms\/drafts\/([^/]+)\/send-card$/);
+  if (sendCardMatch && request.method === "POST") {
+    const draftId = decodeURIComponent(sendCardMatch[1]);
+    const raw = await env.CONTENT_KV.get(`draft:${draftId}`);
+    if (!raw) {
+      return jsonResponse({ ok: false, error: "Draft not found" }, 404);
+    }
+    const draft = JSON.parse(raw);
+    let customCard = null;
+    try {
+      const body = await request.json();
+      if (body && body.card) customCard = body.card;
+    } catch (_) {}
+    const card = customCard || buildCmsReviewCard(draft);
+    const pushRes = await sendFeishuRawCard(env, card);
+    if (!pushRes.ok) {
+      return jsonResponse({ ok: false, id: draftId, error: pushRes.error }, 502);
+    }
+    return jsonResponse({ ok: true, id: draftId, pushed: true }, 200);
   }
 
   // GET /api/cms/drafts
