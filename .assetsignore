@@ -14,4 +14,7 @@ _audit
 tools
 content_archive
 docs
+docs/
+tasks
+tasks/
 README.md
