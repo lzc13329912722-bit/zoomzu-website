@@ -11,7 +11,7 @@
   },
   // Non-sensitive runtime configuration placeholders (leave empty until provided by owner)
   "vars": {
-    "GA4_MEASUREMENT_ID": "",
+    "GA4_MEASUREMENT_ID": "G-5P5KNMCMXZ",
     "GSC_VERIFICATION_TOKEN": "",
     "CRM_INQUIRY_ENDPOINT": "",
     "RATE_LIMIT_MAX": "5",
