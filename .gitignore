@@ -13,6 +13,9 @@
 .dev.vars.*
 wrangler.local.*
 
+# CMS local intake archive (contains Feishu internal IDs)
+content_archive/
+
 # OS / Editor / Node
 .DS_Store
 Thumbs.db
