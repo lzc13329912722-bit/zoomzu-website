@@ -1,28 +1,21 @@
-# ZOOMZU 官网项目状态（STATUS）
+# ZOOMZU 官网项目状态总览（STATUS）
 
-> 更新时间：2026-12-16  
-> 安全声明：本文档不含任何密钥、Token、Webhook 或账号 ID；已通过 `.assetsignore` 隔离，不对外发布。
+> 更新日期：2026-12-16 ｜ 本文件位于 `docs/`，已在 `.assetsignore` 排除，绝不对外公网暴露。
 
-## 1. 线上与仓库现状
-- **生产域名**：`https://zoomzumachinery.com`
-- **Cloudflare Worker 项目**：`zoomzu-site`（Worker + Assets，`assets.directory: "./"`）
-- **当前生产版本号（Worker Version ID）**：`c1f4515a-a645-4fb9-a2cf-b4e62d6e655c`（100% 流量）
-- **GitHub 私有仓库**：`lzc13329912722-bit/zoomzu-website`（Private，`main` 分支）
-- **页面规模**：12 种语言（`en/zh/hi/es/ar/ru/tr/vi/id/th/ur/ko`）× 38 页 = **456 条 sitemap URL**（含 `case-1`~`13`、`news-n1`~`18`）
+## 一、仓库与生产现状
+- **GitHub 私有仓**：`zoomzu-website`（分支 `main`，基线 `3050b81`）
+- **部署架构**：Cloudflare Workers + Static Assets（`zoomzu-site`，根目录即对外发布资产目录，通过 `.assetsignore` 严格隔离 `docs/`、`tasks/`、`tools/`、`_audit/`、`content_archive/` 等非公开目录）
+- **多语言与路由**：12 语言静态站点（`en/zh/ru/tr/ar/es/hi/id/ko/th/ur/vi`）+ 根目录 301 重定向 `/en/` + Clean URL 路由 + `sitemap.xml` / `robots.txt`
+- **已上线核心能力**：
+  - `/api/inquiry`：官网询盘提交（限流 + INQUIRY_KV 持久化 + 飞书交互卡片通知 + CRM 入库通道预留）
+  - `/api/cms/feishu/event`：飞书群素材进料（`chat_id` 白名单 + 机器人/卡片过滤 + `message_id` 幂等 + CONTENT_KV）
+  - `/api/cms/feishu/card`：飞书草稿审批卡片回调（`approve` / `reject`）
+  - GA4 统计已配置（`GA4_MEASUREMENT_ID = G-5P5KNMCMXZ`）
 
-## 2. 已完成核心里程碑
-- **全站源码恢复（基线 Tag `site-recovered-baseline`）**：444 页 + 102 静态资源完整镜像，17 条线上路由 100% 还原。
-- **询盘表单后端 + P0 修复**：
-  - `POST /api/inquiry`：字段校验、蜜罐 + 同 IP 限频、飞书机器人卡片通知 + `INQUIRY_KV` 重试队列双通道落地（无假成功）。
-  - 修复 12 语言 `line-solutions` 截断句、清理 13 个 `404.html` 的 `/assets/style.css` 残留、修复 `/favicon.ico` 404、统一全站 WhatsApp 号码。
-- **案例/新闻自动发布管线（最小版）**：
-  - 独立 `CONTENT_KV`、飞书进料口 `/api/cms/feishu/event`、卡片确认回调 `/api/cms/feishu/card`、云端卡片推送与群图自动下载代理、`tools/cms_pipeline.py` 合规硬校验与 12 语言模板发布。
-  - 进料群隔离（`CMS_ALLOWED_CHAT_IDS` 白名单、防机器人/卡片自触发、`message_id` 幂等去重）。
-  - 首篇真机管线文章 `news-n18`（12 语言）已上线。
-- **数据分析**：GA4 衡量 ID `G-5P5KNMCMXZ` 已通过 Worker `HTMLRewriter` 统一注入全站 `<head>`。
-- **云端协作**：私有仓推送完成，已建立 `tasks/` 文件邮箱与 `docs/STATUS.md`。
+## 二、云端协作机制
+- **任务单文件邮箱**：`tasks/pending/`（Muse 云端派单）→ `tasks/done/`（Gemini 执行回执），详见 `tasks/README.md`。
+- **安全红线**：密钥仅存 Cloudflare Worker Secrets（`wrangler secret`），零密钥/零完整号码入 Git；所有改动优先 `wrangler versions upload` 预览验收，经确认后再 promote 生产。
 
-## 3. 下一步队列
-1. **中铸获客系统（CRM）入库接口联调与实测**：配置 `CRM_INQUIRY_ENDPOINT` 与 `CRM_API_TOKEN` Secret，实测 `/api/inquiry` 直连入库及失败降级 `INQUIRY_KV` 重试队列消费。
-2. **飞书群图片自动下载联调**：补齐 `FEISHU_APP_SECRET` Secret，实测 `fetch-media` 自动拉取群原图入画廊（为 `news-n18` 补齐 6 张现场图）。
-3. **Google Search Console 验证**：待提供 `GSC_VERIFICATION_TOKEN` 后填入 `wrangler.jsonc` 并提交 `sitemap.xml`。
+## 三、下一步队列
+1. **CRM 入库实测**：联调官网 `/api/inquiry` → 中铸获客系统 CRM 入库端点（`CRM_INQUIRY_ENDPOINT` + `CRM_API_TOKEN`），验证询盘自动落库与防重。
+2. **CMS 素材→12 语言草稿预览闭环**：验证飞书群发素材 → 草稿审批 → 预览版发布全链路。

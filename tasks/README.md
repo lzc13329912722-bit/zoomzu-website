@@ -1,15 +1,14 @@
-# ZOOMZU Website Task Mailbox Protocol (`tasks/`)
+# ZOOMZU 官网任务单文件邮箱（`tasks/`）
 
-本目录为云端架构验收（Muse）与本地执行（IDE Agent / Gemini）的异步文件邮箱，减少人工复制粘贴。
+> 本目录已在 `.assetsignore` 排除，**绝不进入 Cloudflare Workers 对外发布资产包**。
 
-> **安全红线**：本目录已通过根目录 `.assetsignore` 隔离，不打包进 Cloudflare Workers 静态资源，线上访问 `/tasks/*` 恒返回 `404`。严禁在任务单或回执中写入任何密钥、Token、Webhook URL、账号 ID 或私人号码。
+## 协作协议（Muse ↔ Gemini IDE Agent）
 
-## 目录分工
-- `tasks/pending/`：由 **Muse** 写入待执行任务单，命名建议：`YYYYMMDD-NNN-<short-slug>.md`（如 `20261216-001-crm-sync-test.md`）。
-- `tasks/done/`：由 **Gemini（IDE Agent）** 执行完毕后，将原任务单移入 `tasks/done/`（或在同目录生成对应 `-receipt.md` 回执），包含改动清单、Git Commit、预览 URL、脱敏实测证据。
-
-## 标准流转（模式 A）
-1. **出单**：Muse 提交任务单到 `tasks/pending/<task>.md` 并推送至私有仓 `main`。
-2. **拉取与执行**：Gemini `git pull` 读取 `tasks/pending/` 任务单，执行开发、测试、独立 Commit 与 `wrangler versions upload` 预览上传（**禁止直接 promote 生产**）。
-3. **回执归档**：Gemini 将任务单与回执写入 `tasks/done/` 并推送 `main`。
-4. **验收与上线**：Muse 在预览 URL 验收通过后下达 promote 指令，Gemini 执行 `wrangler versions deploy` 并补录生产版本号。
+1. **派单（`tasks/pending/`）**：
+   - Muse（云端主 Agent）将任务单以 Markdown 文件写入 `tasks/pending/YYYYMMDD-<slug>.md` 并推送至 `main`。
+   - 严禁在任务单中写入任何密钥、Token、密码或客户完整号码。
+2. **执行与回执（`tasks/done/`）**：
+   - Gemini IDE Agent 拉取 `tasks/pending/` 中的任务单，严格按任务单红线执行并验收。
+   - 完成后将任务单移至 `tasks/done/YYYYMMDD-<slug>.md`，在文末追加脱敏验收回执（含 commit hash、预览 URL、验收结果），独立 commit 推送 `main`。
+3. **发布红线**：
+   - 未经老板明确批准，不执行生产 `promote` / `deploy`；默认使用 `wrangler versions upload` 产出预览版供验收。
