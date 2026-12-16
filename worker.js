@@ -291,6 +291,28 @@ async function sendFeishuCard(env, inquiry, alertNote = "") {
     fields.unshift(`> **⚠️ 通道告警**：${alertNote}\n`);
   }
 
+  const productLabel = (inquiry.product || "").trim() || "ZOOMZU foundry equipment";
+  const waDigits = String(inquiry.whatsapp || "").replace(/[^\d]/g, "");
+  const actions = [];
+
+  if (waDigits.length >= 6) {
+    const waText = `Hello ${inquiry.name}, thank you for your inquiry on ZOOMZU regarding ${productLabel}. How can we assist you further?`;
+    actions.push({
+      tag: "button",
+      text: { tag: "plain_text", content: "💬 WhatsApp 联系" },
+      type: "primary",
+      url: `https://wa.me/${waDigits}?text=${encodeURIComponent(waText)}`
+    });
+  }
+
+  const mailSubject = `Re: your inquiry about ${productLabel}`;
+  actions.push({
+    tag: "button",
+    text: { tag: "plain_text", content: "✉️ 邮件联系" },
+    type: actions.length > 0 ? "default" : "primary",
+    url: `mailto:${encodeURIComponent(inquiry.email)}?subject=${encodeURIComponent(mailSubject)}`
+  });
+
   const payload = {
     msg_type: "interactive",
     card: {
@@ -308,6 +330,13 @@ async function sendFeishuCard(env, inquiry, alertNote = "") {
         {
           tag: "markdown",
           content: fields.join("\n")
+        },
+        {
+          tag: "hr"
+        },
+        {
+          tag: "action",
+          actions
         }
       ]
     }
