@@ -339,8 +339,40 @@ async function sendFeishuCard(env, inquiry, alertNote = "") {
   }
 }
 
+async function computeInquiryDedupKey(email, message) {
+  const normEmail = String(email || "").trim().toLowerCase();
+  const normMsg = String(message || "").trim().replace(/\s+/g, " ").slice(0, 300);
+  const enc = new TextEncoder();
+  const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode(`${normEmail}|${normMsg}`));
+  const hex = Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, "0")).join("");
+  return `wi_${hex.slice(0, 24)}`;
+}
+
+function buildCrmPayload(inquiry, dedupKey) {
+  return {
+    source: "website-inquiry",
+    platform: "website-inquiry",
+    dedup_key: dedupKey,
+    source_id: dedupKey,
+    inquiry_id: inquiry.id,
+    name: inquiry.name,
+    email: String(inquiry.email || "").trim().toLowerCase(),
+    country: inquiry.country,
+    company: inquiry.company || "",
+    whatsapp: inquiry.whatsapp || "",
+    product: inquiry.product || "",
+    message: inquiry.message,
+    source_url: inquiry.source_url || "",
+    lang: inquiry.lang || "en",
+    submitted_at: inquiry.submitted_at,
+    submitted_at_bj: inquiry.submitted_at_bj
+  };
+}
+
 async function deliverToCrmOrQueue(env, inquiry) {
   const endpoint = (env.CRM_INQUIRY_ENDPOINT || "").trim();
+  const dedupKey = await computeInquiryDedupKey(inquiry.email, inquiry.message);
+  const crmPayload = buildCrmPayload(inquiry, dedupKey);
   let crmAttemptError = null;
 
   if (endpoint) {
@@ -352,7 +384,7 @@ async function deliverToCrmOrQueue(env, inquiry) {
       const res = await fetch(endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify(inquiry)
+        body: JSON.stringify(crmPayload)
       });
       if (res.ok) {
         // Also archive audit copy in KV if bound
@@ -361,11 +393,13 @@ async function deliverToCrmOrQueue(env, inquiry) {
             await env.INQUIRY_KV.put(`inquiry:${inquiry.id}`, JSON.stringify({
               status: "synced",
               synced_at: new Date().toISOString(),
+              dedup_key: dedupKey,
+              crm_payload: crmPayload,
               inquiry
             }));
           } catch (_) {}
         }
-        return { ok: true, mode: "synced", status: res.status };
+        return { ok: true, mode: "synced", status: res.status, dedup_key: dedupKey };
       }
       const errText = (await res.text()).slice(0, 200);
       crmAttemptError = `CRM HTTP ${res.status}: ${errText}`;
@@ -376,7 +410,7 @@ async function deliverToCrmOrQueue(env, inquiry) {
     crmAttemptError = "CRM_INQUIRY_ENDPOINT not configured";
   }
 
-  // Fallback: persist to Cloudflare KV retry queue
+  // Fallback: persist to Cloudflare KV retry queue (with standardized CRM payload)
   if (env.INQUIRY_KV) {
     const queueKey = `retry:${Date.now()}:${inquiry.id}`;
     const record = {
@@ -384,6 +418,8 @@ async function deliverToCrmOrQueue(env, inquiry) {
       queued_at: new Date().toISOString(),
       attempts: endpoint ? 1 : 0,
       last_error: crmAttemptError,
+      dedup_key: dedupKey,
+      crm_payload: crmPayload,
       inquiry
     };
     try {
@@ -392,12 +428,14 @@ async function deliverToCrmOrQueue(env, inquiry) {
         ok: true,
         mode: "queued",
         queue_key: queueKey,
+        dedup_key: dedupKey,
         warning: endpoint ? `获客系统入库失败（${crmAttemptError}），已写入 KV 重试队列（${queueKey}）` : null
       };
     } catch (err) {
       return {
         ok: false,
         mode: "failed",
+        dedup_key: dedupKey,
         error: `CRM failed (${crmAttemptError}) & KV queue write failed (${err.message || err})`
       };
     }
@@ -406,6 +444,7 @@ async function deliverToCrmOrQueue(env, inquiry) {
   return {
     ok: false,
     mode: "failed",
+    dedup_key: dedupKey,
     error: `${crmAttemptError}; INQUIRY_KV retry queue not bound`
   };
 }
@@ -528,6 +567,7 @@ async function handleInquiryPost(request, env) {
     {
       ok: true,
       id: inquiry.id,
+      dedup_key: crmRes.dedup_key || null,
       channels: {
         feishu: "sent",
         crm: crmRes.mode
@@ -614,6 +654,9 @@ async function handleCmsFeishuEvent(request, env) {
   }
 
   const eventType = (body.header && body.header.event_type) || "";
+  if (eventType === "card.action.trigger" || (body.action && body.action.value)) {
+    return handleCmsFeishuCardFromBody(body, env, "event_endpoint");
+  }
   if (eventType !== "im.message.receive_v1") {
     return jsonResponse({ ok: true, ignored: true, event_type: eventType }, 200);
   }
@@ -716,6 +759,14 @@ async function handleCmsFeishuCard(request, env) {
   const expectedToken = (env.FEISHU_VERIFICATION_TOKEN || "").trim();
   const incomingToken = body.token || (body.header && body.header.token) || "";
   if (expectedToken && incomingToken !== expectedToken) {
+    if (env.CONTENT_KV) {
+      try {
+        await env.CONTENT_KV.put("debug:feishu_card_last", JSON.stringify({
+          ts: new Date().toISOString(), stage: "token_mismatch",
+          has_encrypt: Boolean(body.encrypt), has_header: Boolean(body.header), has_action: Boolean(body.action)
+        }), { expirationTtl: 3600 });
+      } catch (_) {}
+    }
     return jsonResponse({ ok: false, error: "Invalid verification token" }, 403);
   }
 
@@ -723,13 +774,69 @@ async function handleCmsFeishuCard(request, env) {
     return jsonResponse({ challenge: body.challenge }, 200);
   }
 
+  return handleCmsFeishuCardFromBody(body, env, "card_endpoint");
+}
+
+async function handleCmsFeishuCardFromBody(body, env, sourceTag) {
+  const actionVal = (body.action && body.action.value) || (body.event && body.event.action && body.event.action.value) || {};
+  const draftId = String(actionVal.draft_id || "").trim();
+  const decision = String(actionVal.decision || "").trim();
+
+  // Route Zoomzu acquisition card callbacks (value.a present, no draft_id) to Zoomzu feishu-bot bridge
+  if (!draftId && actionVal && typeof actionVal.a === "string" && actionVal.a.trim()) {
+    const bridgeUrl = (env.ZOOMZU_CARD_CALLBACK_URL || "").trim();
+    if (!bridgeUrl) {
+      return jsonResponse({ toast: { type: "warning", content: "获客回调桥未配置，请联系管理员" } }, 200);
+    }
+    try {
+      const fwdHeaders = { "Content-Type": "application/json" };
+      const bridgeSecret = (env.ZOOMZU_CARD_CALLBACK_SECRET || "").trim();
+      if (bridgeSecret) fwdHeaders["X-Zoomzu-Card-Secret"] = bridgeSecret;
+      const fwdRes = await fetch(bridgeUrl, {
+        method: "POST",
+        headers: fwdHeaders,
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(2500)
+      });
+      const fwdText = await fwdRes.text();
+      if (env.CONTENT_KV) {
+        try {
+          await env.CONTENT_KV.put("debug:feishu_card_last", JSON.stringify({
+            ts: new Date().toISOString(), source: sourceTag, stage: "forwarded",
+            act: actionVal.a, status: fwdRes.status, resp_preview: fwdText.slice(0, 120)
+          }), { expirationTtl: 3600 });
+        } catch (_) {}
+      }
+      return new Response(fwdText, {
+        status: fwdRes.ok ? 200 : fwdRes.status,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
+      });
+    } catch (err) {
+      if (env.CONTENT_KV) {
+        try {
+          await env.CONTENT_KV.put("debug:feishu_card_last", JSON.stringify({
+            ts: new Date().toISOString(), source: sourceTag, stage: "forward_error",
+            act: actionVal.a, err: String(err && err.message || err).slice(0, 160)
+          }), { expirationTtl: 3600 });
+        } catch (_) {}
+      }
+      return jsonResponse({ toast: { type: "error", content: "获客系统回调超时，请稍后重试" } }, 200);
+    }
+  }
+
+  if (env.CONTENT_KV) {
+    try {
+      await env.CONTENT_KV.put("debug:feishu_card_last", JSON.stringify({
+        ts: new Date().toISOString(), source: sourceTag, stage: "non_zoomzu",
+        has_draft_id: Boolean(draftId), keys: Object.keys(actionVal || {})
+      }), { expirationTtl: 3600 });
+    } catch (_) {}
+  }
+
   if (!env.CONTENT_KV) {
     return jsonResponse({ ok: false, error: "CONTENT_KV not bound" }, 503);
   }
 
-  const actionVal = (body.action && body.action.value) || (body.event && body.event.action && body.event.action.value) || {};
-  const draftId = String(actionVal.draft_id || "").trim();
-  const decision = String(actionVal.decision || "").trim();
   if (!draftId || !["approve", "reject"].includes(decision)) {
     return jsonResponse({ ok: false, error: "Missing draft_id or invalid decision" }, 400);
   }
@@ -931,6 +1038,18 @@ async function handleCmsApi(request, env, pathname) {
   }
   if (pathname === "/api/cms/feishu/card") {
     return handleCmsFeishuCard(request, env);
+  }
+  if (pathname === "/api/cms/feishu/card/ping") {
+    const bridgeUrl = (env.ZOOMZU_CARD_CALLBACK_URL || "").trim();
+    const lastDbg = env.CONTENT_KV ? await env.CONTENT_KV.get("debug:feishu_card_last") : null;
+    if (!bridgeUrl) return jsonResponse({ ok: false, error: "no_bridge_url", last_debug: lastDbg ? JSON.parse(lastDbg) : null }, 200);
+    try {
+      const r = await fetch(bridgeUrl + "/health", { signal: AbortSignal.timeout(2500) });
+      const txt = await r.text();
+      return jsonResponse({ ok: r.ok, status: r.status, body: txt.slice(0, 120), last_debug: lastDbg ? JSON.parse(lastDbg) : null }, 200);
+    } catch (e) {
+      return jsonResponse({ ok: false, err: String(e && e.message || e).slice(0, 160), last_debug: lastDbg ? JSON.parse(lastDbg) : null }, 200);
+    }
   }
 
   const auth = checkCmsAuth(request, env);
