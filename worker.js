@@ -339,26 +339,28 @@ async function sendFeishuCard(env, inquiry, alertNote = "") {
   }
 }
 
-async function computeInquiryDedupKey(email, message) {
+async function computeInquiryDedupKey(email, product, message) {
   const normEmail = String(email || "").trim().toLowerCase();
+  const normProd = String(product || "").trim().replace(/\s+/g, " ");
   const normMsg = String(message || "").trim().replace(/\s+/g, " ").slice(0, 300);
   const enc = new TextEncoder();
-  const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode(`${normEmail}|${normMsg}`));
+  const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode(`${normEmail}|${normProd}|${normMsg}`));
   const hex = Array.from(new Uint8Array(hashBuf), (b) => b.toString(16).padStart(2, "0")).join("");
   return `wi_${hex.slice(0, 24)}`;
 }
 
 function buildCrmPayload(inquiry, dedupKey) {
   return {
+    id: inquiry.id,
+    inquiry_id: inquiry.id,
     source: "website-inquiry",
     platform: "website-inquiry",
     dedup_key: dedupKey,
     source_id: dedupKey,
-    inquiry_id: inquiry.id,
     name: inquiry.name,
+    company: inquiry.company || "",
     email: String(inquiry.email || "").trim().toLowerCase(),
     country: inquiry.country,
-    company: inquiry.company || "",
     whatsapp: inquiry.whatsapp || "",
     product: inquiry.product || "",
     message: inquiry.message,
@@ -371,7 +373,7 @@ function buildCrmPayload(inquiry, dedupKey) {
 
 async function deliverToCrmOrQueue(env, inquiry) {
   const endpoint = (env.CRM_INQUIRY_ENDPOINT || "").trim();
-  const dedupKey = await computeInquiryDedupKey(inquiry.email, inquiry.message);
+  const dedupKey = await computeInquiryDedupKey(inquiry.email, inquiry.product, inquiry.message);
   const crmPayload = buildCrmPayload(inquiry, dedupKey);
   let crmAttemptError = null;
 
@@ -381,17 +383,29 @@ async function deliverToCrmOrQueue(env, inquiry) {
       const token = (env.CRM_API_TOKEN || "").trim();
       if (token) headers["Authorization"] = `Bearer ${token}`;
 
-      const res = await fetch(endpoint, {
+      const fetchOpts = {
         method: "POST",
         headers,
         body: JSON.stringify(crmPayload)
-      });
+      };
+      if (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function") {
+        fetchOpts.signal = AbortSignal.timeout(8000);
+      }
+
+      const res = await fetch(endpoint, fetchOpts);
+      const resText = await res.text();
+      let resJson = {};
+      try { resJson = JSON.parse(resText); } catch (_) {}
+
       if (res.ok) {
-        // Also archive audit copy in KV if bound
+        const isDup = resJson && resJson.duplicate === true;
+        const mode = isDup ? "synced_duplicate" : "synced";
+        // Archive audit copy in KV if bound (no retry needed for synced or duplicate:true)
         if (env.INQUIRY_KV) {
           try {
             await env.INQUIRY_KV.put(`inquiry:${inquiry.id}`, JSON.stringify({
-              status: "synced",
+              status: mode,
+              duplicate: isDup,
               synced_at: new Date().toISOString(),
               dedup_key: dedupKey,
               crm_payload: crmPayload,
@@ -399,12 +413,11 @@ async function deliverToCrmOrQueue(env, inquiry) {
             }));
           } catch (_) {}
         }
-        return { ok: true, mode: "synced", status: res.status, dedup_key: dedupKey };
+        return { ok: true, mode, duplicate: isDup, status: res.status, dedup_key: dedupKey };
       }
-      const errText = (await res.text()).slice(0, 200);
-      crmAttemptError = `CRM HTTP ${res.status}: ${errText}`;
+      crmAttemptError = `CRM HTTP ${res.status}: ${resText.slice(0, 200)}`;
     } catch (err) {
-      crmAttemptError = `CRM network error: ${err.message || err}`;
+      crmAttemptError = `CRM network/timeout error: ${err.message || err}`;
     }
   } else {
     crmAttemptError = "CRM_INQUIRY_ENDPOINT not configured";
