@@ -13,7 +13,6 @@
   "vars": {
     "GA4_MEASUREMENT_ID": "G-5P5KNMCMXZ",
     "GSC_VERIFICATION_TOKEN": "",
-    "CRM_INQUIRY_ENDPOINT": "",
     "RATE_LIMIT_MAX": "5",
     "RATE_LIMIT_WINDOW_SEC": "600"
   },
